@@ -59,8 +59,22 @@
       "safe_zone": "3456 x 1720 at (192, 160), clear of the badge and the bar",
       "where": "with each video, in its details",
       "source": "https://support.google.com/youtube/answer/72431",
-      "read": "2026-11-17",
-      "notes": "3840 x 2160, at least 640 wide, 16:9. The limit is 2 MB from a phone and 50 MB from a computer; the stricter one is kept."
+      "read": "2026-12-07",
+      "notes": "3840 x 2160, at least 640 wide, 16:9. The page gives 50 MB for a video's thumbnail from a phone and from a computer (it gave 2 MB from a phone when read on 2026-11-17); 2 MB is the pack's own limit."
+    },
+    "youtube-playlist": {
+      "platform": "YouTube",
+      "asset": "Playlist thumbnail (Shorts)",
+      "upload_px": [3840, 2160],
+      "ratio": "16:9",
+      "max_bytes": 2000000,
+      "formats": "an image from the device; the playlist page names no format, the custom thumbnail page JPG or PNG; the pack writes PNG",
+      "crop": "none stated by YouTube; assumed, not stated: a Shorts playlist's page shows a centered vertical crop of about 2:3 (1440 x 2160 at 3840 x 2160), to be confirmed on the playlist's page after the upload",
+      "safe_zone": "1200 x 1860 at (1320, 150), inside the assumed centered 2:3 crop and a centered 9:16 one (1215 x 2160)",
+      "where": "the playlist, Edit, Choose from library",
+      "source": "https://support.google.com/youtube/answer/15400119?co=GENIE.Platform%3DDesktop",
+      "read": "2026-12-07",
+      "notes": "The playlist page's Computer steps (open the playlist, Edit, Choose from library, pick the picture) give no size, ratio, format or limit. The custom thumbnail page (https://support.google.com/youtube/answer/72431, read 2026-12-07) asks for 16:9 at 3840 x 2160 for videos, 9:16 at 2160 x 3840 for Shorts and 1:1 for podcast playlists instead of 16:9, so a playlist is drawn 16:9, as a video's thumbnail is; it gives 50 MB from a phone and from a computer, and 2 MB is the pack's own limit. Neither page describes a vertical crop on a Shorts playlist's page: the centered 2:3 crop is the pack's assumption until the uploaded cover is seen there, and the safe area also fits a centered 9:16 crop, the ratio YouTube gives for Shorts."
     },
     "makertube-avatar": {
       "platform": "MakerTube (PeerTube)",
@@ -149,6 +163,13 @@
       "what": "the thumbnail template: the lockup, a title a video replaces, and room at the right for its picture",
       "outputs": [
         {"file": "png/youtube/thumbnail.png", "px": [3840, 2160], "rule": "youtube-thumbnail"}
+      ]
+    },
+    {
+      "source": "src/youtube/shorts-cover.svg",
+      "what": "the cover of the Kleidos Shorts playlist: the lockup, the title Shorts, the line \"A hardware password manager in under a minute.\" on three lines and the nine boards at one scale on two shelves, each on its unlock screen, inside a centered column kept for the vertical crop a Shorts playlist's page is assumed to apply; ground everywhere else",
+      "outputs": [
+        {"file": "png/youtube/shorts-cover.png", "px": [3840, 2160], "rule": "youtube-playlist"}
       ]
     },
     {
@@ -262,7 +283,7 @@
   },
   "not_made": [
     {"platform": "GitHub", "asset": "Organization picture", "why": "The organization already has its picture; it moves here when the profile's banner does."},
-    {"platform": "YouTube", "asset": "Shorts thumbnail, end screen", "why": "No Short and no end screen is planned; each is a source, a row and an export the day one is."},
+    {"platform": "YouTube", "asset": "Shorts thumbnail, end screen", "why": "A Short's thumbnail is made with the Short, as a video's is; no end screen is planned. Each is a source, a row and an export the day one is needed."},
     {"platform": "MakerTube", "asset": "Video thumbnail", "why": "A video's thumbnail is made with the video; the YouTube template at half size serves until then."},
     {"platform": "Mastodon, Bluesky, LinkedIn, X, dev.to, Hackaday, Hackster, Elektor, Matrix", "asset": "Everything the first pack drew for them", "why": "Not needed now; each is a source, a row and an export the day one is."}
   ],
