@@ -14,7 +14,7 @@
   <g id="content">
     <text id="title.0" x="200" y="324" font-size="256" font-family="Mona Sans" font-weight="650" font-stretch="112.5%" style="font-variation-settings:'opsz' 72" letter-spacing="-0.03em" fill="#eceef1">First line.</text>
     <text id="title.1" x="200" y="594" font-size="256" font-family="Mona Sans" font-weight="650" font-stretch="112.5%" style="font-variation-settings:'opsz' 72" letter-spacing="-0.03em" fill="#00d2ff">Second line.</text>
-    <g class="mark" transform="translate(3373 367.5) scale(5.5)">
+    <g class="mark" transform="translate(3300 375) scale(6.4)">
       <circle cx="0" cy="0" r="42" fill="none" stroke="#00D2FF" stroke-width="3"/>
       <rect x="-14" y="-28" width="28" height="56" rx="14" fill="#0F3460"/>
       <rect x="-14" y="-28" width="28" height="56" rx="14" fill="none" stroke="#00D2FF" stroke-width="2.5"/>

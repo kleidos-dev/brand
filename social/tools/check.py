@@ -23,8 +23,9 @@ What it holds:
             painted pixels of every exported file; a card's safe area is inside the 1.91:1 crop;
 - series:   every member of pack.json's series keeps its template's ground layer (the band and
             the rule), its title's two lines in their place, size and colors, its mark and its
-            guides; in each, the title stays inside its guide, and no word, mark or board's screen
-            reaches into the corner a badge covers;
+            guides; in each, the title stays inside its guide, every other shape in the band
+            inside the glyph's square, the boards and their shelves inside the stage, and no word,
+            mark or board's screen reaches into the corner a badge covers;
 - cards:    one template; each motif in the motifs' line language, inside its box and standing on
             the shelf; the words inside their column; the line still readable at 400 px, title and
             mark at 320;
@@ -263,6 +264,54 @@ def series_frame(tree: ET.Element) -> dict[str, Any]:
     }
 
 
+def series_placed_findings(
+    path: Path, tree: ET.Element, guides: dict[str, source.Box], fronts: list[Any]
+) -> list[str]:
+    """Return what of a series member's own drawing leaves its place: a shape that is neither in
+    the glyph's square nor on the stage, and a board that is not on the stage.
+
+    The title's lines, the mark and the shelves' boxes are held by the other rules of the series;
+    the boards drawn in place of a shelf's box are measured as placed.
+    """
+    emblem, stage = guides.get("emblem"), guides.get("stage")
+    if emblem is None or stage is None:
+        return [f"{path}: a member of the series has an 'emblem' and a 'stage' guide"]
+    content = source.by_id(tree).get("content")
+    if content is None:
+        return [f"{path}: has no content layer"]
+    found = []
+
+    def walk(parent: ET.Element) -> None:
+        for element in parent:
+            name = source.tag(element)
+            if name in source.DESCRIPTIVE or element.get("id", "").startswith("title."):
+                continue
+            if "mark" in element.get("class", "").split() or element.get("data-boards"):
+                continue
+            if name == "g":
+                if element.get("transform"):
+                    found.append(f"{path}: a group in the content layer is moved; draw it in place")
+                else:
+                    walk(element)
+                continue
+            box = source.ink_box(element)
+            if box is None:
+                found.append(f"{path}: a <{name}> in the content layer cannot be measured")
+            elif not (source.inside(box, emblem) or source.inside(box, stage)):
+                found.append(
+                    f"{path}: a <{name}> at ({box[0]:.0f}, {box[1]:.0f}, {box[2]:.0f},"
+                    f" {box[3]:.0f}) is neither in the glyph's square nor on the stage"
+                )
+
+    walk(content)
+    found += [
+        f"{path}: the board {placed.front.name} leaves the stage"
+        for placed in fronts
+        if not source.inside(placed.box(), stage)
+    ]
+    return found
+
+
 def series_findings(root: Path, collected: export.Collected) -> list[str]:
     """Return what breaks the series: a member that leaves its template's frame, a title past its
     guide, or a word, a mark or a board's screen in the badge's corner."""
@@ -315,6 +364,9 @@ def series_findings(root: Path, collected: export.Collected) -> list[str]:
             ),
         ]
         found += [f"{path}: {what} reaches into the badge's corner" for what in reached]
+        found += series_placed_findings(
+            path, source.parse(root / path), drawing.guides, drawing.fronts
+        )
     return found
 
 

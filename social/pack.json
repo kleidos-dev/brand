@@ -69,12 +69,12 @@
       "ratio": "16:9",
       "max_bytes": 2000000,
       "formats": "an image from the device; the playlist page names no format, the custom thumbnail page JPG or PNG; the pack writes PNG",
-      "crop": "none: a playlist's page shows its cover whole at 16:9, a Shorts playlist's too (seen on a playlist's page on 2026-12-07); in a list a badge with the count covers the bottom right corner",
+      "crop": "a list of results shows a playlist as a 16:9 tile, a Shorts playlist too, with a badge giving the count over the bottom right corner; a Shorts playlist's own page showed its automatic cover, its first Short, in a portrait frame about 2:3 wide (both seen on 2026-12-07, notes); how that page frames an uploaded 16:9 cover has not been seen",
       "safe_zone": "3456 x 1968 at (192, 96), with the corner a list's badge covers (1008 x 576 at the bottom right) kept clear of words, the mark and the boards' screens",
       "where": "the playlist, Edit, Choose from library",
       "source": "https://support.google.com/youtube/answer/15400119?co=GENIE.Platform%3DDesktop",
       "read": "2026-12-07",
-      "notes": "The playlist page's Computer steps (open the playlist, Edit, Choose from library, pick the picture) give no size, ratio, format or limit. The custom thumbnail page (https://support.google.com/youtube/answer/72431, read 2026-12-07) asks for 16:9 at 3840 x 2160 for videos, 9:16 at 2160 x 3840 for Shorts and 1:1 for podcast playlists instead of 16:9, so a playlist other than a podcast's is drawn 16:9, as a video's thumbnail is; it gives 50 MB from a phone and from a computer, and 2 MB is the pack's own limit. A Shorts playlist's page was looked at on 2026-12-07: it shows the cover at 16:9, uncropped, as any playlist's, so the Shorts cover is drawn as the long videos' is."
+      "notes": "The playlist page's Computer steps (open the playlist, Edit, Choose from library, pick the picture) give no size, ratio, format or limit. The custom thumbnail page (https://support.google.com/youtube/answer/72431, read 2026-12-07) asks for 16:9 at 3840 x 2160 for videos, 9:16 at 2160 x 3840 for Shorts and 1:1 for podcast playlists instead of 16:9, so a playlist other than a podcast's is drawn 16:9, as a video's thumbnail is; it gives 50 MB from a phone and from a computer, and 2 MB is the pack's own limit. Seen in a browser on 2026-12-07: YouTube's results for \"shorts\", filtered to playlists, showed a Shorts playlist as a 16:9 tile, its first Short in the middle of it and the count's badge at the bottom right; that playlist's page (https://www.youtube.com/playlist?list=PLax3z-tzc6j8) showed the same cover, with no cover uploaded, in a portrait frame about 2:3 wide at the top of its side panel. Both covers are drawn 16:9, the shape the upload takes; the Shorts playlist's page is looked at again once its cover is uploaded, since a centered portrait frame of a 16:9 cover would hold neither its title nor its mark."
     },
     "makertube-avatar": {
       "platform": "MakerTube (PeerTube)",
@@ -174,14 +174,14 @@
     },
     {
       "source": "src/youtube/cover-videos.svg",
-      "what": "the cover of the playlist of long videos, on the series template: \"Your passwords.\" and \"On video.\", a reel beside the mark, and the nine boards at one scale on one shelf, each on its unlock screen",
+      "what": "the cover of the playlist of long videos, on the series template: \"Kleidos.\" and \"On video.\", a 16:9 frame with a play sign beside the mark, and nine boards at one scale on one shelf, the LILYGO T-Deck Plus in the middle, their screens the press kit's unlock captures (of an earlier build of the firmware)",
       "outputs": [
         {"file": "png/youtube/cover-videos.png", "px": [3840, 2160], "rule": "youtube-playlist"}
       ]
     },
     {
       "source": "src/youtube/cover-shorts.svg",
-      "what": "the cover of the Shorts playlist, on the series template: \"Shorts.\" and \"Under a minute.\", a vertical frame with a timer beside the mark, and the nine boards at one scale on two shelves, each on its unlock screen",
+      "what": "the cover of the Shorts playlist, on the series template: \"Shorts.\" and \"Under a minute.\", a vertical frame with a timer beside the mark, and nine boards at one scale on two shelves, the LILYGO T-Deck Plus in the middle of the upper one, their screens the press kit's unlock captures (of an earlier build of the firmware)",
       "outputs": [
         {"file": "png/youtube/cover-shorts.png", "px": [3840, 2160], "rule": "youtube-playlist"}
       ]

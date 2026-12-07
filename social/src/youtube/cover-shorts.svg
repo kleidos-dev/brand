@@ -4,8 +4,8 @@
   Additional terms under section 7 of the GNU GPL version 3: TRADEMARKS.md
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
-  <title>Kleidos cover for the YouTube playlist of Shorts, on the series template: the title "Shorts." and "Under a minute.", a vertical frame with a timer and the mark in the band, and the nine boards at one scale on two shelves on the stage; the exporter draws brand's board fronts in place of the shelves' boxes</title>
-  <desc>The cover of the Kleidos Shorts playlist on YouTube: the title "Shorts. Under a minute.", a vertical frame holding a timer beside the mark, and the nine boards Kleidos runs on, drawn at one scale on two shelves, each showing its unlock screen.</desc>
+  <title>Kleidos cover for the YouTube playlist of Shorts, on the series template: the title "Shorts." and "Under a minute.", a vertical frame with a timer and the mark in the band, and nine boards at one scale on two shelves on the stage; the exporter draws brand's board fronts in place of the shelves' boxes</title>
+  <desc>The cover of the Kleidos Shorts playlist on YouTube: the title "Shorts. Under a minute.", a vertical frame holding a timer beside the mark, and nine boards Kleidos runs on at one scale on two shelves, with the press kit's unlock screens of an earlier build.</desc>
   <g id="ground">
     <rect x="0" y="0" width="3840" height="2160" fill="#191d24"/>
     <rect id="band" x="0" y="0" width="3840" height="735" fill="#0a0c0f"/>
@@ -19,17 +19,17 @@
     <path d="M2633 305.5A62 62 0 1 1 2579.31 336.5" fill="none" stroke="#00d2ff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
     <line x1="2633" y1="367.5" x2="2598.36" y2="347.5" stroke="#eceef1" stroke-width="12" stroke-linecap="round"/>
     <circle cx="2633" cy="367.5" r="12" fill="#eceef1"/>
-    <g class="mark" transform="translate(3373 367.5) scale(5.5)">
+    <rect id="boards.0" data-boards="sticks3 coreink tdeck-plus cores3-se m5stickc-plus2" data-gap="24" data-align="center" x="240" y="840" width="3360" height="710" fill="none"/>
+    <rect x="216" y="1550" width="3408" height="48" fill="#2e3033"/>
+    <rect id="boards.1" data-boards="m5stickc-plus1 m5stack-core2-v13 cardputer m5stickc-plus-se" data-gap="24" data-align="center" x="240" y="1636" width="3360" height="340" fill="none"/>
+    <rect x="216" y="1976" width="3408" height="48" fill="#2e3033"/>
+    <g class="mark" transform="translate(3300 375) scale(6.4)">
       <circle cx="0" cy="0" r="42" fill="none" stroke="#00D2FF" stroke-width="3"/>
       <rect x="-14" y="-28" width="28" height="56" rx="14" fill="#0F3460"/>
       <rect x="-14" y="-28" width="28" height="56" rx="14" fill="none" stroke="#00D2FF" stroke-width="2.5"/>
       <circle cx="0" cy="-4" r="5" fill="#00D2FF"/>
       <rect x="-1.5" y="-4" width="3" height="14" fill="#00D2FF"/>
     </g>
-    <rect id="boards.0" data-boards="sticks3 m5stickc-plus2 m5stickc-plus1 m5stickc-plus-se coreink cores3-se" data-gap="5" data-align="center" x="960" y="840" width="1920" height="330" fill="none"/>
-    <rect x="1214" y="1170" width="1412" height="48" fill="#2e3033"/>
-    <rect id="boards.1" data-boards="m5stack-core2-v13 cardputer tdeck-plus" data-gap="5" data-align="center" x="960" y="1258" width="1920" height="732" fill="none"/>
-    <rect x="1214" y="1990" width="1412" height="48" fill="#2e3033"/>
   </g>
   <g id="guides">
     <rect id="safe" x="192" y="96" width="3456" height="1968" fill="none" stroke="#ffd43b" stroke-width="2"/>

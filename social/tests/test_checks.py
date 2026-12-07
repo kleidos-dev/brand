@@ -167,8 +167,8 @@ def test_pixels_off_a_ground_band_are_refused(tree: Path) -> None:
 def test_a_series_member_with_its_mark_moved_is_refused(tree: Path) -> None:
     edit(
         tree / "src/youtube/cover-shorts.svg",
-        "translate(3373 367.5) scale(5.5)",
-        "translate(3373 367.5) scale(5)",
+        "translate(3300 375) scale(6.4)",
+        "translate(3300 375) scale(5.5)",
     )
     assert found(tree, "src/youtube/cover-shorts.svg", "the mark is not the series template's")
 
@@ -185,18 +185,60 @@ def test_a_series_member_with_its_band_changed_is_refused(tree: Path) -> None:
 
 
 def test_a_series_title_past_its_guide_is_refused(tree: Path) -> None:
-    edit(tree / "src/youtube/cover-videos.svg", ">Your passwords.<", ">Your passwords, on video.<")
+    edit(tree / "src/youtube/cover-videos.svg", ">Kleidos.<", ">Kleidos, every video of it.<")
     assert found(tree, "src/youtube/cover-videos.svg", "title.0", "runs past its guide")
 
 
 def test_a_board_screen_in_the_badge_corner_is_refused(tree: Path) -> None:
-    edit(tree / "src/youtube/cover-videos.svg", 'x="240" y="900"', 'x="240" y="1110"')
+    edit(tree / "src/youtube/cover-videos.svg", 'x="240" y="840"', 'x="240" y="1100"')
     assert found(
         tree,
         "src/youtube/cover-videos.svg",
-        "the screen of LILYGO T-Deck Plus",
+        "the screen of M5StickC Plus SE",
         "reaches into the badge's corner",
     )
+
+
+def test_a_series_glyph_out_of_its_square_is_refused(tree: Path) -> None:
+    edit(
+        tree / "src/youtube/cover-shorts.svg",
+        '<rect x="2531.75" y="187.5"',
+        '<rect x="2331.75" y="187.5"',
+    )
+    assert found(
+        tree, "src/youtube/cover-shorts.svg", "neither in the glyph's square nor on the stage"
+    )
+
+
+def test_a_series_shelf_into_the_band_is_refused(tree: Path) -> None:
+    edit(
+        tree / "src/youtube/cover-shorts.svg",
+        '<rect x="216" y="1550" width="3408" height="48"',
+        '<rect x="216" y="700" width="3408" height="48"',
+    )
+    assert found(
+        tree, "src/youtube/cover-shorts.svg", "neither in the glyph's square nor on the stage"
+    )
+
+
+def test_a_series_board_off_the_stage_is_refused(tree: Path) -> None:
+    edit(
+        tree / "src/youtube/cover-shorts.svg",
+        'x="240" y="840" width="3360" height="710"',
+        'x="240" y="700" width="3360" height="710"',
+    )
+    assert found(
+        tree, "src/youtube/cover-shorts.svg", "the board LILYGO T-Deck Plus leaves the stage"
+    )
+
+
+def test_a_moved_group_in_a_series_member_is_refused(tree: Path) -> None:
+    edit(
+        tree / "src/youtube/cover-shorts.svg",
+        '<circle cx="2633" cy="367.5" r="80" fill="#0a0c0f"/>',
+        '<g transform="translate(0 0)"><circle cx="2633" cy="367.5" r="80" fill="#0a0c0f"/></g>',
+    )
+    assert found(tree, "src/youtube/cover-shorts.svg", "a group in the content layer is moved")
 
 
 # --- Cards -------------------------------------------------------------------------------
