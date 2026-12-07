@@ -150,6 +150,55 @@ def test_pixels_painted_outside_the_safe_area_are_refused(tree: Path) -> None:
     assert found(tree, "png/youtube/banner.png", "outside its safe area")
 
 
+def test_pixels_off_a_ground_band_are_refused(tree: Path) -> None:
+    from PIL import Image
+
+    path = tree / "png/youtube/cover-videos.png"
+    with Image.open(path) as opened:
+        image = opened.convert("RGB")
+    image.putpixel((10, 10), (255, 255, 255))  # on the title band, outside the safe area
+    image.save(path)
+    assert found(tree, "png/youtube/cover-videos.png", "outside its safe area")
+
+
+# --- The series --------------------------------------------------------------------------
+
+
+def test_a_series_member_with_its_mark_moved_is_refused(tree: Path) -> None:
+    edit(
+        tree / "src/youtube/cover-shorts.svg",
+        "translate(3373 367.5) scale(5.5)",
+        "translate(3373 367.5) scale(5)",
+    )
+    assert found(tree, "src/youtube/cover-shorts.svg", "the mark is not the series template's")
+
+
+def test_a_series_member_with_its_band_changed_is_refused(tree: Path) -> None:
+    edit(
+        tree / "src/youtube/cover-videos.svg",
+        '<rect id="band" x="0" y="0" width="3840" height="735"',
+        '<rect id="band" x="0" y="0" width="3840" height="900"',
+    )
+    assert found(
+        tree, "src/youtube/cover-videos.svg", "the ground layer is not the series template's"
+    )
+
+
+def test_a_series_title_past_its_guide_is_refused(tree: Path) -> None:
+    edit(tree / "src/youtube/cover-videos.svg", ">Your passwords.<", ">Your passwords, on video.<")
+    assert found(tree, "src/youtube/cover-videos.svg", "title.0", "runs past its guide")
+
+
+def test_a_board_screen_in_the_badge_corner_is_refused(tree: Path) -> None:
+    edit(tree / "src/youtube/cover-videos.svg", 'x="240" y="900"', 'x="240" y="1110"')
+    assert found(
+        tree,
+        "src/youtube/cover-videos.svg",
+        "the screen of LILYGO T-Deck Plus",
+        "reaches into the badge's corner",
+    )
+
+
 # --- Cards -------------------------------------------------------------------------------
 
 

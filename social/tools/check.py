@@ -21,6 +21,10 @@ What it holds:
             else;
 - keep:     words, lockup, mark and motif stay inside each image's safe area, by geometry and on the
             painted pixels of every exported file; a card's safe area is inside the 1.91:1 crop;
+- series:   every member of pack.json's series keeps its template's ground layer (the band and
+            the rule), its title's two lines in their place, size and colors, its mark and its
+            guides; in each, the title stays inside its guide, and no word, mark or board's screen
+            reaches into the corner a badge covers;
 - cards:    one template; each motif in the motifs' line language, inside its box and standing on
             the shelf; the words inside their column; the line still readable at 400 px, title and
             mark at 320;
@@ -227,6 +231,93 @@ def mark_alone_findings(collected: export.Collected) -> list[str]:
     return found
 
 
+def _intersects(box: source.Box, other: source.Box) -> bool:
+    return box[0] < other[2] and other[0] < box[2] and box[1] < other[3] and other[1] < box[3]
+
+
+def series_frame(tree: ET.Element) -> dict[str, Any]:
+    """Return what a member of the series shares with its template: the ground layer, the title's
+    lines without their words, the marks and the guides."""
+    named = source.by_id(tree)
+
+    def canon(element: ET.Element | None) -> Any:
+        if element is None:
+            return None
+        return [
+            (source.tag(child), tuple(sorted(child.attrib.items())), canon(child) or [])
+            for child in element
+        ]
+
+    return {
+        "the ground layer": canon(named.get("ground")),
+        "the guides": canon(named.get("guides")),
+        "the title's lines": [
+            tuple(sorted(named[key].attrib.items())) if key in named else None
+            for key in ("title.0", "title.1")
+        ],
+        "the mark": [
+            element.get("transform")
+            for element in tree.iter()
+            if "mark" in element.get("class", "").split()
+        ],
+    }
+
+
+def series_findings(root: Path, collected: export.Collected) -> list[str]:
+    """Return what breaks the series: a member that leaves its template's frame, a title past its
+    guide, or a word, a mark or a board's screen in the badge's corner."""
+    spec = collected.data.get("series")
+    if spec is None:
+        return []
+    template = Path(spec["template"])
+    found = []
+    try:
+        frame = series_frame(source.parse(root / template))
+    except (OSError, ET.ParseError) as error:
+        return [f"pack.json: the series template {template} cannot be read: {error}"]
+    for member in [Path(path) for path in spec["members"]]:
+        try:
+            own = series_frame(source.parse(root / member))
+        except (OSError, ET.ParseError) as error:
+            found.append(f"pack.json: the series member {member} cannot be read: {error}")
+            continue
+        found += [
+            f"{member}: {part} is not the series template's ({template})"
+            for part, value in frame.items()
+            if own[part] != value
+        ]
+    for path in [template, *(Path(path) for path in spec["members"])]:
+        drawing = collected.sources.get(path)
+        if drawing is None:
+            found.append(f"pack.json: the series names {path}, which no image is drawn from")
+            continue
+        title, badge = drawing.guides.get("title"), drawing.guides.get("badge")
+        if title is None or badge is None:
+            found.append(f"{path}: a member of the series has a 'title' and a 'badge' guide")
+            continue
+        for key in ("title.0", "title.1"):
+            placed = drawing.words.get(key)
+            if placed is None:
+                found.append(f"{path}: has no {key}")
+            elif not source.inside(placed.box(), title):
+                found.append(f"{path}: {key} ({placed.line.text!r}) runs past its guide")
+        reached = [
+            *(
+                f"the words {key!r}"
+                for key, placed in drawing.words.items()
+                if _intersects(placed.box(), badge)
+            ),
+            *("the mark" for box in drawing.mark_boxes() if _intersects(box, badge)),
+            *(
+                f"the screen of {placed.front.name}"
+                for placed in drawing.fronts
+                if _intersects(placed.glass(), badge)
+            ),
+        ]
+        found += [f"{path}: {what} reaches into the badge's corner" for what in reached]
+    return found
+
+
 def keep_findings(root: Path, collected: export.Collected) -> list[str]:
     found = []
     for drawing in collected.sources.values():
@@ -316,6 +407,7 @@ def findings(root: Path = pack.ROOT) -> list[str]:
         collected = export.collect(root)
         found += mark_alone_findings(collected)
         found += keep_findings(root, collected)
+        found += series_findings(root, collected)
         found += metadata_findings(root, collected)
     except (ValueError, KeyError, ET.ParseError, OSError, StopIteration) as error:
         found.append(f"the sources cannot be made ready, so nothing drawn was compared: {error}")

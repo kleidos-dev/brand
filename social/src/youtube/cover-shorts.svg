@@ -1,0 +1,41 @@
+<!--
+  SPDX-FileCopyrightText: 2026 José M. Requena Plens
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Additional terms under section 7 of the GNU GPL version 3: TRADEMARKS.md
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+  <title>Kleidos cover for the YouTube playlist of Shorts, on the series template: the title "Shorts." and "Under a minute.", a vertical frame with a timer and the mark in the band, and the nine boards at one scale on two shelves on the stage; the exporter draws brand's board fronts in place of the shelves' boxes</title>
+  <desc>The cover of the Kleidos Shorts playlist on YouTube: the title "Shorts. Under a minute.", a vertical frame holding a timer beside the mark, and the nine boards Kleidos runs on, drawn at one scale on two shelves, each showing its unlock screen.</desc>
+  <g id="ground">
+    <rect x="0" y="0" width="3840" height="2160" fill="#191d24"/>
+    <rect id="band" x="0" y="0" width="3840" height="735" fill="#0a0c0f"/>
+    <rect id="rule" x="0" y="735" width="3840" height="21" fill="#00d2ff"/>
+  </g>
+  <g id="content">
+    <text id="title.0" x="200" y="324" font-size="256" font-family="Mona Sans" font-weight="650" font-stretch="112.5%" style="font-variation-settings:'opsz' 72" letter-spacing="-0.03em" fill="#eceef1">Shorts.</text>
+    <text id="title.1" x="200" y="594" font-size="256" font-family="Mona Sans" font-weight="650" font-stretch="112.5%" style="font-variation-settings:'opsz' 72" letter-spacing="-0.03em" fill="#00d2ff">Under a minute.</text>
+    <rect x="2531.75" y="187.5" width="202.5" height="360" rx="36" fill="#0f3460" stroke="#00d2ff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="2633" cy="367.5" r="80" fill="#0a0c0f"/>
+    <path d="M2633 305.5A62 62 0 1 1 2579.31 336.5" fill="none" stroke="#00d2ff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="2633" y1="367.5" x2="2598.36" y2="347.5" stroke="#eceef1" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="2633" cy="367.5" r="12" fill="#eceef1"/>
+    <g class="mark" transform="translate(3373 367.5) scale(5.5)">
+      <circle cx="0" cy="0" r="42" fill="none" stroke="#00D2FF" stroke-width="3"/>
+      <rect x="-14" y="-28" width="28" height="56" rx="14" fill="#0F3460"/>
+      <rect x="-14" y="-28" width="28" height="56" rx="14" fill="none" stroke="#00D2FF" stroke-width="2.5"/>
+      <circle cx="0" cy="-4" r="5" fill="#00D2FF"/>
+      <rect x="-1.5" y="-4" width="3" height="14" fill="#00D2FF"/>
+    </g>
+    <rect id="boards.0" data-boards="sticks3 m5stickc-plus2 m5stickc-plus1 m5stickc-plus-se coreink cores3-se" data-gap="5" data-align="center" x="960" y="840" width="1920" height="330" fill="none"/>
+    <rect x="1214" y="1170" width="1412" height="48" fill="#2e3033"/>
+    <rect id="boards.1" data-boards="m5stack-core2-v13 cardputer tdeck-plus" data-gap="5" data-align="center" x="960" y="1258" width="1920" height="732" fill="none"/>
+    <rect x="1214" y="1990" width="1412" height="48" fill="#2e3033"/>
+  </g>
+  <g id="guides">
+    <rect id="safe" x="192" y="96" width="3456" height="1968" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="title" x="192" y="96" width="2139" height="639" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="emblem" x="2443" y="177.5" width="380" height="380" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="stage" x="192" y="820" width="3456" height="1244" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="badge" x="2832" y="1584" width="1008" height="576" fill="none" stroke="#ffd43b" stroke-width="2"/>
+  </g>
+</svg>

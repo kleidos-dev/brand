@@ -7,6 +7,9 @@ A source is what brand calls one (``kleidos_brand.svg_rules``): three layers
 words in the pinned Mona Sans, so it opens and edits in any SVG editor that
 has the fonts. Here a source may also hold:
 
+- in ``ground``, besides the rect that covers the canvas, full-width bands
+  of other token colors (a title band, a rule): the ground the painted
+  pixels are compared with, not something drawn;
 - ``<g id="lockup" data-lockup="horizontal" transform="translate(x y) scale(s)">``:
   the logo, a copy of what brand's logo files draw, filled in again from brand
   on every export so it cannot drift;
@@ -212,6 +215,7 @@ class Drawing:
     svg: str
     size: tuple[int, int]
     ground: str | None  # the ground's color, or None on transparency
+    bands: list[tuple[Box, str]] = field(default_factory=list)  # the ground's other rects
     words: dict[str, svgtext.Set] = field(default_factory=dict)
     lockup: Box | None = None
     lockup_scale: float = 0.0
@@ -273,6 +277,13 @@ def ready(tree: ET.Element, brand: Path, name: str) -> Drawing:
         ]
         if full:
             drawing.ground = full[0].get("fill", "").lower()
+        drawing.bands = [
+            (rect_box(child), child.get("fill", "").lower())
+            for child in ground
+            if tag(child) == "rect"
+            and child not in full[:1]
+            and child.get("fill", "none") != "none"
+        ]
 
     # The lockup, as brand's logo files draw it.
     holder = named.get("lockup")
@@ -381,11 +392,13 @@ def painted_findings(name: str, data: bytes, drawing: Drawing) -> list[str]:
 
     Every pixel that is not the ground (or, on transparency, not clear) must
     fall inside the ``safe`` guide, scaled to the file's own pixels and
-    widened by one pixel for the edge a curve is smoothed with.
+    widened by one pixel for the edge a curve is smoothed with. The ground is
+    the ground layer: its color and the bands it holds, each band's edges on
+    whole pixels of the file.
     """
     import io
 
-    from PIL import Image, ImageChops
+    from PIL import Image, ImageChops, ImageDraw
 
     safe = drawing.guides.get("safe")
     if safe is None:
@@ -395,9 +408,20 @@ def painted_findings(name: str, data: bytes, drawing: Drawing) -> list[str]:
             painted = opened.convert("RGBA").getchannel("A").getbbox()
         else:
             pixels = opened.convert("RGB")
-            painted = ImageChops.difference(
-                pixels, Image.new("RGB", pixels.size, drawing.ground)
-            ).getbbox()
+            scale_x, scale_y = pixels.size[0] / drawing.size[0], pixels.size[1] / drawing.size[1]
+            ground = Image.new("RGB", pixels.size, drawing.ground)
+            draw = ImageDraw.Draw(ground)
+            for (left, top, right, bottom), fill in drawing.bands:
+                draw.rectangle(
+                    (
+                        round(left * scale_x),
+                        round(top * scale_y),
+                        round(right * scale_x) - 1,
+                        round(bottom * scale_y) - 1,
+                    ),
+                    fill=fill,
+                )
+            painted = ImageChops.difference(pixels, ground).getbbox()
         scale_x, scale_y = opened.size[0] / drawing.size[0], opened.size[1] / drawing.size[1]
     if painted is None:
         return [f"{name}: nothing is painted on it"]

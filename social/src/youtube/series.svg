@@ -1,0 +1,32 @@
+<!--
+  SPDX-FileCopyrightText: 2026 José M. Requena Plens
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Additional terms under section 7 of the GNU GPL version 3: TRADEMARKS.md
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+  <title>Kleidos series thumbnail template for YouTube: a dark title band with two lines, a glyph's place and the mark, a signal rule, and an empty dark stage</title>
+  <desc>The Kleidos series thumbnail template: a dark band with a two-line title, the second line in the signal color, room for the glyph of a video or a playlist beside the mark, a signal rule under the band, and a dark stage below it for the boards, clear of the corner a duration or count badge covers.</desc>
+  <g id="ground">
+    <rect x="0" y="0" width="3840" height="2160" fill="#191d24"/>
+    <rect id="band" x="0" y="0" width="3840" height="735" fill="#0a0c0f"/>
+    <rect id="rule" x="0" y="735" width="3840" height="21" fill="#00d2ff"/>
+  </g>
+  <g id="content">
+    <text id="title.0" x="200" y="324" font-size="256" font-family="Mona Sans" font-weight="650" font-stretch="112.5%" style="font-variation-settings:'opsz' 72" letter-spacing="-0.03em" fill="#eceef1">First line.</text>
+    <text id="title.1" x="200" y="594" font-size="256" font-family="Mona Sans" font-weight="650" font-stretch="112.5%" style="font-variation-settings:'opsz' 72" letter-spacing="-0.03em" fill="#00d2ff">Second line.</text>
+    <g class="mark" transform="translate(3373 367.5) scale(5.5)">
+      <circle cx="0" cy="0" r="42" fill="none" stroke="#00D2FF" stroke-width="3"/>
+      <rect x="-14" y="-28" width="28" height="56" rx="14" fill="#0F3460"/>
+      <rect x="-14" y="-28" width="28" height="56" rx="14" fill="none" stroke="#00D2FF" stroke-width="2.5"/>
+      <circle cx="0" cy="-4" r="5" fill="#00D2FF"/>
+      <rect x="-1.5" y="-4" width="3" height="14" fill="#00D2FF"/>
+    </g>
+  </g>
+  <g id="guides">
+    <rect id="safe" x="192" y="96" width="3456" height="1968" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="title" x="192" y="96" width="2139" height="639" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="emblem" x="2443" y="177.5" width="380" height="380" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="stage" x="192" y="820" width="3456" height="1244" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="badge" x="2832" y="1584" width="1008" height="576" fill="none" stroke="#ffd43b" stroke-width="2"/>
+  </g>
+</svg>

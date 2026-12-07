@@ -1,0 +1,52 @@
+<!--
+  SPDX-FileCopyrightText: 2026 José M. Requena Plens
+  SPDX-License-Identifier: GPL-3.0-or-later
+  Additional terms under section 7 of the GNU GPL version 3: TRADEMARKS.md
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="3840" height="2160">
+  <title>Kleidos cover for the YouTube playlist of long videos, on the series template: the title "Your passwords." and "On video.", a reel glyph and the mark in the band, and the nine boards at one scale on one shelf on the stage; the exporter draws brand's board fronts in place of the shelf's box</title>
+  <desc>The cover of the Kleidos playlist of long videos on YouTube: the title "Your passwords. On video.", a film reel beside the mark, and the nine boards Kleidos runs on, drawn at one scale on one shelf, each showing its unlock screen.</desc>
+  <g id="ground">
+    <rect x="0" y="0" width="3840" height="2160" fill="#191d24"/>
+    <rect id="band" x="0" y="0" width="3840" height="735" fill="#0a0c0f"/>
+    <rect id="rule" x="0" y="735" width="3840" height="21" fill="#00d2ff"/>
+  </g>
+  <g id="content">
+    <text id="title.0" x="200" y="324" font-size="256" font-family="Mona Sans" font-weight="650" font-stretch="112.5%" style="font-variation-settings:'opsz' 72" letter-spacing="-0.03em" fill="#eceef1">Your passwords.</text>
+    <text id="title.1" x="200" y="594" font-size="256" font-family="Mona Sans" font-weight="650" font-stretch="112.5%" style="font-variation-settings:'opsz' 72" letter-spacing="-0.03em" fill="#00d2ff">On video.</text>
+    <rect x="2593" y="477.5" width="220" height="70" rx="12" fill="#0f3460" stroke="#00d2ff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="2639" y="489.5" width="18" height="14" rx="4" fill="#0a0c0f"/>
+    <rect x="2639" y="521.5" width="18" height="14" rx="4" fill="#0a0c0f"/>
+    <rect x="2675" y="489.5" width="18" height="14" rx="4" fill="#0a0c0f"/>
+    <rect x="2675" y="521.5" width="18" height="14" rx="4" fill="#0a0c0f"/>
+    <rect x="2711" y="489.5" width="18" height="14" rx="4" fill="#0a0c0f"/>
+    <rect x="2711" y="521.5" width="18" height="14" rx="4" fill="#0a0c0f"/>
+    <rect x="2747" y="489.5" width="18" height="14" rx="4" fill="#0a0c0f"/>
+    <rect x="2747" y="521.5" width="18" height="14" rx="4" fill="#0a0c0f"/>
+    <rect x="2783" y="489.5" width="18" height="14" rx="4" fill="#0a0c0f"/>
+    <rect x="2783" y="521.5" width="18" height="14" rx="4" fill="#0a0c0f"/>
+    <circle cx="2593" cy="337.5" r="140" fill="#0f3460" stroke="#00d2ff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="2593" cy="261.5" r="30" fill="#0a0c0f" stroke="#00d2ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="2665.28" cy="314.01" r="30" fill="#0a0c0f" stroke="#00d2ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="2637.67" cy="398.99" r="30" fill="#0a0c0f" stroke="#00d2ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="2548.33" cy="398.99" r="30" fill="#0a0c0f" stroke="#00d2ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="2520.72" cy="314.01" r="30" fill="#0a0c0f" stroke="#00d2ff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="2593" cy="337.5" r="14" fill="#00d2ff"/>
+    <g class="mark" transform="translate(3373 367.5) scale(5.5)">
+      <circle cx="0" cy="0" r="42" fill="none" stroke="#00D2FF" stroke-width="3"/>
+      <rect x="-14" y="-28" width="28" height="56" rx="14" fill="#0F3460"/>
+      <rect x="-14" y="-28" width="28" height="56" rx="14" fill="none" stroke="#00D2FF" stroke-width="2.5"/>
+      <circle cx="0" cy="-4" r="5" fill="#00D2FF"/>
+      <rect x="-1.5" y="-4" width="3" height="14" fill="#00D2FF"/>
+    </g>
+    <rect id="boards" data-boards="sticks3 m5stickc-plus2 m5stickc-plus1 m5stickc-plus-se coreink cores3-se m5stack-core2-v13 cardputer tdeck-plus" data-gap="7" data-align="center" x="240" y="900" width="3360" height="940" fill="none"/>
+    <rect x="216" y="1840" width="3408" height="48" fill="#2e3033"/>
+  </g>
+  <g id="guides">
+    <rect id="safe" x="192" y="96" width="3456" height="1968" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="title" x="192" y="96" width="2139" height="639" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="emblem" x="2443" y="177.5" width="380" height="380" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="stage" x="192" y="820" width="3456" height="1244" fill="none" stroke="#ffd43b" stroke-width="2"/>
+    <rect id="badge" x="2832" y="1584" width="1008" height="576" fill="none" stroke="#ffd43b" stroke-width="2"/>
+  </g>
+</svg>
