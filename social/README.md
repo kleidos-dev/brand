@@ -51,7 +51,7 @@ One card system for every repository, 2560 x 1280 (twice the size GitHub recomme
 | Repository | File | Weight | Label | Line | Motif |
 | --- | --- | --- | --- | --- | --- |
 | `kleidos-dev/kleidos` | [`png/github/kleidos.png`](png/github/kleidos.png) | 134 kB | FIRMWARE | Free firmware that turns an ESP32 board into a hardware password manager. | [`typing`](src/cards/motifs/typing.svg) |
-| `kleidos-dev/boards` | [`png/github/boards.png`](png/github/boards.png) | 262 kB | BOARDS | Drawings, measurements, schematics and 3D models of the boards Kleidos runs on. | [`shelf`](src/cards/motifs/shelf.svg) |
+| `kleidos-dev/boards` | [`png/github/boards.png`](png/github/boards.png) | 264 kB | BOARDS | Drawings, measurements, schematics and 3D models of the boards Kleidos runs on. | [`shelf`](src/cards/motifs/shelf.svg) |
 | `kleidos-dev/brand` | [`png/github/brand.png`](png/github/brand.png) | 109 kB | BRAND | The logo, type, colors, tokens and press kit. | [`swatches`](src/cards/motifs/swatches.svg) |
 | `kleidos-dev/agents` | [`png/github/agents.png`](png/github/agents.png) | 122 kB | AGENTS | Skills and rules for the coding agents that work on Kleidos. | [`checklist`](src/cards/motifs/checklist.svg) |
 | `kleidos-dev/.github` | [`png/github/dot-github.png`](png/github/dot-github.png) | 136 kB | COMMUNITY | The organization's profile, contributing guide, security policy and templates. | [`bubbles`](src/cards/motifs/bubbles.svg) |
@@ -84,7 +84,7 @@ The repository card laid out again as a wide strip, for the head of each reposit
 | Repository | Dark theme | Light theme | Label | Line | Motif | Read by the README of |
 | --- | --- | --- | --- | --- | --- | --- |
 | `kleidos-dev/kleidos` | [31 kB](svg/readme/kleidos/banner-dark.svg) | [31 kB](svg/readme/kleidos/banner-light.svg) | FIRMWARE | Free firmware that turns an ESP32 board into a hardware password manager. | [`typing`](src/cards/motifs/typing.svg) | `jmrplens/kleidos` |
-| `kleidos-dev/boards` | [407 kB](svg/readme/boards/banner-dark.svg) | [407 kB](svg/readme/boards/banner-light.svg) | BOARDS | Drawings, measurements, schematics and 3D models of the boards Kleidos runs on. | [`shelf`](src/cards/motifs/shelf.svg) | `kleidos-dev/boards` |
+| `kleidos-dev/boards` | [414 kB](svg/readme/boards/banner-dark.svg) | [415 kB](svg/readme/boards/banner-light.svg) | BOARDS | Drawings, measurements, schematics and 3D models of the boards Kleidos runs on. | [`shelf`](src/cards/motifs/shelf.svg) | `kleidos-dev/boards` |
 | `kleidos-dev/brand` | [23 kB](svg/readme/brand/banner-dark.svg) | [23 kB](svg/readme/brand/banner-light.svg) | BRAND | The logo, type, colors, tokens and press kit. | [`swatches`](src/cards/motifs/swatches.svg) | `kleidos-dev/brand` |
 | `kleidos-dev/brand/social` | [30 kB](svg/readme/social/banner-dark.svg) | [30 kB](svg/readme/social/banner-light.svg) | SOCIAL | The images of every profile and repository card, generated from brand. | [`frames`](src/cards/motifs/frames.svg) | this one, by path |
 | `kleidos-dev/agents` | [25 kB](svg/readme/agents/banner-dark.svg) | [25 kB](svg/readme/agents/banner-light.svg) | AGENTS | Skills and rules for the coding agents that work on Kleidos. | [`checklist`](src/cards/motifs/checklist.svg) | `kleidos-dev/agents` |

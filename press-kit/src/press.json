@@ -102,7 +102,7 @@
               "alt": {"en": "The nine boards Kleidos runs on, drawn at one scale in two rows, each on its unlock screen, under the Kleidos logo and the line 'Your passwords, on a board you already own.', on a white ground.",
                       "es": "Las nueve placas en las que funciona Kleidos, dibujadas a una misma escala en dos filas, cada una en su pantalla de desbloqueo, bajo el logotipo de Kleidos y la frase «Tus contraseñas, en una placa que ya tienes.», sobre fondo blanco."}}}
   ],
-  "screens_note": "Real captures of the firmware's unlock screen, taken over one demo set of entries (committed to the firmware repository on 2026-10-20) and published on kleidos.dev. Each native file is a byte copy of the firmware repository's file under 'from'; 'scale' is the enlarged copy's whole multiple.",
+  "screens_note": "Real captures of the firmware's unlock screen, taken over one demo set of entries at the firmware's UI freezes of December 2026 (committed to the firmware repository from 2026-12-04 to 2026-12-07) and published on kleidos.dev. Each native file is a byte copy of the firmware repository's file under 'from'; 'scale' is the enlarged copy's whole multiple.",
   "screens": {
     "sticks3": {"name": "M5StickS3", "from": "site/media-src/screens/pin-sticks3.png", "size": [135, 240], "scale": 8},
     "m5stickc-plus2": {"name": "M5StickC Plus2", "from": "site/media-src/screens/pin-m5stickc_plus2.png", "size": [135, 240], "scale": 8},

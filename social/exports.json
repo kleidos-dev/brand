@@ -41,8 +41,8 @@
       }
     },
     "png/youtube/banner.png": {
-      "sha256": "f74d29b0c3cff84a0fea338741e6504b1c659d8b73f8e32f9de00c95ee3b3b44",
-      "bytes": 188573,
+      "sha256": "e7928550a04b21ce0aa669462795c8f0bbe205abbdf40f53107842bfbe7d22cb",
+      "bytes": 189375,
       "size": [
         2560,
         1440
@@ -67,15 +67,15 @@
         "../boards/m5stack-core2-v13.svg": "7ec848d2d4c9119a4f85c3f98ccb8b0462c85d77ccd2cc5209f60885306a2fd0",
         "../boards/cardputer.svg": "16c4d3ada7bfbf9304c4a8246e254ea0e8bcb900192f895121535901a984bf6f",
         "../boards/tdeck-plus.svg": "b49edf54bb3324b239074996e0fecd5e3c2e87ce909e2fc3c7880c45ba7179b4",
-        "../press-kit/screens/kleidos-screen-sticks3.png": "ce4548cfe238ff251a58f349e600078064e4da37f02174493b5eab8b06012660",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus2.png": "83f080ae27414d761a63c3ef42be67fb9393ce522ea2af3174c24b2f2f506915",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus1.png": "f797eae6a35fc5cbba40e6ad489340d9ae30e7a8ceaf93116c8474bfd029179f",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus-se.png": "d666c92ed10d9a7355bf193e07a188457c72fc368c0cad42c11523a7bd8205d3",
-        "../press-kit/screens/kleidos-screen-coreink.png": "424536b9dffe1271faaebdf1c7ff936459e636d779b24cd19c1aa26a6e03cea9",
-        "../press-kit/screens/kleidos-screen-cores3-se.png": "9cb7831e0dec53bc7d2de8bf86bec333d1f78e50b468d92c4d3234ea009755e0",
-        "../press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "a73016793851d0a46c9853dade250beb9a920e92129998a86374d6e48f52ca93",
-        "../press-kit/screens/kleidos-screen-cardputer.png": "57d77d274dff42c4cb4d10f6c484745bfe456a764c4f37de16f987002342efc9",
-        "../press-kit/screens/kleidos-screen-tdeck-plus.png": "802cdf42c4676770e3bea58e5f6fd679a510b9c2e06582ae52abd4a7a572e0f7",
+        "../press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus1.png": "79ed3f7e91032436ac60806b35bb9cdab1e18a553b6fab3328ebc25146008c53",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus-se.png": "131ec41617532a50291c0cf9eeae9e63b68182da64d73771131b3eee1dce051d",
+        "../press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
+        "../press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
+        "../press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
+        "../press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
+        "../press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
         "../fonts/inter/Inter-Regular.ttf": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
         "../fonts/inter/Inter-Medium.ttf": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872",
         "../fonts/inter/Inter-Bold.ttf": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f"
@@ -159,8 +159,8 @@
       }
     },
     "png/github/boards.png": {
-      "sha256": "a2e4199c2b269eaa9f1cdea60f880b88e717808cd612d3286b50f2deaf2be0e0",
-      "bytes": 262221,
+      "sha256": "acce882313b40bee2c154ce64c294a41b4d9c8b8c64e3390b13dda18e2c94d28",
+      "bytes": 263899,
       "size": [
         2560,
         1280
@@ -186,15 +186,15 @@
         "../boards/m5stack-core2-v13.svg": "7ec848d2d4c9119a4f85c3f98ccb8b0462c85d77ccd2cc5209f60885306a2fd0",
         "../boards/cardputer.svg": "16c4d3ada7bfbf9304c4a8246e254ea0e8bcb900192f895121535901a984bf6f",
         "../boards/tdeck-plus.svg": "b49edf54bb3324b239074996e0fecd5e3c2e87ce909e2fc3c7880c45ba7179b4",
-        "../press-kit/screens/kleidos-screen-sticks3.png": "ce4548cfe238ff251a58f349e600078064e4da37f02174493b5eab8b06012660",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus2.png": "83f080ae27414d761a63c3ef42be67fb9393ce522ea2af3174c24b2f2f506915",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus1.png": "f797eae6a35fc5cbba40e6ad489340d9ae30e7a8ceaf93116c8474bfd029179f",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus-se.png": "d666c92ed10d9a7355bf193e07a188457c72fc368c0cad42c11523a7bd8205d3",
-        "../press-kit/screens/kleidos-screen-coreink.png": "424536b9dffe1271faaebdf1c7ff936459e636d779b24cd19c1aa26a6e03cea9",
-        "../press-kit/screens/kleidos-screen-cores3-se.png": "9cb7831e0dec53bc7d2de8bf86bec333d1f78e50b468d92c4d3234ea009755e0",
-        "../press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "a73016793851d0a46c9853dade250beb9a920e92129998a86374d6e48f52ca93",
-        "../press-kit/screens/kleidos-screen-cardputer.png": "57d77d274dff42c4cb4d10f6c484745bfe456a764c4f37de16f987002342efc9",
-        "../press-kit/screens/kleidos-screen-tdeck-plus.png": "802cdf42c4676770e3bea58e5f6fd679a510b9c2e06582ae52abd4a7a572e0f7",
+        "../press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus1.png": "79ed3f7e91032436ac60806b35bb9cdab1e18a553b6fab3328ebc25146008c53",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus-se.png": "131ec41617532a50291c0cf9eeae9e63b68182da64d73771131b3eee1dce051d",
+        "../press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
+        "../press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
+        "../press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
+        "../press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
+        "../press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
         "../fonts/inter/Inter-Regular.ttf": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
         "../fonts/inter/Inter-Medium.ttf": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872",
         "../fonts/inter/Inter-Bold.ttf": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f"
@@ -301,13 +301,13 @@
       }
     },
     "svg/readme/boards/banner-dark.svg": {
-      "sha256": "56f4223630b58985faeab0dc8506e51e433c5d9d4968185aa31a240f018d7c20",
-      "bytes": 406732,
+      "sha256": "97500eba817553e976d9ef289419e3e11e185cb0014af2bb7756f6b50c006d93",
+      "bytes": 414444,
       "size": [
         1280,
         400
       ],
-      "drawn_from": "2cce4c10dc14b6ddcb939f85b3e5b0bed9400351afc94312f2df07b9a77879af",
+      "drawn_from": "5d96b2adcaded9e66b8bad17f909ddbc644f7507d24018f399ba103db1f1dedf",
       "inputs": {
         "src/readme/banner.svg": "fb1a9b6795d1064c5f75df88d0e476a0e58171883110dda6bdd5fb5ae733710b",
         "src/cards/motifs/shelf.svg": "9585a2e2bc6291e2899c8c700e482b576af4175acbe3edf1d70a02d6c06efe80",
@@ -328,28 +328,28 @@
         "../boards/m5stack-core2-v13.svg": "7ec848d2d4c9119a4f85c3f98ccb8b0462c85d77ccd2cc5209f60885306a2fd0",
         "../boards/cardputer.svg": "16c4d3ada7bfbf9304c4a8246e254ea0e8bcb900192f895121535901a984bf6f",
         "../boards/tdeck-plus.svg": "b49edf54bb3324b239074996e0fecd5e3c2e87ce909e2fc3c7880c45ba7179b4",
-        "../press-kit/screens/kleidos-screen-sticks3.png": "ce4548cfe238ff251a58f349e600078064e4da37f02174493b5eab8b06012660",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus2.png": "83f080ae27414d761a63c3ef42be67fb9393ce522ea2af3174c24b2f2f506915",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus1.png": "f797eae6a35fc5cbba40e6ad489340d9ae30e7a8ceaf93116c8474bfd029179f",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus-se.png": "d666c92ed10d9a7355bf193e07a188457c72fc368c0cad42c11523a7bd8205d3",
-        "../press-kit/screens/kleidos-screen-coreink.png": "424536b9dffe1271faaebdf1c7ff936459e636d779b24cd19c1aa26a6e03cea9",
-        "../press-kit/screens/kleidos-screen-cores3-se.png": "9cb7831e0dec53bc7d2de8bf86bec333d1f78e50b468d92c4d3234ea009755e0",
-        "../press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "a73016793851d0a46c9853dade250beb9a920e92129998a86374d6e48f52ca93",
-        "../press-kit/screens/kleidos-screen-cardputer.png": "57d77d274dff42c4cb4d10f6c484745bfe456a764c4f37de16f987002342efc9",
-        "../press-kit/screens/kleidos-screen-tdeck-plus.png": "802cdf42c4676770e3bea58e5f6fd679a510b9c2e06582ae52abd4a7a572e0f7",
+        "../press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus1.png": "79ed3f7e91032436ac60806b35bb9cdab1e18a553b6fab3328ebc25146008c53",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus-se.png": "131ec41617532a50291c0cf9eeae9e63b68182da64d73771131b3eee1dce051d",
+        "../press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
+        "../press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
+        "../press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
+        "../press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
+        "../press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
         "../fonts/inter/Inter-Regular.ttf": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
         "../fonts/inter/Inter-Medium.ttf": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872",
         "../fonts/inter/Inter-Bold.ttf": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f"
       }
     },
     "svg/readme/boards/banner-light.svg": {
-      "sha256": "d6ca6970d2d7f824d0405fa775625abe0eafebaf5d08eeb7257035de5f617aa4",
-      "bytes": 406839,
+      "sha256": "efa884f4f04647f1932d23be4f2e540f689917f05f053e8a62fb3fa1dddfbdc7",
+      "bytes": 414551,
       "size": [
         1280,
         400
       ],
-      "drawn_from": "6902dce0f23975f946d1eb064e20c4305efb5a517b1be2be87860e180c6a753a",
+      "drawn_from": "7db25551d1d522d6c53a186241c48e182662384b97aed440870e3abab381a7ce",
       "inputs": {
         "src/readme/banner.svg": "fb1a9b6795d1064c5f75df88d0e476a0e58171883110dda6bdd5fb5ae733710b",
         "src/cards/motifs/shelf.svg": "9585a2e2bc6291e2899c8c700e482b576af4175acbe3edf1d70a02d6c06efe80",
@@ -370,15 +370,15 @@
         "../boards/m5stack-core2-v13.svg": "7ec848d2d4c9119a4f85c3f98ccb8b0462c85d77ccd2cc5209f60885306a2fd0",
         "../boards/cardputer.svg": "16c4d3ada7bfbf9304c4a8246e254ea0e8bcb900192f895121535901a984bf6f",
         "../boards/tdeck-plus.svg": "b49edf54bb3324b239074996e0fecd5e3c2e87ce909e2fc3c7880c45ba7179b4",
-        "../press-kit/screens/kleidos-screen-sticks3.png": "ce4548cfe238ff251a58f349e600078064e4da37f02174493b5eab8b06012660",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus2.png": "83f080ae27414d761a63c3ef42be67fb9393ce522ea2af3174c24b2f2f506915",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus1.png": "f797eae6a35fc5cbba40e6ad489340d9ae30e7a8ceaf93116c8474bfd029179f",
-        "../press-kit/screens/kleidos-screen-m5stickc-plus-se.png": "d666c92ed10d9a7355bf193e07a188457c72fc368c0cad42c11523a7bd8205d3",
-        "../press-kit/screens/kleidos-screen-coreink.png": "424536b9dffe1271faaebdf1c7ff936459e636d779b24cd19c1aa26a6e03cea9",
-        "../press-kit/screens/kleidos-screen-cores3-se.png": "9cb7831e0dec53bc7d2de8bf86bec333d1f78e50b468d92c4d3234ea009755e0",
-        "../press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "a73016793851d0a46c9853dade250beb9a920e92129998a86374d6e48f52ca93",
-        "../press-kit/screens/kleidos-screen-cardputer.png": "57d77d274dff42c4cb4d10f6c484745bfe456a764c4f37de16f987002342efc9",
-        "../press-kit/screens/kleidos-screen-tdeck-plus.png": "802cdf42c4676770e3bea58e5f6fd679a510b9c2e06582ae52abd4a7a572e0f7",
+        "../press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus1.png": "79ed3f7e91032436ac60806b35bb9cdab1e18a553b6fab3328ebc25146008c53",
+        "../press-kit/screens/kleidos-screen-m5stickc-plus-se.png": "131ec41617532a50291c0cf9eeae9e63b68182da64d73771131b3eee1dce051d",
+        "../press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
+        "../press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
+        "../press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
+        "../press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
+        "../press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
         "../fonts/inter/Inter-Regular.ttf": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82",
         "../fonts/inter/Inter-Medium.ttf": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872",
         "../fonts/inter/Inter-Bold.ttf": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f"
@@ -625,8 +625,8 @@
       }
     },
     "previews/contact-sheet.png": {
-      "sha256": "28ddad7f6347bea00f50f55e7a0742adf8f83ef93895ea3aadbad0853e53d70e",
-      "bytes": 297757,
+      "sha256": "9f7c58e4a216badd35dece1412f107d48494b2d2dfacff6542c41e87af12fe57",
+      "bytes": 297729,
       "size": [
         1600,
         1174
@@ -637,12 +637,12 @@
         "tools/previews.py": "82f3b3f1513496871e7c993a065daba43db214e2e13b4e7673c26757e5b4e6ee",
         "png/youtube/avatar.png": "2c3da0cad75450f58413762f68aa29431816094c318931dfad5d074c6d84eeeb",
         "png/makertube/avatar.png": "2b3fe4e72bae79a9b57e3c9dd0bbb12efefbc920c8cb94f25d3b854ba8be16a9",
-        "png/youtube/banner.png": "f74d29b0c3cff84a0fea338741e6504b1c659d8b73f8e32f9de00c95ee3b3b44",
+        "png/youtube/banner.png": "e7928550a04b21ce0aa669462795c8f0bbe205abbdf40f53107842bfbe7d22cb",
         "png/youtube/watermark.png": "15234cd1f5e52fd1c76bb6ca666b6fe6070d9de6c22eddbcd4a80730adea9fba",
         "png/youtube/thumbnail.png": "eb3ba5991f382ecddd8e53bb829aa920af92413158cf3d50220098b4f5f0b0c9",
         "png/makertube/banner.png": "309a8478ec310682d25ba0ae901ef54d527cf97da1c9a813885cafc3d4e51f8e",
         "png/github/kleidos.png": "fe10c02a1de049e03172715a7e839146180bd580e980d3788ad713c9e12157be",
-        "png/github/boards.png": "a2e4199c2b269eaa9f1cdea60f880b88e717808cd612d3286b50f2deaf2be0e0",
+        "png/github/boards.png": "acce882313b40bee2c154ce64c294a41b4d9c8b8c64e3390b13dda18e2c94d28",
         "png/github/brand.png": "19422b55dad99958cbf5020bf9256df57f4cbf3f49eb0af26be3405a767855f9",
         "png/github/agents.png": "dbc62d46bcc4bc5bd95cf7464080872258e88ce6d816b4ccdb45b5d0ebc7ff08",
         "png/github/dot-github.png": "d2243cd79743a92cdbd5bba65bb6aec1ba37c974b210251aacea69e645d1fb60",
@@ -676,8 +676,8 @@
       }
     },
     "previews/youtube-banner.png": {
-      "sha256": "053e27d3c113b304444b73567a318a75d6800c7775957486490303ec4f71ef3b",
-      "bytes": 457815,
+      "sha256": "7c4a4666ebc64914eb77dd6253f758cac5a9264e1c2149c7cc677522b07208e2",
+      "bytes": 459152,
       "size": [
         1360,
         1800
@@ -686,7 +686,7 @@
       "inputs": {
         "pack.json": "9143951134d18079bf6d3c786f56703d077a0f5209754a08c4f5c95aa023f168",
         "tools/previews.py": "82f3b3f1513496871e7c993a065daba43db214e2e13b4e7673c26757e5b4e6ee",
-        "png/youtube/banner.png": "f74d29b0c3cff84a0fea338741e6504b1c659d8b73f8e32f9de00c95ee3b3b44",
+        "png/youtube/banner.png": "e7928550a04b21ce0aa669462795c8f0bbe205abbdf40f53107842bfbe7d22cb",
         "../logo/src/mark.svg": "ee59e2c773b2a540639a74d5980734a6b08193c99aa5714f65d7510423480825",
         "../logo/src/lockups.json": "2e8f54f5a2926103ac201e800bc10ed639665631e4ba362c0972a4f405010fae",
         "../tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
@@ -716,8 +716,8 @@
       }
     },
     "previews/cards.png": {
-      "sha256": "e9fa731491cbcf42dba53fc05f5429048e13b9ab321e0810df9066c2e885916e",
-      "bytes": 1986718,
+      "sha256": "2b9c997a4593101d30d8ee6548b5843c255b37adcfe8237b29d1130127823367",
+      "bytes": 1987264,
       "size": [
         2691,
         4435
@@ -729,7 +729,7 @@
         "src/cards/card.svg": "82b844499ea0d280ef75cdb6a44d6a63c5227c47913534172a054e604c4362dd",
         "src/cards/motifs/shelf.svg": "9585a2e2bc6291e2899c8c700e482b576af4175acbe3edf1d70a02d6c06efe80",
         "png/github/kleidos.png": "fe10c02a1de049e03172715a7e839146180bd580e980d3788ad713c9e12157be",
-        "png/github/boards.png": "a2e4199c2b269eaa9f1cdea60f880b88e717808cd612d3286b50f2deaf2be0e0",
+        "png/github/boards.png": "acce882313b40bee2c154ce64c294a41b4d9c8b8c64e3390b13dda18e2c94d28",
         "png/github/brand.png": "19422b55dad99958cbf5020bf9256df57f4cbf3f49eb0af26be3405a767855f9",
         "png/github/agents.png": "dbc62d46bcc4bc5bd95cf7464080872258e88ce6d816b4ccdb45b5d0ebc7ff08",
         "png/github/dot-github.png": "d2243cd79743a92cdbd5bba65bb6aec1ba37c974b210251aacea69e645d1fb60",
@@ -742,8 +742,8 @@
       }
     },
     "previews/readme-banners.png": {
-      "sha256": "897a8da5a383d5932feb2d1d43df6317733e86ad641bb64840a23aca9a2fc658",
-      "bytes": 1034675,
+      "sha256": "3b4dc6407b770033f92aa8b6655317d8d4a8f1198663c733a0ce7bfa20e6c489",
+      "bytes": 1035003,
       "size": [
         1938,
         5068
@@ -754,8 +754,8 @@
         "tools/previews.py": "82f3b3f1513496871e7c993a065daba43db214e2e13b4e7673c26757e5b4e6ee",
         "svg/readme/kleidos/banner-dark.svg": "18c463425c0dcedc3501831a93c6225e63ce136e78fea1a897b8563e5db57f52",
         "svg/readme/kleidos/banner-light.svg": "86479d7101d64c891236bcfbf95305b3fdd805f7bbc3f30c464797e494025f6a",
-        "svg/readme/boards/banner-dark.svg": "56f4223630b58985faeab0dc8506e51e433c5d9d4968185aa31a240f018d7c20",
-        "svg/readme/boards/banner-light.svg": "d6ca6970d2d7f824d0405fa775625abe0eafebaf5d08eeb7257035de5f617aa4",
+        "svg/readme/boards/banner-dark.svg": "97500eba817553e976d9ef289419e3e11e185cb0014af2bb7756f6b50c006d93",
+        "svg/readme/boards/banner-light.svg": "efa884f4f04647f1932d23be4f2e540f689917f05f053e8a62fb3fa1dddfbdc7",
         "svg/readme/brand/banner-dark.svg": "8ec52c6fea8bad05daae8c481817670c7d684402add6b80a011e1b2192705e17",
         "svg/readme/brand/banner-light.svg": "2331cbd73f7a268034e925d486993990e3a83bdeab60eb5aaf0ae79e287f10b5",
         "svg/readme/social/banner-dark.svg": "e1f6f2a269779a441df74cb4c0184116f4037f3821a25eefe20729756e20b26d",
