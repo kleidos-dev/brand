@@ -16,7 +16,7 @@
     <text id="title.1" x="200" y="594" font-size="256" font-family="Mona Sans" font-weight="650" font-stretch="112.5%" style="font-variation-settings:'opsz' 72" letter-spacing="-0.03em" fill="#00d2ff">On video.</text>
     <rect x="2453" y="266.25" width="360" height="202.5" rx="36" fill="#0f3460" stroke="#00d2ff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M2603 315.5V419.5L2693 367.5Z" fill="#00d2ff" stroke="#00d2ff" stroke-width="12" stroke-linejoin="round"/>
-    <rect id="boards" data-boards="m5stickc-plus2 sticks3 coreink cores3-se tdeck-plus m5stack-core2-v13 cardputer m5stickc-plus1 m5stickc-plus-se" data-gap="7" data-align="center" x="240" y="840" width="3360" height="860" fill="none"/>
+    <rect id="boards" data-boards="m5stickc-plus2 sticks3 coreink cores3-se tdeck-plus m5stack-core2-v13 cardputer m5stickc-plus1 m5stickc-plus-se" data-gap="8" data-align="center" x="240" y="840" width="3360" height="860" fill="none"/>
     <rect x="216" y="1700" width="3408" height="48" fill="#2e3033"/>
     <g class="mark" transform="translate(3300 375) scale(6.4)">
       <circle cx="0" cy="0" r="42" fill="none" stroke="#00D2FF" stroke-width="3"/>

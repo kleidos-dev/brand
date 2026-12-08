@@ -19,9 +19,9 @@
     <path d="M2633 305.5A62 62 0 1 1 2579.31 336.5" fill="none" stroke="#00d2ff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
     <line x1="2633" y1="367.5" x2="2598.36" y2="347.5" stroke="#eceef1" stroke-width="12" stroke-linecap="round"/>
     <circle cx="2633" cy="367.5" r="12" fill="#eceef1"/>
-    <rect id="boards.0" data-boards="sticks3 coreink tdeck-plus cores3-se m5stickc-plus2" data-gap="24" data-align="center" x="240" y="840" width="3360" height="710" fill="none"/>
+    <rect id="boards.0" data-boards="sticks3 coreink tdeck-plus cores3-se m5stickc-plus2" data-gap="25" data-align="center" x="240" y="840" width="3360" height="710" fill="none"/>
     <rect x="216" y="1550" width="3408" height="48" fill="#2e3033"/>
-    <rect id="boards.1" data-boards="m5stickc-plus1 m5stack-core2-v13 cardputer m5stickc-plus-se" data-gap="24" data-align="center" x="240" y="1636" width="3360" height="340" fill="none"/>
+    <rect id="boards.1" data-boards="m5stickc-plus1 m5stack-core2-v13 cardputer m5stickc-plus-se" data-gap="25" data-align="center" x="240" y="1636" width="3360" height="340" fill="none"/>
     <rect x="216" y="1976" width="3408" height="48" fill="#2e3033"/>
     <g class="mark" transform="translate(3300 375) scale(6.4)">
       <circle cx="0" cy="0" r="42" fill="none" stroke="#00D2FF" stroke-width="3"/>
