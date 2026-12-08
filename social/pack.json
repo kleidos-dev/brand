@@ -174,14 +174,14 @@
     },
     {
       "source": "src/youtube/cover-videos.svg",
-      "what": "the cover of the playlist of long videos, on the series template: \"Kleidos.\" and \"On video.\", a 16:9 frame with a play sign beside the mark, and nine boards at one scale on one shelf, the LILYGO T-Deck Plus in the middle, their screens the press kit's unlock captures (of an earlier build of the firmware)",
+      "what": "the cover of the playlist of long videos, on the series template: \"Kleidos.\" and \"On video.\", a 16:9 frame with a play sign beside the mark, and nine boards at one scale on one shelf, the LILYGO T-Deck Plus in the middle, their screens the press kit's unlock captures",
       "outputs": [
         {"file": "png/youtube/cover-videos.png", "px": [3840, 2160], "rule": "youtube-playlist"}
       ]
     },
     {
       "source": "src/youtube/cover-shorts.svg",
-      "what": "the cover of the Shorts playlist, on the series template: \"Shorts.\" and \"Under a minute.\", a vertical frame with a timer beside the mark, and nine boards at one scale on two shelves, the LILYGO T-Deck Plus in the middle of the upper one, their screens the press kit's unlock captures (of an earlier build of the firmware)",
+      "what": "the cover of the Shorts playlist, on the series template: \"Shorts.\" and \"Under a minute.\", a vertical frame with a timer beside the mark, and nine boards at one scale on two shelves, the LILYGO T-Deck Plus in the middle of the upper one, their screens the press kit's unlock captures",
       "outputs": [
         {"file": "png/youtube/cover-shorts.png", "px": [3840, 2160], "rule": "youtube-playlist"}
       ]
