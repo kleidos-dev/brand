@@ -72,7 +72,7 @@ Each image but the screens and the boards ones is also an SVG under [`svg/`](svg
 
 ## The product's screens
 
-Real captures of the firmware's unlock screen, taken from all nine boards over one demo set of entries in December 2026 and published on kleidos.dev. Each comes at its own pixels and enlarged by a whole number, so every pixel stays a square; in the screens image the screens are not at one scale. The captures are of the English interface, in the Spanish image too: only its words around the screens are translated. No capture shows another company's mark.
+Real captures of the firmware's unlock screen at rest, before any entry, taken from all nine boards in December 2026 and published on kleidos.dev. The keyboard boards (Cardputer ADV, T-Deck Plus) ask for a password, the others for a PIN. Each comes at its own pixels and enlarged by a whole number, so every pixel stays a square; in the screens image the screens are not at one scale. The captures are of the English interface, in the Spanish image too: only its words around the screens are translated. No capture shows another company's mark.
 
 <!-- BEGIN GENERATED: screens (tools/build.py); do not edit by hand -->
 

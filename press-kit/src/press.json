@@ -102,17 +102,17 @@
               "alt": {"en": "The nine boards Kleidos runs on, drawn at one scale in two rows, each on its unlock screen, under the Kleidos logo and the line 'Your passwords, on a board you already own.', on a white ground.",
                       "es": "Las nueve placas en las que funciona Kleidos, dibujadas a una misma escala en dos filas, cada una en su pantalla de desbloqueo, bajo el logotipo de Kleidos y la frase «Tus contraseñas, en una placa que ya tienes.», sobre fondo blanco."}}}
   ],
-  "screens_note": "Real captures of the firmware's unlock screen, taken over one demo set of entries at the firmware's UI freezes of December 2026 (committed to the firmware repository from 2026-12-04 to 2026-12-07) and published on kleidos.dev. Each native file is a byte copy of the firmware repository's file under 'from'; 'scale' is the enlarged copy's whole multiple.",
+  "screens_note": "Real captures of the firmware's unlock screen at rest, before any entry, taken at the firmware's UI freezes of December 2026 (committed to the firmware repository from 2026-12-04 to 2026-12-07) and published on kleidos.dev. Each native file has the firmware repository's pixels under 'from', pixel for pixel, with brand's own metadata record; 'scale' is the enlarged copy's whole multiple; 'asks' is the secret the screen asks for, PIN or password.",
   "screens": {
-    "sticks3": {"name": "M5StickS3", "from": "site/media-src/screens/pin-sticks3.png", "size": [135, 240], "scale": 8},
-    "m5stickc-plus2": {"name": "M5StickC Plus2", "from": "site/media-src/screens/pin-m5stickc_plus2.png", "size": [135, 240], "scale": 8},
-    "m5stickc-plus1": {"name": "M5StickC Plus 1.1", "from": "site/media-src/screens/pin-m5stickc_plus1.png", "size": [135, 240], "scale": 8},
-    "m5stickc-plus-se": {"name": "M5StickC Plus SE", "from": "site/media-src/screens/pin-m5stickc_plus_se.png", "size": [135, 240], "scale": 8},
-    "coreink": {"name": "M5Stack CoreInk", "from": "site/media-src/screens/pin-m5core_ink.png", "size": [200, 200], "scale": 6},
-    "cardputer": {"name": "M5Stack Cardputer ADV", "from": "site/media-src/screens/pin-cardputer.png", "size": [240, 135], "scale": 8},
-    "tdeck-plus": {"name": "LILYGO T-Deck Plus", "from": "site/media-src/screens/pin-tdeck.png", "size": [320, 240], "scale": 6},
-    "cores3-se": {"name": "M5Stack CoreS3 SE", "from": "site/media-src/screens/pin-cores3_se.png", "size": [320, 240], "scale": 6},
-    "m5stack-core2-v13": {"name": "M5Stack Core2 v1.3", "from": "site/media-src/screens/pin-core2_v13.png", "size": [320, 240], "scale": 6}
+    "sticks3": {"name": "M5StickS3", "from": "site/media-src/screens/pin-sticks3.png", "size": [135, 240], "scale": 8, "asks": "PIN"},
+    "m5stickc-plus2": {"name": "M5StickC Plus2", "from": "site/media-src/screens/pin-m5stickc_plus2.png", "size": [135, 240], "scale": 8, "asks": "PIN"},
+    "m5stickc-plus1": {"name": "M5StickC Plus 1.1", "from": "site/media-src/screens/pin-m5stickc_plus1.png", "size": [135, 240], "scale": 8, "asks": "PIN"},
+    "m5stickc-plus-se": {"name": "M5StickC Plus SE", "from": "site/media-src/screens/pin-m5stickc_plus_se.png", "size": [135, 240], "scale": 8, "asks": "PIN"},
+    "coreink": {"name": "M5Stack CoreInk", "from": "site/media-src/screens/pin-m5core_ink.png", "size": [200, 200], "scale": 6, "asks": "PIN"},
+    "cardputer": {"name": "M5Stack Cardputer ADV", "from": "site/media-src/screens/pin-cardputer.png", "size": [240, 135], "scale": 8, "asks": "password"},
+    "tdeck-plus": {"name": "LILYGO T-Deck Plus", "from": "site/media-src/screens/pin-tdeck.png", "size": [320, 240], "scale": 6, "asks": "password"},
+    "cores3-se": {"name": "M5Stack CoreS3 SE", "from": "site/media-src/screens/pin-cores3_se.png", "size": [320, 240], "scale": 6, "asks": "PIN"},
+    "m5stack-core2-v13": {"name": "M5Stack Core2 v1.3", "from": "site/media-src/screens/pin-core2_v13.png", "size": [320, 240], "scale": 6, "asks": "PIN"}
   },
   "photos_note": "The owner's own photographs, given for publication. Each file under press-kit/photos/ is written once by kleidos_brand.photos.clean from the camera's file, which is not kept: upright, sRGB, every metadata segment gone. four-boards then had classic corrections only, nothing generated: white balance taken from the white cases, exposure and contrast raised slightly, a light unsharp mask and a 3 % crop on each edge to 4:3. The narrower copies are built from it.",
   "photos": {

@@ -81,6 +81,7 @@ ALLOWED_LICENSES = frozenset({"GPL-3.0-or-later", "MIT", "OFL-1.1"})
 #: The folders that hold a project with a check of its own, which every rule here leaves out: the
 #: social pack (social/tools/check.py), which CI and the pre-commit hook run beside this one.
 OWN_CHECKS = ("social",)
+SCREEN_ASKS = ("PIN", "password")  # the secret an unlock screen asks for
 PICTURE_DIRS = (
     "logo/png",
     "logo/webp",
@@ -209,7 +210,12 @@ def source_findings(root: Path) -> list[str]:
             found += press.findings(image)
     except (ValueError, KeyError, ET.ParseError) as error:
         found.append(f"press-kit/src: {error}")
-    for board in data["screens"]:
+    for board, screen in data["screens"].items():
+        if screen.get("asks") not in SCREEN_ASKS:
+            found.append(
+                f"press.json: the screen {board!r} names no secret it asks for "
+                f"({' or '.join(SCREEN_ASKS)} under 'asks')"
+            )
         native = root / press.SCREENS_DIR / f"kleidos-screen-{board}.png"
         if not native.is_file():
             found.append(f"{native.relative_to(root)}: missing")

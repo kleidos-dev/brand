@@ -338,6 +338,7 @@ def screen(
 ) -> meta.MediaMeta:
     """Return the record of an unlock-screen capture, as captured or enlarged *scale* times."""
     name = screen_["name"]
+    asks = screen_["asks"]
     vendor, note = _vendor(name)
     width, height = screen_["size"]
     if scale:
@@ -357,8 +358,8 @@ def screen(
         path,
         title,
         description,
-        f"The Kleidos unlock screen on the {name}, asking for the PIN",
-        (name, vendor, "unlock screen", "screen capture", "PIN entry"),
+        f"The Kleidos unlock screen on the {name}, asking for the {asks}",
+        (name, vendor, "unlock screen", "screen capture", f"{asks} entry"),
         "screenCapture",
         size,
         credits=(CREDIT_SCREEN_FONTS,),

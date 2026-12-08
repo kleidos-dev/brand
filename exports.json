@@ -854,7 +854,7 @@
       ],
       "drawn_from": "490c1ef34abf43379307222f0747c591f0be50fc45fd101acc4577685466ea22",
       "inputs": {
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-m5stickc-plus2.png": {
@@ -866,7 +866,7 @@
       ],
       "drawn_from": "59f1c4b0c9f3d2a7bb97f22a16077182cdbf5ffa45f7db4ebfc3f2735bea121c",
       "inputs": {
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-m5stickc-plus1.png": {
@@ -878,7 +878,7 @@
       ],
       "drawn_from": "59f1c4b0c9f3d2a7bb97f22a16077182cdbf5ffa45f7db4ebfc3f2735bea121c",
       "inputs": {
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-m5stickc-plus-se.png": {
@@ -890,7 +890,7 @@
       ],
       "drawn_from": "59f1c4b0c9f3d2a7bb97f22a16077182cdbf5ffa45f7db4ebfc3f2735bea121c",
       "inputs": {
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-coreink.png": {
@@ -902,31 +902,31 @@
       ],
       "drawn_from": "18bfc986c86c7d67dbabd62f34dab2ddccc98546abf08fd299b0bd854a246d5c",
       "inputs": {
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-cardputer.png": {
-      "sha256": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-      "bytes": 8249,
+      "sha256": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+      "bytes": 8259,
       "size": [
         240,
         135
       ],
       "drawn_from": "d3455940e80924daf7c862578a59b1845a40c687138b069b5821c56357fc95ba",
       "inputs": {
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-tdeck-plus.png": {
-      "sha256": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
-      "bytes": 10065,
+      "sha256": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
+      "bytes": 10075,
       "size": [
         320,
         240
       ],
       "drawn_from": "81e31ed10303ac3ab937ac38a00e4c372cba15d6a37f9e1e0bf699561cb8c680",
       "inputs": {
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-cores3-se.png": {
@@ -938,7 +938,7 @@
       ],
       "drawn_from": "d8652dec20eab3b613216fa59bc2150ced7317c6a3591ea007143fd588c8f087",
       "inputs": {
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": {
@@ -950,7 +950,7 @@
       ],
       "drawn_from": "d8652dec20eab3b613216fa59bc2150ced7317c6a3591ea007143fd588c8f087",
       "inputs": {
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/photos/kleidos-photo-four-boards.jpg": {
@@ -962,7 +962,7 @@
       ],
       "drawn_from": "36b9c9ed30bfd25397063ed824c87ed94d817439adbd14827a11f1b1a79dec4c",
       "inputs": {
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/images/kleidos-16x9.png": {
@@ -979,7 +979,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-16x9.svg": "7d088b509fbce7539933de092d063d0e880d3bd9099df35f39ad8f1fae1b5868"
       }
     },
@@ -997,7 +997,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-16x9.svg": "7d088b509fbce7539933de092d063d0e880d3bd9099df35f39ad8f1fae1b5868"
       }
     },
@@ -1015,7 +1015,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-16x9.svg": "7d088b509fbce7539933de092d063d0e880d3bd9099df35f39ad8f1fae1b5868"
       }
     },
@@ -1033,7 +1033,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-16x9.svg": "7d088b509fbce7539933de092d063d0e880d3bd9099df35f39ad8f1fae1b5868"
       }
     },
@@ -1051,7 +1051,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-16x9.svg": "7d088b509fbce7539933de092d063d0e880d3bd9099df35f39ad8f1fae1b5868"
       }
     },
@@ -1069,7 +1069,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-16x9.svg": "7d088b509fbce7539933de092d063d0e880d3bd9099df35f39ad8f1fae1b5868"
       }
     },
@@ -1087,7 +1087,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-16x9.svg": "7d088b509fbce7539933de092d063d0e880d3bd9099df35f39ad8f1fae1b5868"
       }
     },
@@ -1105,7 +1105,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-16x9.svg": "7d088b509fbce7539933de092d063d0e880d3bd9099df35f39ad8f1fae1b5868"
       }
     },
@@ -1123,7 +1123,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-1x1.svg": "1d96f96fda4e4f3622f02fa1791237205107a19a1c3aeca2eb1f8238d9b73c5b"
       }
     },
@@ -1141,7 +1141,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-1x1.svg": "1d96f96fda4e4f3622f02fa1791237205107a19a1c3aeca2eb1f8238d9b73c5b"
       }
     },
@@ -1159,7 +1159,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-1x1.svg": "1d96f96fda4e4f3622f02fa1791237205107a19a1c3aeca2eb1f8238d9b73c5b"
       }
     },
@@ -1177,7 +1177,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/hero-1x1.svg": "1d96f96fda4e4f3622f02fa1791237205107a19a1c3aeca2eb1f8238d9b73c5b"
       }
     },
@@ -1195,12 +1195,12 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/screens-16x9.svg": "289a2b81bd89ae1fe772bf288da9f2e5cd14cd50a9ec420368a43bf3bc09b46e",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7"
       }
     },
@@ -1218,12 +1218,12 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/screens-16x9.svg": "289a2b81bd89ae1fe772bf288da9f2e5cd14cd50a9ec420368a43bf3bc09b46e",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7"
       }
     },
@@ -1241,12 +1241,12 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/screens-16x9.svg": "289a2b81bd89ae1fe772bf288da9f2e5cd14cd50a9ec420368a43bf3bc09b46e",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7"
       }
     },
@@ -1264,12 +1264,12 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/screens-16x9.svg": "289a2b81bd89ae1fe772bf288da9f2e5cd14cd50a9ec420368a43bf3bc09b46e",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7"
       }
     },
@@ -1287,7 +1287,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-16x9.svg": "0a0d196881027db99a34d612e10b48b34c313eb97e13e8617206dae09a746c7f",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1296,8 +1296,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1327,7 +1327,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-16x9.svg": "0a0d196881027db99a34d612e10b48b34c313eb97e13e8617206dae09a746c7f",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1336,8 +1336,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1367,7 +1367,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-16x9.svg": "0a0d196881027db99a34d612e10b48b34c313eb97e13e8617206dae09a746c7f",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1376,8 +1376,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1407,7 +1407,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-16x9.svg": "0a0d196881027db99a34d612e10b48b34c313eb97e13e8617206dae09a746c7f",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1416,8 +1416,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1447,7 +1447,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-16x9.svg": "0a0d196881027db99a34d612e10b48b34c313eb97e13e8617206dae09a746c7f",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1456,8 +1456,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1487,7 +1487,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-16x9.svg": "0a0d196881027db99a34d612e10b48b34c313eb97e13e8617206dae09a746c7f",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1496,8 +1496,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1527,7 +1527,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-16x9.svg": "0a0d196881027db99a34d612e10b48b34c313eb97e13e8617206dae09a746c7f",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1536,8 +1536,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1567,7 +1567,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-16x9.svg": "0a0d196881027db99a34d612e10b48b34c313eb97e13e8617206dae09a746c7f",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1576,8 +1576,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1607,7 +1607,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-4x5.svg": "201d10dcd052c2c4d239fb235c9e0194d6074cc4dfe48b127261a02d90325424",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1616,8 +1616,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1647,7 +1647,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-4x5.svg": "201d10dcd052c2c4d239fb235c9e0194d6074cc4dfe48b127261a02d90325424",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1656,8 +1656,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1687,7 +1687,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-4x5.svg": "201d10dcd052c2c4d239fb235c9e0194d6074cc4dfe48b127261a02d90325424",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1696,8 +1696,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1727,7 +1727,7 @@
         "tokens/tokens.json": "07d2aa8c3ae6df685c580ef1ee83a51c6111a06b9c2d8b8174b2170781534666",
         "fonts/mona-sans/MonaSansVF[wdth,opsz,wght].ttf": "9d96bf1303b964cc9101ea2419de780204cb6ace16375b017b66d1fe98a3a435",
         "fonts/mona-sans/MonaSansMonoVF[wght].ttf": "e1d0ba93b9abf682de1bd67d20b58d312fab5d0cbe8fe012e2b1ab7687b42219",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7",
         "press-kit/src/boards-4x5.svg": "201d10dcd052c2c4d239fb235c9e0194d6074cc4dfe48b127261a02d90325424",
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
@@ -1736,8 +1736,8 @@
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
         "boards/boards.json": "ffde9253d2e739fe36390e7a7b4a48e2cb1e2be554eaf864c530e82bceda6e37",
         "boards/sticks3.svg": "8e16361657e54407c4468d3a2f7f0adea7e0492ec6ad91d28dd8e4860f4e2b8a",
         "boards/m5stickc-plus2.svg": "01465e215e19ef431c2f75253a036652ad48cb8cf9536011ab45faad3f24ea61",
@@ -1763,7 +1763,7 @@
       "drawn_from": "490c1ef34abf43379307222f0747c591f0be50fc45fd101acc4577685466ea22",
       "inputs": {
         "press-kit/screens/kleidos-screen-sticks3.png": "eada953ce97a34a5a598c14d409ba5a9c8b99b58839961df887421cfdf4315f5",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-m5stickc-plus2-8x.png": {
@@ -1776,7 +1776,7 @@
       "drawn_from": "59f1c4b0c9f3d2a7bb97f22a16077182cdbf5ffa45f7db4ebfc3f2735bea121c",
       "inputs": {
         "press-kit/screens/kleidos-screen-m5stickc-plus2.png": "4b7d3d67df8eedb8e7b6797e56857a4cf5830d334e6e7ba62190c6f00aa0d722",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-m5stickc-plus1-8x.png": {
@@ -1789,7 +1789,7 @@
       "drawn_from": "59f1c4b0c9f3d2a7bb97f22a16077182cdbf5ffa45f7db4ebfc3f2735bea121c",
       "inputs": {
         "press-kit/screens/kleidos-screen-m5stickc-plus1.png": "79ed3f7e91032436ac60806b35bb9cdab1e18a553b6fab3328ebc25146008c53",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-m5stickc-plus-se-8x.png": {
@@ -1802,7 +1802,7 @@
       "drawn_from": "59f1c4b0c9f3d2a7bb97f22a16077182cdbf5ffa45f7db4ebfc3f2735bea121c",
       "inputs": {
         "press-kit/screens/kleidos-screen-m5stickc-plus-se.png": "131ec41617532a50291c0cf9eeae9e63b68182da64d73771131b3eee1dce051d",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-coreink-6x.png": {
@@ -1815,33 +1815,33 @@
       "drawn_from": "18bfc986c86c7d67dbabd62f34dab2ddccc98546abf08fd299b0bd854a246d5c",
       "inputs": {
         "press-kit/screens/kleidos-screen-coreink.png": "91f4e3a1438b7c95fa6e6e713dfbd3d0f7de069d2a91bb7d003d8e17fd16cc1f",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-cardputer-8x.png": {
-      "sha256": "cc4eb88441f947a5fc33f0cb6a5602044c236d14e8ecc2564cdcaaba7f133ab1",
-      "bytes": 17829,
+      "sha256": "4b88d0f69680f954829a4639aeaa7d8c506da9ae3de4592ffbd273bac810d265",
+      "bytes": 17839,
       "size": [
         1920,
         1080
       ],
       "drawn_from": "d3455940e80924daf7c862578a59b1845a40c687138b069b5821c56357fc95ba",
       "inputs": {
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-tdeck-plus-6x.png": {
-      "sha256": "26bd5babe77089daa264d22863ba7a18d8e75cbecb1292a51868804a98abf348",
-      "bytes": 22264,
+      "sha256": "e3dc5c9da98ef66e39cc66a5fb5ca05a61c57765fd8ee1d27175b8872e240ad3",
+      "bytes": 22274,
       "size": [
         1920,
         1440
       ],
       "drawn_from": "81e31ed10303ac3ab937ac38a00e4c372cba15d6a37f9e1e0bf699561cb8c680",
       "inputs": {
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed",
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-cores3-se-6x.png": {
@@ -1854,7 +1854,7 @@
       "drawn_from": "d8652dec20eab3b613216fa59bc2150ced7317c6a3591ea007143fd588c8f087",
       "inputs": {
         "press-kit/screens/kleidos-screen-cores3-se.png": "e602a6bcd6d60ca614b5e78a15951a73470fb6017b0cd189a1abb59b64dc97d7",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/screens/kleidos-screen-m5stack-core2-v13-6x.png": {
@@ -1867,7 +1867,7 @@
       "drawn_from": "d8652dec20eab3b613216fa59bc2150ced7317c6a3591ea007143fd588c8f087",
       "inputs": {
         "press-kit/screens/kleidos-screen-m5stack-core2-v13.png": "dcc19fa9bec084b02c197683d0463619c4b47934055c9dc77fb42bee6300bd13",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/photos/kleidos-photo-four-boards-1920.jpg": {
@@ -1880,7 +1880,7 @@
       "drawn_from": "36b9c9ed30bfd25397063ed824c87ed94d817439adbd14827a11f1b1a79dec4c",
       "inputs": {
         "press-kit/photos/kleidos-photo-four-boards.jpg": "1d41394cca778628f2fe035d058f6000e73d0b58b5e9f8c56abc3a60d894abb3",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/photos/kleidos-photo-four-boards-1200.jpg": {
@@ -1893,7 +1893,7 @@
       "drawn_from": "36b9c9ed30bfd25397063ed824c87ed94d817439adbd14827a11f1b1a79dec4c",
       "inputs": {
         "press-kit/photos/kleidos-photo-four-boards.jpg": "1d41394cca778628f2fe035d058f6000e73d0b58b5e9f8c56abc3a60d894abb3",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "kicad/preview/kleidos-kicad-fixture-dark.png": {
@@ -3197,27 +3197,27 @@
       }
     },
     "press-kit/screens/kleidos-screen-cardputer.webp": {
-      "sha256": "2b7efdc089e0cd4915f3a79d1385035faa8c5267a8a03faa703218212d88165c",
-      "bytes": 5152,
+      "sha256": "a9df009c2241bc5bc2cfdc218d7f1b14838dc54cf5b8a5dbe0dfc8bd2b0bbd1d",
+      "bytes": 5162,
       "size": [
         240,
         135
       ],
       "drawn_from": "d3455940e80924daf7c862578a59b1845a40c687138b069b5821c56357fc95ba",
       "inputs": {
-        "press-kit/screens/kleidos-screen-cardputer.png": "bb7c010172677de8df684c98852c68e6553f0e21a125e78a97d36f781443a233"
+        "press-kit/screens/kleidos-screen-cardputer.png": "4819bf67df3f72936da1de0011c26e7a066b4ef099a81fda7812044667f056c1"
       }
     },
     "press-kit/screens/kleidos-screen-tdeck-plus.webp": {
-      "sha256": "c40a4d57174aba3bd1c55899ba239a5da503272b33da27a8cdd7df667587f521",
-      "bytes": 5650,
+      "sha256": "27067d41a37c3f4c65659e4436e91bef436cd62f75bc6b8bad2d179807d70b29",
+      "bytes": 5660,
       "size": [
         320,
         240
       ],
       "drawn_from": "81e31ed10303ac3ab937ac38a00e4c372cba15d6a37f9e1e0bf699561cb8c680",
       "inputs": {
-        "press-kit/screens/kleidos-screen-tdeck-plus.png": "444c7206fe25056e062fad32a14f3013738b86104a55c2329159d6992787c31a"
+        "press-kit/screens/kleidos-screen-tdeck-plus.png": "81bcedeb35f2b1aa871e376b4b927f7a2913fec86fefe9e953e6b0d263b0faed"
       }
     },
     "press-kit/screens/kleidos-screen-cores3-se.webp": {
@@ -3254,7 +3254,7 @@
       "drawn_from": "36b9c9ed30bfd25397063ed824c87ed94d817439adbd14827a11f1b1a79dec4c",
       "inputs": {
         "press-kit/photos/kleidos-photo-four-boards.jpg": "1d41394cca778628f2fe035d058f6000e73d0b58b5e9f8c56abc3a60d894abb3",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/images/kleidos-16x9.webp": {
@@ -3654,27 +3654,27 @@
       }
     },
     "press-kit/screens/kleidos-screen-cardputer-8x.webp": {
-      "sha256": "e2cfd1bd0e39a6db1fcfa8752cddb0a77854dec10d8be21fab156217818ff30b",
-      "bytes": 6826,
+      "sha256": "8b5169f981bd775b8302febd40525d5256f248e6332f48e37dd1b9ac98f8410a",
+      "bytes": 6836,
       "size": [
         1920,
         1080
       ],
       "drawn_from": "d3455940e80924daf7c862578a59b1845a40c687138b069b5821c56357fc95ba",
       "inputs": {
-        "press-kit/screens/kleidos-screen-cardputer-8x.png": "cc4eb88441f947a5fc33f0cb6a5602044c236d14e8ecc2564cdcaaba7f133ab1"
+        "press-kit/screens/kleidos-screen-cardputer-8x.png": "4b88d0f69680f954829a4639aeaa7d8c506da9ae3de4592ffbd273bac810d265"
       }
     },
     "press-kit/screens/kleidos-screen-tdeck-plus-6x.webp": {
-      "sha256": "399032fe8475a1fb36ada998d5ee00e644234911e8014bc7d52a09cb4776f2cd",
-      "bytes": 7722,
+      "sha256": "9163f92993d143a956e03195f8af3d855051c18eec8b0c69798298c93636cb7a",
+      "bytes": 7732,
       "size": [
         1920,
         1440
       ],
       "drawn_from": "81e31ed10303ac3ab937ac38a00e4c372cba15d6a37f9e1e0bf699561cb8c680",
       "inputs": {
-        "press-kit/screens/kleidos-screen-tdeck-plus-6x.png": "26bd5babe77089daa264d22863ba7a18d8e75cbecb1292a51868804a98abf348"
+        "press-kit/screens/kleidos-screen-tdeck-plus-6x.png": "e3dc5c9da98ef66e39cc66a5fb5ca05a61c57765fd8ee1d27175b8872e240ad3"
       }
     },
     "press-kit/screens/kleidos-screen-cores3-se-6x.webp": {
@@ -3711,7 +3711,7 @@
       "drawn_from": "36b9c9ed30bfd25397063ed824c87ed94d817439adbd14827a11f1b1a79dec4c",
       "inputs": {
         "press-kit/photos/kleidos-photo-four-boards.jpg": "1d41394cca778628f2fe035d058f6000e73d0b58b5e9f8c56abc3a60d894abb3",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "press-kit/photos/kleidos-photo-four-boards-1200.webp": {
@@ -3724,7 +3724,7 @@
       "drawn_from": "36b9c9ed30bfd25397063ed824c87ed94d817439adbd14827a11f1b1a79dec4c",
       "inputs": {
         "press-kit/photos/kleidos-photo-four-boards.jpg": "1d41394cca778628f2fe035d058f6000e73d0b58b5e9f8c56abc3a60d894abb3",
-        "press-kit/src/press.json": "3750cfe36fcb6a7a358f7eb252b7e6e58dcd53e20d9598656b0a88e1e9b36155"
+        "press-kit/src/press.json": "ae8726e4de01fe5cd2df7b7b4e6de0722f1f24f977d005ea12a10de43dc19bd7"
       }
     },
     "kicad/preview/kleidos-kicad-fixture-dark.webp": {
