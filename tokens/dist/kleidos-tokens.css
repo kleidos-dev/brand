@@ -107,6 +107,10 @@
   --d-pill: 480ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+  --danger: #ff6b6b;
+  --danger-ink: #1a0505;
+  --danger-wash: rgb(255 107 107 / 10%);
+  --danger-line: rgb(255 107 107 / 60%);
   color-scheme: dark;
 }
 
@@ -130,6 +134,10 @@
     --rule: rgb(12 15 19 / 10%);
     --rule-strong: rgb(12 15 19 / 22%);
     --control-line: rgb(12 15 19 / 55%);
+    --danger: #b3261e;
+    --danger-ink: #ffffff;
+    --danger-wash: rgb(179 38 30 / 7%);
+    --danger-line: rgb(179 38 30 / 60%);
     color-scheme: light;
   }
 }
@@ -153,6 +161,10 @@
   --rule: rgb(12 15 19 / 10%);
   --rule-strong: rgb(12 15 19 / 22%);
   --control-line: rgb(12 15 19 / 55%);
+  --danger: #b3261e;
+  --danger-ink: #ffffff;
+  --danger-wash: rgb(179 38 30 / 7%);
+  --danger-line: rgb(179 38 30 / 60%);
   color-scheme: light;
 }
 

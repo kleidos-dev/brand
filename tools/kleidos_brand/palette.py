@@ -43,6 +43,8 @@ ROWS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "web.light.pending",
         ),
     ),
+    ("Danger, dark", ("danger.dark.danger", "danger.dark.danger-ink")),
+    ("Danger, light", ("danger.light.danger", "danger.light.danger-ink")),
     (
         "Device",
         (
@@ -113,6 +115,12 @@ PAIRS: tuple[tuple[str, str, str], ...] = (
     ("web.light.ink", "web.light.ground", "text on the light page"),
     ("web.light.ink-2", "web.light.ground", "second lines on the light page"),
     ("web.light.ink-3", "web.light.ground", "labels on the light page"),
+    ("danger.dark.danger", "web.dark.ground", "an irreversible action on the site's page"),
+    ("danger.dark.danger", "web.dark.raised", "an irreversible action on a raised card"),
+    ("danger.dark.danger-ink", "danger.dark.danger", "words on a danger button"),
+    ("danger.light.danger", "web.light.ground", "an irreversible action on the light page"),
+    ("danger.light.danger", "web.light.surface", "an irreversible action on white"),
+    ("danger.light.danger-ink", "danger.light.danger", "words on a light danger button"),
     ("device.dark.text.primary", "device.dark.bg.base", "text on a panel"),
     ("device.dark.text.secondary", "device.dark.bg.base", "hints on a panel"),
     ("device.dark.status.success", "device.dark.bg.base", "success"),

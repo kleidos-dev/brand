@@ -15,6 +15,7 @@ SPDX-License-Identifier: MIT
 | `social` | here | what an opaque image is painted with: aliases of the groups below, and `rule`, computed |
 | `web` | the firmware repository, mirrored here | the site's token blocks (`site/assets/style.css`), under the names that sheet declares |
 | `device` | the firmware repository, mirrored here | the device's palette (`src/ui/core/theme.h`) and sizes, under the names of the design-system skill's `tokens.json` |
+| `danger` | here | the red of an irreversible or destructive action on a web page, dark and light, under the names a page declares it with (`--danger`, `--danger-ink`, `--danger-wash`, `--danger-line`); on dark an alias of the device's warning red. The site carries none yet (it has no destructive action); the web flasher is its first reader |
 
 The firmware repository is the source of `web` and `device` for now, and this file follows it. [`mirror.json`](mirror.json) records the digests of the files the mirror was last checked against.
 
@@ -29,6 +30,6 @@ prints every difference: the `device` colors against the skill's file and `theme
 `tools/build.py` writes [`dist/`](dist/) from `tokens.json`:
 
 - [`dist/tokens.flat.json`](dist/tokens.flat.json): every opaque color by its dotted name, as lower-case hex. This is what the builders here and in `social` read.
-- [`dist/kleidos-tokens.css`](dist/kleidos-tokens.css): custom properties under the site's own names (`--signal`, `--ink-2`, `--t-hero`), dark on `:root`, the light theme under its two selectors, the device's palette under `[data-kl="device"]`.
+- [`dist/kleidos-tokens.css`](dist/kleidos-tokens.css): custom properties under the site's own names (`--signal`, `--ink-2`, `--t-hero`), dark on `:root`, the light theme under its two selectors (each with the `danger` group after the web tokens), the device's palette under `[data-kl="device"]`.
 
 No C header is generated: the firmware keeps its own `theme.h`, and the sync script compares the values.

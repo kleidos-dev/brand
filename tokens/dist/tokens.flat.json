@@ -89,5 +89,9 @@
   "schematic.light.note": "#0c0f13",
   "schematic.light.dnp": "#c92a2a",
   "schematic.light.addition": "#8a5a00",
-  "schematic.light.rule": "#4a525c"
+  "schematic.light.rule": "#4a525c",
+  "danger.dark.danger": "#ff6b6b",
+  "danger.dark.danger-ink": "#1a0505",
+  "danger.light.danger": "#b3261e",
+  "danger.light.danger-ink": "#ffffff"
 }

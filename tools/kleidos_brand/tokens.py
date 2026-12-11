@@ -34,6 +34,8 @@ FLAT_GROUPS = (
     "device.dark",
     "device.eink",
     "schematic",
+    "danger.dark",
+    "danger.light",
 )
 
 #: The nine type roles of the site and the seven parts each one declares.
@@ -219,7 +221,9 @@ def css(tokens: dict[str, Any]) -> str:
 
     The custom properties carry the site's own names (``--signal``,
     ``--ink-2``, ``--t-hero``), so the site's token blocks can be compared
-    with this file, or replaced by it, line for line.
+    with this file, or replaced by it, line for line. The ``danger`` group,
+    which the site does not carry yet, follows each theme's web tokens under
+    the names a page declares it with (``--danger``, ``--danger-ink``).
     """
     values = resolve(tokens)
     web = tokens["web"]
@@ -229,7 +233,9 @@ def css(tokens: dict[str, Any]) -> str:
             dark.append(f"  --t-{role}{suffix}: {parts[part]['$value']};")
     for name in ("faces", "radius", "motion"):
         dark += _declarations(web[name], values, f"web.{name}")
+    dark += _declarations(tokens["danger"]["dark"], values, "danger.dark")
     light = _declarations(web["light"], values, "web.light")
+    light += _declarations(tokens["danger"]["light"], values, "danger.light")
     device = _declarations(tokens["device"]["dark"], values, "device.dark", "device-")
     eink = _declarations(tokens["device"]["eink"], values, "device.eink", "eink-")
     brand = [f"  --brand-{key}: {values[f'brand.{key}']};" for key in ("signal", "select")]

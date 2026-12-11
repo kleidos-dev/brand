@@ -102,3 +102,50 @@ def test_rgb565_and_print_values() -> None:
     assert tokens.rgb565("#00d2ff") == "0x069F"
     assert tokens.cmyk("#00d2ff") == (100, 18, 0, 0)
     assert tokens.cmyk("#000000") == (0, 0, 0, 100)
+
+
+def test_the_danger_family_follows_each_theme() -> None:
+    loaded = tokens.load(ROOT)
+    values = tokens.resolve(loaded)
+    # On dark the danger red is the device's own warning red, by alias, never a second copy.
+    assert loaded["danger"]["dark"]["danger"]["$value"] == "{device.dark.status.warning}"
+    assert values["danger.dark.danger"] == values["device.dark.status.warning"] == "#ff6b6b"
+    assert values["danger.light.danger"] == "#b3261e"
+    sheet = tokens.css(loaded)
+    root, rest = sheet.split("/* The light theme", 1)
+    system, chosen = rest.split("/* The same theme", 1)
+    names = ("--danger:", "--danger-ink:", "--danger-wash:", "--danger-line:")
+    for name in names:
+        assert root.count(name) == 1 and system.count(name) == 1 and chosen.count(name) == 1
+    assert "--danger: #ff6b6b;" in root and "--danger: #b3261e;" in chosen
+
+    def block(text: str) -> list[str]:
+        return [line.strip() for line in text.splitlines() if line.strip().startswith("--danger")]
+
+    assert block(system) == block(chosen)
+    flat = tokens.flat(loaded)
+    assert flat["danger.light.danger"] == "#b3261e"
+    assert "danger.dark.danger-wash" not in flat
+
+
+@pytest.mark.parametrize(
+    ("color", "ground", "expected"),
+    [
+        ("danger.dark.danger", "web.dark.ground", 7.17),
+        ("danger.dark.danger", "web.dark.surface", 6.59),
+        ("danger.dark.danger", "web.dark.raised", 6.09),
+        ("danger.dark.danger", "web.dark.bg-2", 6.91),
+        ("danger.dark.danger-ink", "danger.dark.danger", 7.09),
+        ("danger.light.danger", "web.light.ground", 5.92),
+        ("danger.light.danger", "web.light.bg-2", 5.46),
+        ("danger.light.danger", "web.light.surface", 6.54),
+        ("danger.light.danger-ink", "danger.light.danger", 6.54),
+    ],
+)
+def test_the_danger_red_reads_as_text_on_every_ground(
+    color: str, ground: str, expected: float
+) -> None:
+    values = tokens.resolve(tokens.load(ROOT))
+    ratio = independent_contrast(values[color], values[ground])
+    assert round(ratio, 2) == expected
+    assert ratio >= 4.5

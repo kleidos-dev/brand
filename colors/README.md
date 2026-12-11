@@ -45,6 +45,10 @@ RGB is the color as a screen shows it (sRGB). The CMYK column is arithmetic from
 | `web.light.signal` | `#00708c` | 0, 112, 140 | 100, 20, 0, 45 | The accent on a light ground, for text and controls; never the mark |
 | `web.light.done` | `#15702f` | 21, 112, 47 | 81, 0, 58, 56 |  |
 | `web.light.pending` | `#8a5a00` | 138, 90, 0 | 0, 35, 100, 46 |  |
+| `danger.dark.danger` | `#ff6b6b` | 255, 107, 107 | 0, 58, 58, 0 | An irreversible or destructive action, its heading, its button and its lock |
+| `danger.dark.danger-ink` | `#1a0505` | 26, 5, 5 | 0, 81, 81, 90 | Words and the lock on a filled danger button |
+| `danger.light.danger` | `#b3261e` | 179, 38, 30 | 0, 79, 83, 30 | An irreversible or destructive action, its heading, its button and its lock |
+| `danger.light.danger-ink` | `#ffffff` | 255, 255, 255 | 0, 0, 0, 0 | Words and the lock on a filled danger button |
 | `device.dark.bg.base` | `#000000` | 0, 0, 0 | 0, 0, 0, 100 | Device screen full-screen background |
 | `device.dark.bg.surface` | `#111111` | 17, 17, 17 | 0, 0, 0, 93 | Cards, headers, dialogs |
 | `device.dark.bg.elevated` | `#1a1a1a` | 26, 26, 26 | 0, 0, 0, 90 | Raised interactive key face (on-screen keyboard); one step above bg.surface |
@@ -98,6 +102,12 @@ WCAG 2 contrast ratios, computed by `tools/kleidos_brand/tokens.py` from the val
 | `web.light.ink` `#0c0f13` | `web.light.ground` `#f2f4f5` | 17.41:1 | text on the light page |
 | `web.light.ink-2` `#4a525c` | `web.light.ground` `#f2f4f5` | 7.18:1 | second lines on the light page |
 | `web.light.ink-3` `#5f6772` | `web.light.ground` `#f2f4f5` | 5.19:1 | labels on the light page |
+| `danger.dark.danger` `#ff6b6b` | `web.dark.ground` `#08090c` | 7.17:1 | an irreversible action on the site's page |
+| `danger.dark.danger` `#ff6b6b` | `web.dark.raised` `#191d24` | 6.09:1 | an irreversible action on a raised card |
+| `danger.dark.danger-ink` `#1a0505` | `danger.dark.danger` `#ff6b6b` | 7.09:1 | words on a danger button |
+| `danger.light.danger` `#b3261e` | `web.light.ground` `#f2f4f5` | 5.92:1 | an irreversible action on the light page |
+| `danger.light.danger` `#b3261e` | `web.light.surface` `#ffffff` | 6.54:1 | an irreversible action on white |
+| `danger.light.danger-ink` `#ffffff` | `danger.light.danger` `#b3261e` | 6.54:1 | words on a light danger button |
 | `device.dark.text.primary` `#e0e0e0` | `device.dark.bg.base` `#000000` | 15.91:1 | text on a panel |
 | `device.dark.text.secondary` `#8899aa` | `device.dark.bg.base` `#000000` | 7.18:1 | hints on a panel |
 | `device.dark.status.success` `#51cf66` | `device.dark.bg.base` `#000000` | 10.47:1 | success |
