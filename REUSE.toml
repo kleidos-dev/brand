@@ -8,8 +8,9 @@ SPDX-PackageDownloadLocation = "https://github.com/kleidos-dev/brand"
 # photographs, the KiCad drawing sheets that embed the mark and their
 # previews, the pages about them, and the social pack under social/ (its SVG
 # sources and motifs, the profile images, repository cards and README
-# banners, their previews and the pack's data). GPL-3.0-or-later, the
-# firmware's license.
+# banners, their previews and the pack's data), and the device UI library
+# under mockups/ (its templates, its data, the screens it holds and the pages
+# and covers drawn from them). GPL-3.0-or-later, the firmware's license.
 #
 # Three things this file cannot express, all stated in TRADEMARKS.md:
 #
@@ -43,15 +44,15 @@ SPDX-License-Identifier = "GPL-3.0-or-later"
 
 # What is more useful to everyone under the MIT License: the tokens and what
 # is generated from them, the tooling (the builders, the checks, their tests,
-# the social pack's exporter, checks and tests,
-# the CI, the quality kit's base configurations, the review bots' and the
-# analysis's settings, the pins), the texts that describe the project (about/
-# and the fact sheets), so anyone can reuse and quote them freely, and the
-# KiCad kit's numbers, themes, helper and fixture. The kit's two drawing
-# sheets and its previews hold the mark: they stay under the artwork's line
-# above. "closest": a file that carries both lines itself (every file in a
-# format with comments does) is read from them, and the rest (JSON, the
-# fixtures, the pins' plain files) from here.
+# the social pack's exporter, checks and tests, the device UI library's
+# builder, checks and tests (mockups/), the CI, the quality kit's base
+# configurations, the review bots' and the analysis's settings, the pins), the
+# texts that describe the project (about/ and the fact sheets), so anyone can
+# reuse and quote them freely, and the KiCad kit's numbers, themes, helper and
+# fixture. The kit's two drawing sheets and its previews hold the mark: they
+# stay under the artwork's line above. "closest": a file that carries both
+# lines itself (every file in a format with comments does) is read from them,
+# and the rest (JSON, the fixtures, the pins' plain files) from here.
 [[annotations]]
 path = [
   "tokens/**",
@@ -59,6 +60,8 @@ path = [
   "tests/**",
   "social/tools/**",
   "social/tests/**",
+  "mockups/tools/**",
+  "mockups/tests/**",
   ".github/**",
   "requirements.txt",
   ".pre-commit-config.yaml",

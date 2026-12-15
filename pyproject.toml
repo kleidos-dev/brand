@@ -21,6 +21,7 @@ known-first-party = [
   "kleidos_brand",
   "cards", "check", "check_metadata", "export", "pack", "previews",
   "readme_banners", "records", "source", "sync_readme_banners",
+  "import_capture", "layout", "library", "pages", "ui_records",
 ]
 
 [tool.mypy]
@@ -29,16 +30,17 @@ strict = true
 enable_error_code = ["ignore-without-code"]
 python_version = "3.15"
 # tools/ is the root the commands and the tests import kleidos_brand from;
-# social/tools/ is the social pack's, whose modules its code and tests
-# import by name.
-mypy_path = ["tools", "social/tools"]
+# social/tools/ is the social pack's and mockups/tools/ the device UI
+# library's, whose modules their code and tests import by name.
+mypy_path = ["tools", "social/tools", "mockups/tools"]
 explicit_package_bases = true
 
-# Two mypy runs, one per group (the quality kit's mypy groups, kleidos-dev/
+# Three mypy runs, one per group (the quality kit's mypy groups, kleidos-dev/
 # .github docs/quality.md): brand's builders and checks, their tests and the
-# KiCad helper; and the social pack's exporter, checks and tests. Both have
-# a check.py, a check_metadata.py and a conftest.py, which one run would
-# hold twice. Together they are every Python file of the tree.
+# KiCad helper; the social pack's exporter, checks and tests; and the device
+# UI library's builder, checks and tests. Each has a check.py and a
+# conftest.py, which one run would hold twice. Together they are every Python
+# file of the tree.
 [[tool.kleidos-quality.mypy-groups]]
 name = "brand"
 files = ["tools", "tests", "kicad"]
@@ -46,6 +48,10 @@ files = ["tools", "tests", "kicad"]
 [[tool.kleidos-quality.mypy-groups]]
 name = "social"
 files = ["social/tools", "social/tests"]
+
+[[tool.kleidos-quality.mypy-groups]]
+name = "mockups"
+files = ["mockups/tools", "mockups/tests"]
 
 # Packages that ship no type information and have no types-* stub package
 # on PyPI (read 2026-11-23): fontTools (no py.typed marker) and uharfbuzz

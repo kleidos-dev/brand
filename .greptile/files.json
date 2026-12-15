@@ -30,6 +30,13 @@
       "scope": [
         "social/**"
       ]
+    },
+    {
+      "path": "mockups/AGENTS.md",
+      "description": "The device UI library's rules: the screen classes, areas and languages, the scenes and their input legends, the pages and covers drawn from brand, and the library's checks.",
+      "scope": [
+        "mockups/**"
+      ]
     }
   ]
 }

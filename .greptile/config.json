@@ -31,8 +31,8 @@
   },
   "fixWithAI": true,
   "hideFooter": true,
-  "instructions": "Review the diff and post inline comments with concrete suggestions. The rules of this repository are in AGENTS.md, kicad/README.md, logo/README.md and, for the social pack under social/, social/AGENTS.md (listed in files.json): cite the rule a finding breaks. Generated files are reviewed through their sources (tools/build.py writes them and CI fails when one is stale), so the ignored paths are not missing from the review. Never comment on the pull request's title or description.",
-  "ignorePatterns": "*.png\n*.webp\n*.jpg\nfonts/**/*.ttf\nfonts/**/OFL.txt\nLICENSE\nLICENSES/\nlogo/svg/\npress-kit/svg/\ncolors/palette.svg\ntokens/dist/\nexports.json\nkicad/style.json\nkicad/kleidos-*.json\nkicad/kleidos-*.kicad_wks\ntokens/mirror.json\nboards/\n.github/quality/*.jsonc\n.github/quality/ruff.toml\n.github/quality/SOURCE.json\n.github/zizmor.yml\n.gitleaks-mac.toml\nsocial/svg/readme/\nsocial/exports.json",
+  "instructions": "Review the diff and post inline comments with concrete suggestions. The rules of this repository are in AGENTS.md, kicad/README.md, logo/README.md and, for the social pack under social/, social/AGENTS.md, and for the device UI library under mockups/, mockups/AGENTS.md (listed in files.json): cite the rule a finding breaks. Generated files are reviewed through their sources (tools/build.py writes them and CI fails when one is stale), so the ignored paths are not missing from the review. Never comment on the pull request's title or description.",
+  "ignorePatterns": "*.png\n*.webp\n*.jpg\nfonts/**/*.ttf\nfonts/**/OFL.txt\nLICENSE\nLICENSES/\nlogo/svg/\npress-kit/svg/\ncolors/palette.svg\ntokens/dist/\nexports.json\nkicad/style.json\nkicad/kleidos-*.json\nkicad/kleidos-*.kicad_wks\ntokens/mirror.json\nboards/\n.github/quality/*.jsonc\n.github/quality/ruff.toml\n.github/quality/SOURCE.json\n.github/zizmor.yml\n.gitleaks-mac.toml\nsocial/svg/readme/\nsocial/exports.json\nmockups/svg/\nmockups/exports.json",
   "rules": [
     {
       "id": "mark-whole",

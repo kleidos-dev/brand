@@ -74,3 +74,10 @@ repos:
         language: system
         pass_filenames: false
         stages: [pre-commit]
+      # The device UI library's own rules, which brand's check leaves to it.
+      - id: mockups-check
+        name: the device UI library's rules (mockups/tools/check.py)
+        entry: .venv/bin/python mockups/tools/check.py
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]

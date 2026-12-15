@@ -87,6 +87,11 @@ reviews:
     # (its PNG files and previews are pictures, above).
     - "!social/svg/readme/**"
     - "!social/exports.json"
+    # Written by the device UI library's mockups/tools/build.py: its pages
+    # (outlined SVG with the captures embedded) and their record (its PNG
+    # and WebP files and its captures are pictures, above).
+    - "!mockups/svg/**"
+    - "!mockups/exports.json"
     # Byte copies of the boards repository's fronts and their manifest,
     # written by tools/sync_from_boards.py --copy: reviewed in boards.
     - "!boards/**"
@@ -179,6 +184,20 @@ reviews:
         A test plants its defect in the throwaway `tree` copy from conftest.py,
         never in the real tree. A test that draws with Chromium carries the
         `browser` marker so it skips where the browser is not installed.
+    - path: "mockups/**"
+      instructions: >-
+        The device UI library: a catalog of SVG pages of the device's screens,
+        by area and screen class, with an input legend per scene. Its rules
+        are mockups/AGENTS.md and its check is mockups/tools/check.py, which
+        CI runs beside brand's. Everything is drawn from brand (mark, lockup,
+        tokens, Mona Sans, the board fronts on the covers only); a frame is a
+        token rectangle, never a drawing of a device. mockups/svg/,
+        mockups/png/, mockups/webp/, mockups/exports.json and the index of
+        mockups/README.md are written by mockups/tools/build.py only; the
+        captures under mockups/captures/ come in through
+        mockups/tools/import_capture.py and show no hardware address, device
+        or host name, or another company's mark. A Spanish text in
+        library.json never says "vault" or "bóveda".
     - path: "social/**"
       instructions: >-
         The social pack, moved here from the kleidos-dev/social repository

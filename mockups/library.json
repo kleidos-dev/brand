@@ -1,0 +1,162 @@
+{
+  "$comment": "The device UI library's one data file: the screen classes, the areas, the languages, the gestures an input legend names, every scene and every page. The builder (tools/build.py) and the check (tools/check.py) read it; nothing else says what the library holds. Kept by hand.",
+  "schema": 1,
+  "firmware": {
+    "version": "0.1.0",
+    "manifest_digest": null
+  },
+  "languages": {
+    "en": "English",
+    "es": "Español",
+    "fr": "Français",
+    "de": "Deutsch",
+    "it": "Italiano"
+  },
+  "words": {
+    "library": {
+      "en": "Device UI library",
+      "es": "Biblioteca de la interfaz del dispositivo",
+      "fr": "Bibliothèque de l’interface de l’appareil",
+      "de": "Bibliothek der Geräteoberfläche",
+      "it": "Libreria dell’interfaccia del dispositivo"
+    },
+    "inputs": {
+      "en": "Inputs",
+      "es": "Controles",
+      "fr": "Commandes",
+      "de": "Eingaben",
+      "it": "Comandi"
+    },
+    "legend": {
+      "en": "What each input does",
+      "es": "Qué hace cada control",
+      "fr": "Ce que fait chaque commande",
+      "de": "Was jede Eingabe bewirkt",
+      "it": "Cosa fa ogni comando"
+    },
+    "areas": {
+      "en": "Areas",
+      "es": "Áreas",
+      "fr": "Domaines",
+      "de": "Bereiche",
+      "it": "Aree"
+    },
+    "fleet": {
+      "en": "The fleet",
+      "es": "Toda la flota",
+      "fr": "Toute la flotte",
+      "de": "Die ganze Flotte",
+      "it": "Tutta la flotta"
+    }
+  },
+  "classes": {
+    "stick": {
+      "title": {"en": "Sticks", "es": "Sticks", "fr": "Sticks", "de": "Sticks", "it": "Sticks"},
+      "boards": ["sticks3", "m5stickc-plus2", "m5stickc-plus1", "m5stickc-plus-se"],
+      "panel": [135, 240],
+      "scale": 3,
+      "ground": "dark",
+      "legend": "side",
+      "actions_required": true,
+      "inputs": {
+        "A": {"en": "Front key A", "es": "Botón frontal A", "fr": "Touche frontale A", "de": "Fronttaste A", "it": "Tasto frontale A"},
+        "B": {"en": "Side key B", "es": "Botón lateral B", "fr": "Touche latérale B", "de": "Seitentaste B", "it": "Tasto laterale B"},
+        "PWR": {"en": "Power key: always locks", "es": "Botón de encendido: siempre bloquea", "fr": "Touche marche : verrouille toujours", "de": "Ein-Taste: sperrt immer", "it": "Tasto di accensione: blocca sempre"},
+        "IMU": {"en": "Motion sensor, where fitted", "es": "Sensor de movimiento, si lo hay", "fr": "Capteur de mouvement, s’il existe", "de": "Bewegungssensor, falls vorhanden", "it": "Sensore di movimento, se presente"}
+      }
+    },
+    "core": {
+      "title": {"en": "Core2 and CoreS3", "es": "Core2 y CoreS3", "fr": "Core2 et CoreS3", "de": "Core2 und CoreS3", "it": "Core2 e CoreS3"},
+      "boards": ["cores3-se", "m5stack-core2-v13"],
+      "panel": [320, 240],
+      "scale": 2,
+      "ground": "dark",
+      "legend": "below",
+      "actions_required": false,
+      "inputs": {
+        "A": {"en": "Touch zone A, left", "es": "Zona táctil A, izquierda", "fr": "Zone tactile A, à gauche", "de": "Touchzone A, links", "it": "Zona touch A, a sinistra"},
+        "B": {"en": "Touch zone B, center", "es": "Zona táctil B, centro", "fr": "Zone tactile B, au centre", "de": "Touchzone B, Mitte", "it": "Zona touch B, al centro"},
+        "C": {"en": "Touch zone C, right", "es": "Zona táctil C, derecha", "fr": "Zone tactile C, à droite", "de": "Touchzone C, rechts", "it": "Zona touch C, a destra"},
+        "GLASS": {"en": "Touch screen", "es": "Pantalla táctil", "fr": "Écran tactile", "de": "Touchscreen", "it": "Schermo touch"}
+      }
+    },
+    "cardputer": {
+      "title": {"en": "Cardputer", "es": "Cardputer", "fr": "Cardputer", "de": "Cardputer", "it": "Cardputer"},
+      "boards": ["cardputer"],
+      "panel": [240, 135],
+      "scale": 2,
+      "ground": "dark",
+      "legend": "below",
+      "actions_required": false,
+      "inputs": {
+        "KEYS": {"en": "Keyboard", "es": "Teclado", "fr": "Clavier", "de": "Tastatur", "it": "Tastiera"},
+        "ENTER": {"en": "Enter key", "es": "Tecla Intro", "fr": "Touche Entrée", "de": "Eingabetaste", "it": "Tasto Invio"},
+        "ARROWS": {"en": "Arrow keys", "es": "Flechas", "fr": "Flèches", "de": "Pfeiltasten", "it": "Frecce"},
+        "G0": {"en": "G0 key", "es": "Botón G0", "fr": "Touche G0", "de": "G0-Taste", "it": "Tasto G0"}
+      }
+    },
+    "tdeck": {
+      "title": {"en": "T-Deck", "es": "T-Deck", "fr": "T-Deck", "de": "T-Deck", "it": "T-Deck"},
+      "boards": ["tdeck-plus"],
+      "panel": [320, 240],
+      "scale": 2,
+      "ground": "dark",
+      "legend": "below",
+      "actions_required": false,
+      "inputs": {
+        "KEYS": {"en": "Keyboard", "es": "Teclado", "fr": "Clavier", "de": "Tastatur", "it": "Tastiera"},
+        "ENTER": {"en": "Enter key", "es": "Tecla Intro", "fr": "Touche Entrée", "de": "Eingabetaste", "it": "Tasto Invio"},
+        "BALL": {"en": "Trackball", "es": "Bola de navegación", "fr": "Boule de commande", "de": "Trackball", "it": "Trackball"},
+        "GLASS": {"en": "Touch screen", "es": "Pantalla táctil", "fr": "Écran tactile", "de": "Touchscreen", "it": "Schermo touch"}
+      }
+    },
+    "coreink": {
+      "title": {"en": "CoreInk", "es": "CoreInk", "fr": "CoreInk", "de": "CoreInk", "it": "CoreInk"},
+      "boards": ["coreink"],
+      "panel": [200, 200],
+      "scale": 2,
+      "ground": "paper",
+      "legend": "below",
+      "actions_required": false,
+      "inputs": {
+        "UP": {"en": "Dial, up", "es": "Rueda, arriba", "fr": "Molette, vers le haut", "de": "Drehrad, nach oben", "it": "Rotella, su"},
+        "OK": {"en": "Dial, press", "es": "Rueda, pulsar", "fr": "Molette, appui", "de": "Drehrad, drücken", "it": "Rotella, pressione"},
+        "DOWN": {"en": "Dial, down", "es": "Rueda, abajo", "fr": "Molette, vers le bas", "de": "Drehrad, nach unten", "it": "Rotella, giù"},
+        "SIDE": {"en": "Side key", "es": "Botón lateral", "fr": "Touche latérale", "de": "Seitentaste", "it": "Tasto laterale"},
+        "TOP": {"en": "Top key", "es": "Botón superior", "fr": "Touche du haut", "de": "Obere Taste", "it": "Tasto superiore"}
+      }
+    }
+  },
+  "areas": {
+    "00-foundations": {"en": "Foundations", "es": "Fundamentos", "fr": "Fondations", "de": "Grundlagen", "it": "Fondamenti"},
+    "01-lock": {"en": "Lock", "es": "Bloqueo", "fr": "Verrouillage", "de": "Sperre", "it": "Blocco"},
+    "02-onboarding": {"en": "Onboarding", "es": "Primeros pasos", "fr": "Premiers pas", "de": "Einrichtung", "it": "Primi passi"},
+    "03-keychain": {"en": "Keychain", "es": "Llavero", "fr": "Trousseau", "de": "Schlüsselbund", "it": "Portachiavi"},
+    "04-credential": {"en": "Credential", "es": "Credencial", "fr": "Identifiant", "de": "Zugangsdaten", "it": "Credenziale"},
+    "05-settings": {"en": "Settings", "es": "Ajustes", "fr": "Réglages", "de": "Einstellungen", "it": "Impostazioni"},
+    "06-popups": {"en": "Popups and dialogs", "es": "Avisos y diálogos", "fr": "Fenêtres et dialogues", "de": "Hinweise und Dialoge", "it": "Avvisi e dialoghi"},
+    "07-connectivity": {"en": "Connectivity", "es": "Conectividad", "fr": "Connectivité", "de": "Verbindungen", "it": "Connettività"},
+    "08-sd-backup": {"en": "SD backup", "es": "Copia en SD", "fr": "Sauvegarde SD", "de": "SD-Sicherung", "it": "Backup su SD"},
+    "09-system": {"en": "System", "es": "Sistema", "fr": "Système", "de": "System", "it": "Sistema"}
+  },
+  "gestures": {
+    "press": {"timed": "never", "en": "Short press", "es": "Pulsación corta", "fr": "Appui court", "de": "Kurz drücken", "it": "Pressione breve"},
+    "hold": {"timed": "always", "en": "Hold", "es": "Mantener", "fr": "Maintenir", "de": "Halten", "it": "Tenere premuto"},
+    "release": {"timed": "never", "en": "Let go early", "es": "Soltar antes", "fr": "Relâcher avant", "de": "Früher loslassen", "it": "Rilasciare prima"},
+    "repeat": {"timed": "optional", "en": "Hold to repeat", "es": "Mantener para repetir", "fr": "Maintenir pour répéter", "de": "Halten zum Wiederholen", "it": "Tenere premuto per ripetere"},
+    "double": {"timed": "never", "en": "Double press", "es": "Doble pulsación", "fr": "Double appui", "de": "Doppelt drücken", "it": "Doppia pressione"},
+    "tap": {"timed": "never", "en": "Tap", "es": "Toque", "fr": "Toucher", "de": "Antippen", "it": "Tocco"},
+    "swipe": {"timed": "never", "en": "Swipe", "es": "Deslizar", "fr": "Glisser", "de": "Wischen", "it": "Scorrere"},
+    "roll": {"timed": "never", "en": "Roll", "es": "Girar", "fr": "Rouler", "de": "Rollen", "it": "Ruotare"},
+    "type": {"timed": "never", "en": "Type", "es": "Escribir", "fr": "Saisir", "de": "Eingeben", "it": "Digitare"},
+    "shake": {"timed": "never", "en": "Shake", "es": "Agitar", "fr": "Secouer", "de": "Schütteln", "it": "Scuotere"}
+  },
+  "provenance": {
+    "catalog": {"en": "Catalog composition", "es": "Composición de catálogo", "fr": "Composition de catalogue", "de": "Katalogkomposition", "it": "Composizione di catalogo"},
+    "real": {"en": "Real composition", "es": "Composición real", "fr": "Composition réelle", "de": "Echte Komposition", "it": "Composizione reale"}
+  },
+  "scenes": [],
+  "pages": [
+    {"kind": "cover", "class": "stick", "lang": "en"}
+  ]
+}

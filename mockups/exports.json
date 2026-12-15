@@ -1,0 +1,30 @@
+{
+  "$comment": "Written by tools/build.py: for each page, the digest of what it is drawn from, the browser that drew it and the bytes of each of its files; for each capture, its bytes. Do not edit; run the builder.",
+  "webp": {
+    "pillow": "13.0.0",
+    "libwebp": "1.6.0",
+    "lossless": {
+      "lossless": true,
+      "quality": 100,
+      "method": 6,
+      "exact": true
+    },
+    "lossy": {
+      "lossless": false,
+      "quality": 90,
+      "method": 6
+    }
+  },
+  "meta_profile": "kleidos-media-meta/1",
+  "pages": {
+    "svg/covers/kleidos-ui-cover-stick-en.svg": {
+      "inputs": "ba91918a5936829d1fc2dfeea182299e09ce0fc16f809eed488e32c23ea0c816",
+      "chromium": "159.0.8154.6",
+      "drawn_from": "c2d050e8477ca82b0b2b26b603161149fe1e68249694db885d316a4715186748",
+      "svg": "27ad52ce6252765c1d76b87ccb3fbc30daff542b03a6252b581aace9b5377d82",
+      "png": "716c5713d56b838b6bf9df9f312e0823ae6de0baa7ba735e0e4374bebdb5248e",
+      "webp": "12a8c308e806ec3b361a739eb33accaeb41c29568f775dec34c9829f1972fcc2"
+    }
+  },
+  "captures": {}
+}

@@ -683,7 +683,7 @@ def test_a_picture_out_of_place_is_refused(tree: Path) -> None:
 def test_the_social_pack_is_left_to_its_own_check(tree: Path) -> None:
     # The same stray picture brand refuses at its root is the social pack's to judge under social/
     # (social/tools/check.py refuses it there); brand's rules leave the folder alone.
-    assert check.OWN_CHECKS == ("social",)
+    assert check.OWN_CHECKS == ("social", "mockups")
     for name in ("social/notes/mark.png", "notes/mark.png"):
         shutil.copyfile(tree / "logo/png/kleidos-mark-64.png", planted(tree, name))
     assert found(tree, "notes/mark.png", "outside")

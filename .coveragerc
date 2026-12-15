@@ -3,13 +3,14 @@
 #
 # coverage.py for the CI's test job (pytest --cov), whose report SonarQube
 # Cloud reads. The source is the repository root, so the report names every
-# file from there (tools/check.py, social/tools/check.py): brand and its
-# social pack both have a check.py and a check_metadata.py, and a report
-# relative to each code root would name both "check.py", keep one and leave
-# the scanner unable to place either (tests/test_coverage_report.py). The
-# tests are left out; everything else that is Python is code, the code roots
-# of sonar-project.properties (brand's tools/, the KiCad helper and the
-# social pack's tools/, whose tests run in a second pytest, appended).
+# file from there (tools/check.py, social/tools/check.py,
+# mockups/tools/check.py): brand, its social pack and its device UI library
+# each have a check.py, and a report relative to each code root would name
+# them all "check.py", keep one and leave the scanner unable to place either
+# (tests/test_coverage_report.py). The tests are left out; everything else
+# that is Python is code, the code roots of sonar-project.properties (brand's
+# tools/, the KiCad helper, the social pack's tools/ and the library's
+# mockups/tools/, whose tests run in a second and a third pytest, appended).
 # Branches are measured too, and paths are relative, as the scanner on GitHub
 # Actions needs.
 [run]
@@ -19,6 +20,7 @@ source = .
 omit =
     tests/*
     social/tests/*
+    mockups/tests/*
     .venv/*
 
 [report]

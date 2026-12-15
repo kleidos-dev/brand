@@ -12,12 +12,22 @@ locale = "en-us"
 extend-ignore-re = [
   "\"[A-Za-z0-9+/]{60,}={0,2}\"",
   "\\b[0-9a-f]{64}\\b",
+  # The first twelve of a page's digest, as the device UI library prints it
+  # in a page's footer ("v0.1.0 · <digest>") and in its README's index.
+  "· [0-9a-f]{12}\\b",
+  "`[0-9a-f]{12}`",
   # "PNGs", the plural of the format's name, which typos splits into "PN".
   "\\bPNGs\\b",
   # A commit subject of the kleidos-dev/social repository, quoted as it was
   # written in the history social/MOVED.md lists.
   "Analyse with SonarCloud without a stored token",
 ]
+
+[files]
+# The device UI library's data holds every word of its pages in the five
+# languages of the firmware's catalog; an English dictionary reads the
+# French, German, Italian and Spanish ones as misspellings.
+extend-exclude = ["mockups/library.json"]
 
 [default.extend-identifiers]
 # A JPEG's application segments, APP0 to APP15, as the format names them.
@@ -30,10 +40,15 @@ wdth = "wdth"
 ALPH = "ALPH"
 # Spanish words of the Spanish texts and of the words of the press images
 # (about/es/, press-kit/es/, press-kit/src/press.json and what is drawn
-# from it), which an English dictionary reads as misspellings.
+# from it, and the Spanish records of the device UI library's pages,
+# mockups/tools/ui_records.py), which an English dictionary reads as
+# misspellings.
 autor = "autor"
+clase = "clase"
+clases = "clases"
 compres = "compres"
 confirmas = "confirmas"
+controles = "controles"
 credencial = "credencial"
 exportes = "exportes"
 foto = "foto"

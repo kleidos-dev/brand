@@ -48,7 +48,7 @@ jobs:
     name: "⚡ Quick"
     uses: kleidos-dev/.github/.github/workflows/quick.yml@v3
     with:
-      skip: brand-check,social-check
+      skip: brand-check,social-check,mockups-check
     permissions:
       contents: read
 
@@ -88,6 +88,11 @@ jobs:
           KLEIDOS_DENY_EXTRA: ${{ secrets.KLEIDOS_DENY_EXTRA }}
           KLEIDOS_DENY_OPTIONAL: ${{ secrets.KLEIDOS_DENY_EXTRA == '' && '1' || '0' }}
         run: python social/tools/check.py
+      - name: The device UI library's rules and pages (no browser)
+        env:
+          KLEIDOS_DENY_EXTRA: ${{ secrets.KLEIDOS_DENY_EXTRA }}
+          KLEIDOS_DENY_OPTIONAL: ${{ secrets.KLEIDOS_DENY_EXTRA == '' && '1' || '0' }}
+        run: python mockups/tools/check.py
 
   # The tests, with the coverage report SonarQube Cloud reads (.coveragerc:
   # every file named from the repository root, so brand's check.py and the
@@ -111,9 +116,11 @@ jobs:
         python -m playwright install --with-deps chromium
         && export KLEIDOS_DENY_OPTIONAL=1
         && python -m pytest -rs --cov --cov-report= tests
-        && python -m pytest -rs --cov --cov-append --cov-report=xml:coverage.xml social/tests
+        && python -m pytest -rs --cov --cov-append --cov-report= social/tests
+        && python -m pytest -rs --cov --cov-append --cov-report=xml:coverage.xml mockups/tests
         && python tools/build.py --check --tolerant
         && python social/tools/export.py --check --tolerant
+        && python mockups/tools/build.py --check --tolerant
       timeout-minutes: 45
     permissions:
       contents: read

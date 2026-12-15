@@ -33,8 +33,9 @@ What it holds:
              stated in TRADEMARKS.md;
 - public:    nothing private, no picture out of place, no board drawing outside boards/, no
              registered-trademark sign but a board's own print;
-- social:    the social pack under social/ is a project of its own inside this tree: its files are
-             held by its own check (social/tools/check.py) and left out of every rule here, the
+- social:    the social pack under social/ and the device UI library under mockups/ are projects
+             of their own inside this tree: their files are held by their own checks
+             (social/tools/check.py, mockups/tools/check.py) and left out of every rule here, the
              licensing of brand's REUSE.toml and LICENSES/ excepted;
 - metadata:  every published picture and SVG carries exactly the metadata its record gives
              (kleidos_brand.meta: title, description, alt text, creator, copyright line, license
@@ -79,8 +80,9 @@ from kleidos_brand import (
 
 ALLOWED_LICENSES = frozenset({"GPL-3.0-or-later", "MIT", "OFL-1.1"})
 #: The folders that hold a project with a check of its own, which every rule here leaves out: the
-#: social pack (social/tools/check.py), which CI and the pre-commit hook run beside this one.
-OWN_CHECKS = ("social",)
+#: social pack (social/tools/check.py) and the device UI library (mockups/tools/check.py), which
+#: CI and the pre-commit hooks run beside this one.
+OWN_CHECKS = ("social", "mockups")
 SCREEN_ASKS = ("PIN", "password")  # the secret an unlock screen asks for
 PICTURE_DIRS = (
     "logo/png",
