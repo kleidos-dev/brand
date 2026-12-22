@@ -9,7 +9,8 @@
 # social pack's under social/, the KiCad kit) is a job of its own.
 #
 #   ⚡ Quick ──────────┬─ 🧪 Check ── 📊 Sonar
-#   🧭 Tree rules ─────┴─ 🧫 KiCad kit
+#   🧭 Tree rules ─────┼─ 🧫 KiCad kit
+#                      └─ 🖼️ Library pictures
 #
 # Quick: lint (every hook, the kit's policy), licensing, the secrets and MAC
 # scan, and on a pull request the commit messages. Check: the tests and the
@@ -19,8 +20,8 @@
 # The last job, ✅ Check, is the one required check: it needs every other
 # job of this file, always runs, and fails unless each succeeded or was
 # skipped with leave (MAY_SKIP). The weekly run is for OSV: a new advisory
-# against unchanged dependencies turns it red. It skips the KiCad export
-# and SonarCloud.
+# against unchanged dependencies turns it red, and it draws every page of the
+# device UI library. It skips the KiCad export and SonarCloud.
 name: CI
 
 on:
@@ -98,10 +99,12 @@ jobs:
   # every file named from the repository root, so brand's check.py and the
   # pack's are two files; relative paths; branches): brand's, then the pack's
   # in a second pytest appended to the same data, since both import modules
-  # named check and export from their own tools/. Then the pictures of both
-  # drawn again within tolerance: exact pixels are the exporting machine's to
-  # compare, since this runner's Chromium draws an edge a shade apart, so
-  # gross drift (a shape out of place, a picture not redrawn) fails here. The
+  # named check and export from their own tools/, and the device UI library's
+  # in a third. Then brand's and the pack's pictures drawn again within
+  # tolerance: exact pixels are the exporting machine's to compare, since this
+  # runner's Chromium draws an edge a shade apart, so gross drift (a shape out
+  # of place, a picture not redrawn) fails here. The library's pictures are
+  # the job below's. The
   # tree job holds the metadata to the private deny-list, so here identity is
   # only warned about (KLEIDOS_DENY_OPTIONAL). The same call runs mypy and
   # OSV.
@@ -120,10 +123,63 @@ jobs:
         && python -m pytest -rs --cov --cov-append --cov-report=xml:coverage.xml mockups/tests
         && python tools/build.py --check --tolerant
         && python social/tools/export.py --check --tolerant
-        && python mockups/tools/build.py --check --tolerant
       timeout-minutes: 45
     permissions:
       contents: read
+
+  # The device UI library's PNG and WebP pages, which are never committed
+  # (owner, 2026-12-20): drawn here from the committed SVG pages and kept as
+  # the run's artifact. This is the one job that draws a library page with
+  # Chromium: check's tools/build.py --check --tolerant draws brand's and the
+  # pack's pictures, and the library's tests draw with a stand-in browser. A
+  # pull request or a push draws the pages whose SVG or record changed since
+  # its base, and every page when what they are all drawn with changed (the
+  # library's or brand's drawing code, requirements.txt); the weekly run, a
+  # manual run and a push with no base (a new branch) draw every page. Each
+  # picture drawn is held to what mockups/exports.json records of it: no cell
+  # of its 32 x 32 gray thumbnail more than 4 apart from the recorded one's
+  # (this runner drew every page 0 apart from the macOS records; one word gone
+  # moves its cell 16), so a page whose SVG no longer draws the picture the
+  # builder drew fails here. It runs beside check, so it adds no time to a run.
+  pictures:
+    name: "🖼️ Library pictures"
+    needs: [quick, tree]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The base of a pull request or a push, to tell which pages changed.
+          fetch-depth: 0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install the pinned stack and Chromium
+        run: |
+          python -I -m pip install --require-hashes -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Draw the pages that changed, or every page
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" == "schedule" || "$EVENT" == "workflow_dispatch" || -z "$BASE" || "$BASE" =~ ^0+$ ]]; then
+            python mockups/tools/build.py --raster
+          else
+            python mockups/tools/build.py --raster --since "$BASE"
+          fi
+      - name: Keep the pictures drawn
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: library-pictures
+          path: |
+            mockups/png/
+            mockups/webp/
+          if-no-files-found: ignore
+          retention-days: 30
 
   # The KiCad kit through the KiCad that boards and the meter export with
   # (10.0.8): the fixture on each ground, ERC clean, both exports written with
@@ -189,7 +245,7 @@ jobs:
 
   done:
     name: "✅ Check"
-    needs: [quick, check, tree, kicad, sonar]
+    needs: [quick, check, tree, pictures, kicad, sonar]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

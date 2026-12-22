@@ -128,6 +128,51 @@ def drift(first: bytes, second: bytes, step: int = 24) -> float | None:
         return far / (one.size[0] * one.size[1])
 
 
+#: The side of the gray square a picture is boiled down to before two are compared by likeness.
+LIKENESS_SIDE = 32
+
+
+def pixel_digest(image: Any) -> str:
+    """Return the SHA-256 of an image's pixels as RGB, whatever file held them."""
+    import hashlib
+
+    return hashlib.sha256(image.convert("RGB").tobytes()).hexdigest()
+
+
+def thumbnail(image: Any) -> bytes:
+    """Return an image boiled down to a small square of gray, the same whatever its size and
+    however it was encoded."""
+    from PIL import Image
+
+    small = image.convert("L").resize((LIKENESS_SIDE, LIKENESS_SIDE), Image.Resampling.BOX)
+    gray: bytes = small.tobytes()
+    return gray
+
+
+def likeness(data: bytes) -> tuple[tuple[int, int], str, bytes]:
+    """Return what a picture's file is compared by: its size, its pixel digest, its thumbnail."""
+    from PIL import Image
+
+    with Image.open(io.BytesIO(data)) as opened:
+        pixels = opened.convert("RGB")
+    return pixels.size, pixel_digest(pixels), thumbnail(pixels)
+
+
+def unlikeness(first: bytes, second: bytes) -> float:
+    """Return the mean difference of two thumbnails, 0 (the same) to 255."""
+    return sum(abs(a - b) for a, b in zip(first, second, strict=True)) / len(first)
+
+
+def farthest(first: bytes, second: bytes) -> int:
+    """Return the largest difference of one cell of two thumbnails, 0 (the same) to 255.
+
+    A mean spreads a change over the whole picture, so a part of a large page
+    gone or moved (a block of text, a row of a legend) moves it by a fraction;
+    the cell that holds the change moves by tens.
+    """
+    return max(abs(a - b) for a, b in zip(first, second, strict=True))
+
+
 def findings(
     name: str,
     data: bytes,

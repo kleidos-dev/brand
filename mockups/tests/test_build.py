@@ -140,18 +140,38 @@ def edit_record(tree: Path, change: Any) -> None:
 
 
 @pytest.mark.parametrize("kind", ["png", "webp"])
-def test_a_page_missing_a_file_and_its_record_is_drawn_again(
+def test_a_picture_missing_on_disk_is_drawn_again_and_no_page_written(
     tree: Path, fake_browser: Any, kind: str
 ) -> None:
-    """A file gone with its digest in the record is no file that matches it."""
+    """The PNG and WebP are built, never committed: one gone is drawn, its SVG left alone."""
     picture = tree / AREA_PAGE.replace("svg", kind)
     picture.unlink()
-    edit_record(tree, lambda entry: entry.pop(kind))
+    assert build.static_findings(tree) == []
+    fake_browser.drawn.clear()
+    assert build.build(tree, browser_factory=fake_browser) == []
+    assert fake_browser.drawn == ["kleidos-ui-06-popups-stick-en"]
+    assert picture.is_file()
+    fake_browser.drawn.clear()
+    assert build.build(tree, browser_factory=fake_browser) == []
+    assert fake_browser.drawn == []
+
+
+def test_without_pictures_the_builder_draws_none(tree: Path, fake_browser: Any) -> None:
+    for kind in ("png", "webp"):
+        shutil.rmtree(tree / kind)
+    assert build.build(tree, browser_factory=fake_browser, rasters=False) == []
+    assert fake_browser.drawn == []
+    assert not (tree / "png").exists()
+
+
+def test_a_record_that_says_nothing_of_the_picture_is_drawn_again(
+    tree: Path, fake_browser: Any
+) -> None:
+    edit_record(tree, lambda entry: entry.pop("likeness"))
     found = build.static_findings(tree)
-    assert any(line.startswith(f"{kind}/06-popups/") and "missing" in line for line in found), found
+    assert any("says nothing of its picture" in line for line in found), found
     written = {path.name for path in build.build(tree, browser_factory=fake_browser)}
     assert written == {"kleidos-ui-06-popups-stick-en.svg"}
-    assert picture.is_file()
     assert build.static_findings(tree) == []
 
 
@@ -164,22 +184,172 @@ def test_a_record_not_drawn_from_its_svg_is_drawn_again(tree: Path, fake_browser
     assert build.static_findings(tree) == []
 
 
-def test_a_picture_of_another_size_differs_in_the_exact_check(
+def of_the_page(found: list[str]) -> list[str]:
+    return [line for line in found if line.startswith(f"{AREA_PAGE}:")]
+
+
+def test_the_exact_check_compares_a_drawing_with_its_record(tree: Path, fake_browser: Any) -> None:
+    assert of_the_page(build.drawn_findings(tree, browser_factory=fake_browser)) == []
+    edit_record(tree, lambda entry: entry["likeness"].update(pixels="0" * 64))
+    assert of_the_page(build.drawn_findings(tree, browser_factory=fake_browser)) == [
+        f"{AREA_PAGE}: differs from its SVG drawn again"
+    ]
+    # Under another browser the same thumbnail passes: only gross drift fails.
+    assert of_the_page(build.drawn_findings(tree, True, browser_factory=fake_browser)) == []
+
+
+def test_a_drawing_of_another_size_or_far_from_its_thumbnail_fails_even_tolerant(
     tree: Path, fake_browser: Any
 ) -> None:
-    from PIL import Image
+    edit_record(tree, lambda entry: entry["likeness"].update(size=[1, 1]))
+    [line] = of_the_page(build.drawn_findings(tree, True, browser_factory=fake_browser))
+    assert "recorded [1, 1]" in line
+    white = (bytes([255]) * 32 * 32).hex()
+    edit_record(
+        tree,
+        lambda entry: entry["likeness"].update(size=[2560, 1600], pixels="0" * 64, thumbnail=white),
+    )
+    [line] = of_the_page(build.drawn_findings(tree, True, browser_factory=fake_browser))
+    assert "drifts from its record" in line
 
-    name = AREA_PAGE.replace("svg", "png")  # drawn by the fake browser, which draws it again
 
-    def of_the_page() -> list[str]:
-        found = build.drawn_findings(tree, browser_factory=fake_browser)
-        return [line for line in found if line.startswith(f"{name}:")]
+def test_one_cell_far_from_its_thumbnail_fails_even_tolerant(tree: Path, fake_browser: Any) -> None:
+    """A part of a page gone moves one cell of its thumbnail by tens and the mean by a fraction:
+    the tolerant check is held to the cell, so a missing block of a legend fails."""
+    [entry] = [json.loads((tree / "exports.json").read_text(encoding="utf-8"))["pages"][AREA_PAGE]]
+    thumbnail = bytearray(bytes.fromhex(entry["likeness"]["thumbnail"]))
+    for shift, fails in ((build.TOLERANCE, False), (build.TOLERANCE + 12, True)):
+        moved = bytearray(thumbnail)
+        moved[500] = min(255, moved[500] + shift)
+        edit_record(
+            tree,
+            lambda entry, moved=moved: entry["likeness"].update(
+                pixels="0" * 64, thumbnail=bytes(moved).hex()
+            ),
+        )
+        found = of_the_page(build.drawn_findings(tree, True, browser_factory=fake_browser))
+        assert bool(found) is fails, found
+        if fails:
+            assert found == [f"{AREA_PAGE}: drifts from its record (a cell {shift} apart)"]
 
-    assert of_the_page() == []
-    picture = tree / name
-    with Image.open(picture) as opened:
-        opened.resize((opened.width // 2, opened.height // 2)).save(picture)
-    assert of_the_page() == [f"{name}: differs from its SVG drawn again"]
+
+def test_a_picture_drawn_for_a_kept_page_is_held_to_its_record(
+    tree: Path, fake_browser: Any, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A page kept as committed whose picture is drawn again on this machine is compared with
+    what its record says of it, and a drift is said, though the picture stays on disk."""
+    (tree / AREA_PAGE.replace("svg", "png")).unlink()
+    white = (bytes([255]) * 32 * 32).hex()
+    edit_record(tree, lambda entry: entry["likeness"].update(pixels="0" * 64, thumbnail=white))
+    assert build.build(tree, browser_factory=fake_browser) == []
+    err = capsys.readouterr().err
+    assert f"build: warning: {AREA_PAGE.replace('svg', 'png')}: drifts from its record" in err
+
+
+def test_the_raster_run_draws_every_page_and_writes_no_record(
+    tree: Path, fake_browser: Any
+) -> None:
+    for kind in ("png", "webp"):
+        shutil.rmtree(tree / kind)
+    before = (tree / "exports.json").read_bytes()
+    drawn, found = build.draw_rasters(tree, browser_factory=fake_browser)
+    assert found == []
+    assert {path.name for path in drawn} == {
+        "kleidos-ui-06-popups-stick-en.png",
+        "kleidos-ui-cover-stick-en.png",
+    }
+    assert all((tree / path).is_file() for path in drawn)
+    assert all((tree / path.parent.as_posix().replace("png", "webp", 1)).is_dir() for path in drawn)
+    assert (tree / "exports.json").read_bytes() == before
+    # What was drawn is current: the builder draws nothing more.
+    fake_browser.drawn.clear()
+    assert build.build(tree, browser_factory=fake_browser) == []
+    assert fake_browser.drawn == []
+
+
+def test_the_raster_run_refuses_an_svg_not_the_recorded_one(tree: Path, fake_browser: Any) -> None:
+    edit_record(tree, lambda entry: entry.update(drawn_from="0" * 64))
+    _, found = build.draw_rasters(tree, browser_factory=fake_browser)
+    assert found == [f"{AREA_PAGE}: not the recorded SVG; run tools/build.py"]
+
+
+def git(tree: Path, *args: str) -> str:
+    import subprocess
+
+    return subprocess.run(
+        ["git", "-c", "commit.gpgsign=false", "-c", "user.name=t", "-c", "user.email=t@t", *args],
+        cwd=tree,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+
+
+def test_the_raster_run_since_a_commit_draws_only_the_pages_whose_svg_changed(
+    tree: Path, fake_browser: Any
+) -> None:
+    page = tree / AREA_PAGE
+    built = page.read_text(encoding="utf-8")
+    page.write_text(built.replace("</svg>", "<!-- before --></svg>"), encoding="utf-8")
+    git(tree, "init", "-q")
+    git(tree, "add", "svg", "exports.json")
+    git(tree, "commit", "-q", "-m", "base")
+    base = git(tree, "rev-parse", "HEAD")
+    page.write_text(built, encoding="utf-8")
+    git(tree, "commit", "-q", "-am", "the page as built")
+    drawn, found = build.draw_rasters(tree, since="HEAD", browser_factory=fake_browser)
+    assert (drawn, found) == ([], [])
+    drawn, found = build.draw_rasters(tree, since=base, browser_factory=fake_browser)
+    assert [path.name for path in drawn] == ["kleidos-ui-06-popups-stick-en.png"]
+    assert found == []
+
+
+def committed_tree(tree: Path) -> str:
+    """Make *tree* a repository of its pages, record and tools, and return its commit."""
+    git(tree, "init", "-q")
+    git(tree, "add", "svg", "exports.json", "tools")
+    git(tree, "commit", "-q", "-m", "base")
+    return git(tree, "rev-parse", "HEAD")
+
+
+def test_the_raster_run_since_a_commit_draws_a_page_whose_record_alone_changed(
+    tree: Path, fake_browser: Any
+) -> None:
+    base = committed_tree(tree)
+    edit_record(tree, lambda entry: entry["likeness"].update(pixels="0" * 64))
+    git(tree, "commit", "-q", "-am", "a record drawn elsewhere")
+    drawn, _ = build.draw_rasters(tree, since=base, browser_factory=fake_browser)
+    assert [path.name for path in drawn] == ["kleidos-ui-06-popups-stick-en.png"]
+
+
+def test_the_raster_run_since_a_commit_draws_every_page_when_the_drawing_code_changed(
+    tree: Path, fake_browser: Any, capsys: pytest.CaptureFixture[str]
+) -> None:
+    base = committed_tree(tree)
+    code = tree / "tools" / "ui_records.py"
+    code.write_text(code.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    git(tree, "commit", "-q", "-am", "the drawing code")
+    drawn, found = build.draw_rasters(tree, since=base, browser_factory=fake_browser)
+    assert len(drawn) == 2
+    assert found == []
+    assert "tools/ui_records.py, which every picture is drawn with" in capsys.readouterr().out
+
+
+def test_the_raster_run_since_an_unknown_commit_draws_every_page(
+    tree: Path, fake_browser: Any
+) -> None:
+    drawn, _ = build.draw_rasters(tree, since="0" * 40, browser_factory=fake_browser)
+    assert len(drawn) == 2
+
+
+def test_git_never_tracks_a_built_picture() -> None:
+    import subprocess
+
+    for name in ("png/03-keychain/page.png", "webp/03-keychain/page.webp", ".rasters.json"):
+        ignored = subprocess.run(
+            ["git", "check-ignore", "-q", name], cwd=library.ROOT, check=False
+        ).returncode
+        assert ignored == 0, name
 
 
 def test_a_page_no_longer_listed_is_removed(
@@ -222,7 +392,7 @@ def test_a_library_that_breaks_a_rule_writes_nothing(
             "not the recorded file",
         ),
         (
-            lambda tree, _: (tree / "png/06-popups/stray.png").write_bytes(b"\x89PNG"),
+            lambda tree, _: (tree / "svg/06-popups/stray.svg").write_text("<svg/>"),
             "no page of library.json",
         ),
         (

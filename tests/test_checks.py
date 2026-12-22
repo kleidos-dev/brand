@@ -5,12 +5,14 @@
 from __future__ import annotations
 
 import io
+import json
 import shutil
 import subprocess
 import sys
 import time
 import tomllib
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -598,6 +600,121 @@ def test_private_data_is_refused(tree: Path) -> None:
         "not the project's contact",
     ):
         assert found(tree, "notes/notes.md", what), what
+
+
+def test_a_folder_named_home_inside_a_path_is_no_home_directory() -> None:
+    assert public_tree.private_findings("x", "Drawn in src/states/home/view.cpp:806.") == []
+    home = "/ho" + "me/someone/notes"
+    assert public_tree.private_findings("x", f"Kept in {home}.") != []
+    assert public_tree.private_findings("x", f"Opened file://{home}.") != []
+    assert public_tree.private_findings("x", f'"source": "{HOME_PATH}"') != []
+
+
+def test_a_home_directory_under_a_root_prefix_is_still_one() -> None:
+    """A home folder deeper in an absolute path is a home directory: WSL's drive mounts, the
+    macOS data volume, Fedora Atomic's /var/home."""
+    users, home = "/Us" + "ers/someone", "/ho" + "me/someone"
+    for path in (
+        f"/mnt/c{users}/notes",
+        f"/System/Volumes/Data{users}/x",
+        f"/var{home}/notes",
+        f"/srv{home}/notes",
+    ):
+        assert public_tree.private_findings("x", f"Kept in {path}.") != [], path
+    assert public_tree.private_findings("x", f"Ran in /ho{'me'}/runner/work.") == []
+
+
+def test_the_device_ui_library_is_never_imagery(tree: Path) -> None:
+    """Owner, 2026-12-19: the mockups keep the UI design; the public sees real captures only."""
+    assert check.imagery_findings(tree) == []
+    planted(tree, "press-kit/notes.md").write_text(
+        "Hero: mockups/png/covers/kleidos-ui-cover-stick-en.png\n", encoding="utf-8"
+    )
+    found_lines = check.imagery_findings(tree)
+    assert any("press-kit/notes.md: names the device UI library" in line for line in found_lines)
+    capture = next((tree / "mockups/captures").rglob("*.png"))
+    planted(tree, "social/extra/frame.png").write_bytes(capture.read_bytes())
+    found_lines = check.imagery_findings(tree)
+    assert any(
+        "social/extra/frame.png: is a copy of mockups/captures/" in line for line in found_lines
+    )
+
+
+def plant_library_page(tree: Path) -> Any:
+    """Record a page in the tree's library as the builder does (its size, pixel digest and
+    thumbnail in ``mockups/exports.json``; no PNG of it is committed), and return its pixels."""
+    from PIL import Image, ImageDraw
+
+    from kleidos_brand import png
+
+    page = Image.new("RGB", (1280, 800), (10, 12, 15))
+    sketch = ImageDraw.Draw(page)
+    for step in range(8):
+        tone = 30 + step * 28
+        box = (60 + step * 150, 120, 180 + step * 150, 680)
+        sketch.rectangle(box, fill=(tone, 200, 255 - tone))
+    data = io.BytesIO()
+    page.save(data, "PNG")
+    size, pixels, thumbnail = png.likeness(data.getvalue())
+    record_path = tree / "mockups/exports.json"
+    record = json.loads(record_path.read_text(encoding="utf-8"))
+    record["pages"]["svg/test/kleidos-ui-test-en.svg"] = {
+        "likeness": {
+            "size": list(size),
+            "pixels": pixels,
+            "thumbnail": thumbnail.hex(),
+        }
+    }
+    record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+    return page
+
+
+def test_a_library_picture_encoded_again_is_still_never_imagery(tree: Path) -> None:
+    """A capture or a page saved in another format, at another compression, enlarged or resized,
+    is the same picture: the rule compares pixels, not bytes, and a page by its record, as no
+    picture of one is committed."""
+    from PIL import Image
+
+    capture = next((tree / "mockups/captures").rglob("*.png"))
+    with Image.open(capture) as opened:
+        small = opened.convert("RGB")
+    big = plant_library_page(tree)
+    plants: dict[str, tuple[Image.Image, str, dict[str, Any]]] = {
+        "social/extra/lossless.webp": (small, "WEBP", {"lossless": True}),
+        "social/extra/packed.png": (small, "PNG", {"compress_level": 1}),
+        "press-kit/extra/enlarged.png": (
+            small.resize((small.width * 3, small.height * 3), Image.Resampling.NEAREST),
+            "PNG",
+            {},
+        ),
+        "press-kit/extra/page.jpg": (
+            big.resize((big.width // 2, big.height // 2), Image.Resampling.LANCZOS),
+            "JPEG",
+            {"quality": 60},
+        ),
+        "press-kit/extra/page.png": (big, "PNG", {}),
+    }
+    for name, (pixels, kind, options) in plants.items():
+        data = io.BytesIO()
+        pixels.save(data, kind, **options)
+        planted(tree, name).write_bytes(data.getvalue())
+    found_lines = check.imagery_findings(tree)
+    for name in plants:
+        assert any(
+            line.startswith(f"{name}: shows the pixels of mockups/") for line in found_lines
+        ), name
+    assert any(
+        line.startswith("press-kit/extra/page.jpg: shows the pixels of mockups/png/test/")
+        for line in found_lines
+    )
+
+
+def test_the_library_record_describes_every_page_it_lists() -> None:
+    """Every page of the committed library is recorded with what the imagery rule needs."""
+    pages = check._library_pages(ROOT)
+    record = json.loads((ROOT / "mockups/exports.json").read_text(encoding="utf-8"))
+    assert len(pages) == len(record["pages"]) > 0
+    assert all(len(thumbnail) == 32 * 32 for *_, thumbnail in pages)
 
 
 def test_the_contact_is_the_one_address_a_file_may_hold() -> None:

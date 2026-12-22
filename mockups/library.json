@@ -3,7 +3,7 @@
   "schema": 1,
   "firmware": {
     "version": "0.1.0",
-    "manifest_digest": null
+    "manifest_digest": "c877044122503a49bb7af15224bafcde7d81c6d4b281c1d547a484cb3c4ed89d"
   },
   "languages": {
     "en": "English",
@@ -151,12 +151,1199 @@
     "type": {"timed": "never", "en": "Type", "es": "Escribir", "fr": "Saisir", "de": "Eingeben", "it": "Digitare"},
     "shake": {"timed": "never", "en": "Shake", "es": "Agitar", "fr": "Secouer", "de": "Schütteln", "it": "Scuotere"}
   },
+  "caps": {
+    "$comment": "What a key cap prints for an input whose code is a word, in each language; a code not named here (A, B, C, G0, OK, PWR, IMU) prints as it is.",
+    "GLASS": {"en": "GLASS", "es": "PANTALLA", "fr": "ÉCRAN", "de": "DISPLAY", "it": "SCHERMO"},
+    "KEYS": {"en": "KEYS", "es": "TECLAS", "fr": "TOUCHES", "de": "TASTEN", "it": "TASTI"},
+    "ENTER": {"en": "ENTER", "es": "INTRO", "fr": "ENTRÉE", "de": "ENTER", "it": "INVIO"},
+    "ARROWS": {"en": "ARROWS", "es": "FLECHAS", "fr": "FLÈCHES", "de": "PFEILE", "it": "FRECCE"},
+    "BALL": {"en": "BALL", "es": "BOLA", "fr": "BOULE", "de": "BALL", "it": "SFERA"},
+    "UP": {"en": "UP", "es": "ARRIBA", "fr": "HAUT", "de": "AUF", "it": "SU"},
+    "DOWN": {"en": "DOWN", "es": "ABAJO", "fr": "BAS", "de": "AB", "it": "GIÙ"},
+    "SIDE": {"en": "SIDE", "es": "LATERAL", "fr": "CÔTÉ", "de": "SEITE", "it": "LATO"},
+    "TOP": {"en": "TOP", "es": "SUPERIOR", "fr": "DESSUS", "de": "OBEN", "it": "SOPRA"}
+  },
   "provenance": {
     "catalog": {"en": "Catalog composition", "es": "Composición de catálogo", "fr": "Composition de catalogue", "de": "Katalogkomposition", "it": "Composizione di catalogo"},
     "real": {"en": "Real composition", "es": "Composición real", "fr": "Composition réelle", "de": "Echte Komposition", "it": "Composizione reale"}
   },
-  "scenes": [],
+  "scenes": [
+    {
+      "id": "brand",
+      "class": "stick",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/brand_mark_component.cpp:149",
+      "note": {"en": "The mark in its two drawings: in its ring, and set at a screen's edge.", "es": "La marca en sus dos dibujos: dentro de su anillo y apoyada en el borde de la pantalla.", "fr": "La marque dans ses deux dessins : dans son anneau, et posée au bord de l’écran.", "de": "Das Zeichen in seinen zwei Zeichnungen: im Ring und am Bildschirmrand.", "it": "Il marchio nei suoi due disegni: nel suo anello e appoggiato al bordo dello schermo."}
+    },
+    {
+      "id": "header",
+      "class": "stick",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/header_component.cpp:620",
+      "note": {"en": "The header: the mark, the title, the lock and the battery, with the clock chip under it.", "es": "La cabecera: la marca, el título, el candado y la batería, con la etiqueta del reloj debajo.", "fr": "L’en-tête : la marque, le titre, le cadenas et la batterie, avec la puce de l’horloge dessous.", "de": "Die Kopfzeile: Zeichen, Titel, Schloss und Akku, darunter der Uhr-Chip.", "it": "L’intestazione: il marchio, il titolo, il lucchetto e la batteria, con l’etichetta dell’orologio sotto."}
+    },
+    {
+      "id": "action-bar",
+      "class": "stick",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/action_bar_component.cpp:1078",
+      "note": {"en": "The action bar: a cell for each key, the hold's label, and the rule that fills while a key is held.", "es": "La barra de acciones: una celda por tecla, la etiqueta de mantener y la raya que se llena mientras se mantiene.", "fr": "La barre d’actions : une case par touche, l’étiquette de l’appui long et le trait qui se remplit pendant l’appui.", "de": "Die Aktionsleiste: eine Zelle je Taste, die Haltebeschriftung und die Linie, die sich beim Halten füllt.", "it": "La barra delle azioni: una cella per tasto, l’etichetta della pressione lunga e la linea che si riempie mentre si tiene premuto."}
+    },
+    {
+      "id": "tab-bar",
+      "class": "stick",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/tab_bar_component.cpp:206",
+      "note": {"en": "The tabs, the second selected, and the indicator that follows the page.", "es": "Las pestañas, con la segunda elegida, y el indicador que sigue a la página.", "fr": "Les onglets, le deuxième choisi, et l’indicateur qui suit la page.", "de": "Die Reiter, der zweite gewählt, und der Indikator, der der Seite folgt.", "it": "Le schede, con la seconda selezionata, e l’indicatore che segue la pagina."}
+    },
+    {
+      "id": "icons",
+      "class": "stick",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/icon_component.cpp:985",
+      "note": {"en": "Every icon of the firmware's set, at this panel's size.", "es": "Todos los iconos del firmware, al tamaño de esta pantalla.", "fr": "Toutes les icônes du firmware, à la taille de cet écran.", "de": "Alle Symbole der Firmware in der Größe dieses Displays.", "it": "Tutte le icone del firmware, alla dimensione di questo schermo."}
+    },
+    {
+      "id": "status-chips",
+      "class": "stick",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/status_chip_component.cpp:124",
+      "note": {"en": "The status chips, one of each tone, each with its words, so no state is told by color alone.", "es": "Las etiquetas de estado, una de cada tono y cada una con su texto: ningún estado se dice solo con el color.", "fr": "Les puces d’état, une par ton, chacune avec ses mots : aucun état n’est dit par la seule couleur.", "de": "Die Status-Chips, je einer pro Ton, jeder mit Text: kein Zustand wird nur durch Farbe gezeigt.", "it": "Le etichette di stato, una per tono e ognuna con il suo testo: nessuno stato è detto dal solo colore."}
+    },
+    {
+      "id": "pin-dial",
+      "class": "stick",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/pin_dial_component.cpp:118",
+      "note": {"en": "The PIN dial component, its arc swept two thirds of the way.", "es": "El componente del dial del PIN, con el arco recorrido en dos tercios.", "fr": "Le composant du cadran du PIN, son arc parcouru aux deux tiers.", "de": "Die PIN-Rad-Komponente, ihr Bogen zu zwei Dritteln durchlaufen.", "it": "Il componente della ghiera del PIN, con l’arco percorso per due terzi."}
+    },
+    {
+      "id": "typography",
+      "class": "stick",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/hal/display/text_renderer.cpp:1480",
+      "note": {"en": "The type the firmware draws: heading, body, small, mono and large.", "es": "Los tipos que dibuja el firmware: título, cuerpo, pequeño, monoespaciado y grande.", "fr": "Les tailles de texte du firmware : titre, corps, petit, chasse fixe et grand.", "de": "Die Schriften der Firmware: Überschrift, Text, klein, Monospace und groß.", "it": "I caratteri del firmware: titolo, corpo, piccolo, monospaziato e grande."}
+    },
+    {
+      "id": "pin-dial",
+      "class": "stick",
+      "area": "01-lock",
+      "provenance": "real",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/entry/pin_entry_renderer.cpp:215",
+      "note": {"en": "The PIN dial, before the first digit.", "es": "El dial del PIN, antes del primer dígito.", "fr": "Le cadran du PIN, avant le chiffre un.", "de": "Das PIN-Rad vor der ersten Ziffer.", "it": "La ghiera del PIN, prima della cifra."},
+      "actions": [
+        {"input": "A", "gesture": "hold", "ms": 3000, "does": {"en": "Sweeps 0 to 9; let go to enter", "es": "Del 0 al 9; suelta para fijarlo", "fr": "De 0 à 9 ; relâcher pour saisir", "de": "0 bis 9; loslassen übernimmt", "it": "Da 0 a 9; rilascia per inserire"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Clears the digits entered", "es": "Borra los dígitos introducidos", "fr": "Efface les chiffres saisis", "de": "Löscht die eingegebenen Ziffern", "it": "Cancella le cifre inserite"}},
+        {"input": "IMU", "gesture": "shake", "does": {"en": "Clears the digits entered", "es": "Borra los dígitos introducidos", "fr": "Efface les chiffres saisis", "de": "Löscht die eingegebenen Ziffern", "it": "Cancella le cifre inserite"}}
+      ]
+    },
+    {
+      "id": "lock-face-clock",
+      "class": "stick",
+      "area": "01-lock",
+      "provenance": "real",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/entry/pin_entry_renderer_lock_face.cpp:100",
+      "note": {"en": "The lock face with the time, the first screen of a locked board.", "es": "La esfera de bloqueo con la hora, la primera pantalla de una placa bloqueada.", "fr": "L’écran de verrouillage avec l’heure, le premier écran d’une carte verrouillée.", "de": "Das Sperrbild mit der Uhrzeit, der erste Bildschirm eines gesperrten Boards.", "it": "Il quadrante di blocco con l’ora, la prima schermata di una scheda bloccata."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Leaves the face for the PIN dial; the next press dials", "es": "Deja la esfera y abre el dial del PIN; la siguiente pulsación marca", "fr": "Quitte l’écran pour le cadran du PIN ; l’appui suivant compose", "de": "Wechselt zum PIN-Rad; der nächste Druck wählt", "it": "Lascia il quadrante per la ghiera del PIN; la pressione successiva compone"}}
+      ]
+    },
+    {
+      "id": "lock-face-unset",
+      "class": "stick",
+      "area": "01-lock",
+      "provenance": "real",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/entry/pin_entry_renderer_lock_face.cpp:104",
+      "note": {"en": "The lock face while the clock is not trusted: dashes for the time, and a line that says so.", "es": "La esfera de bloqueo mientras el reloj no es fiable: guiones en lugar de la hora y una línea que lo dice.", "fr": "L’écran de verrouillage quand l’horloge n’est pas fiable : des tirets pour l’heure, et une ligne qui le dit.", "de": "Das Sperrbild, solange der Uhr nicht vertraut wird: Striche statt Uhrzeit und eine Zeile, die es sagt.", "it": "Il quadrante di blocco quando l’orologio non è affidabile: trattini al posto dell’ora e una riga che lo dice."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Leaves the face for the PIN dial; the next press dials", "es": "Deja la esfera y abre el dial del PIN; la siguiente pulsación marca", "fr": "Quitte l’écran pour le cadran du PIN ; l’appui suivant compose", "de": "Wechselt zum PIN-Rad; der nächste Druck wählt", "it": "Lascia il quadrante per la ghiera del PIN; la pressione successiva compone"}}
+      ]
+    },
+    {
+      "id": "list",
+      "class": "stick",
+      "area": "03-keychain",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/states/home/narrow_vault_view.cpp:806",
+      "note": {"en": "The keychain list, its first row selected.", "es": "La lista del llavero, con la primera fila elegida.", "fr": "La liste du trousseau, sa première ligne choisie.", "de": "Die Schlüsselbund-Liste, erste Zeile gewählt.", "it": "La lista del portachiavi, prima riga selezionata."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Next row, round to the first", "es": "Fila siguiente, y vuelta a la primera", "fr": "Ligne suivante, puis la première", "de": "Nächste Zeile, dann wieder die erste", "it": "Riga successiva, poi di nuovo la prima"}},
+        {"input": "A", "gesture": "hold", "ms": 600, "does": {"en": "Opens the row as it fills", "es": "Abre la fila al llenarse", "fr": "Ouvre la ligne une fois remplie", "de": "Öffnet die Zeile, wenn sie voll ist", "it": "Apre la riga quando è piena"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Previous row, round to the last", "es": "Fila anterior, y vuelta a la última", "fr": "Ligne précédente, puis la dernière", "de": "Vorherige Zeile, dann wieder die letzte", "it": "Riga precedente, poi di nuovo l’ultima"}},
+        {"input": "B", "gesture": "hold", "ms": 600, "does": {"en": "Next page: 2FA codes when shown, settings", "es": "Página siguiente: códigos 2FA si se ven, ajustes", "fr": "Page suivante : codes 2FA s’ils sont affichés, réglages", "de": "Nächste Seite: 2FA-Codes falls sichtbar, Einstellungen", "it": "Pagina successiva: codici 2FA se visibili, impostazioni"}}
+      ]
+    },
+    {
+      "id": "decision",
+      "class": "stick",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "The wipe's first question, answered by a press; the second asks for a hold.", "es": "La primera pregunta del borrado, que se responde con una pulsación; la segunda pide mantener.", "fr": "La première question de l’effacement, à laquelle on répond par un appui ; la seconde demande un appui long.", "de": "Die erste Frage des Löschens, mit einem Druck beantwortet; die zweite verlangt langes Halten.", "it": "La prima domanda della cancellazione, a cui si risponde con una pressione; la seconda chiede di tenere premuto."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Continue: answers yes", "es": "Continuar: responde que sí", "fr": "Continuer : répond oui", "de": "Weiter: antwortet Ja", "it": "Continua: risponde sì"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Cancel: closes the card, nothing changes", "es": "Cancelar: cierra la tarjeta sin cambiar nada", "fr": "Annuler : ferme la carte sans rien changer", "de": "Abbrechen: schließt die Karte, nichts ändert sich", "it": "Annulla: chiude la scheda senza cambiare nulla"}}
+      ]
+    },
+    {
+      "id": "decision-hold",
+      "class": "stick",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "The wipe's second question: the act needs a hold, and the card says it cannot be undone.", "es": "La segunda pregunta del borrado: el acto pide mantener y la tarjeta avisa de que no se puede deshacer.", "fr": "La seconde question de l’effacement : l’acte demande un appui long et la carte dit qu’il est irréversible.", "de": "Die zweite Frage des Löschens: Die Aktion verlangt langes Halten, und die Karte sagt, dass sie endgültig ist.", "it": "La seconda domanda della cancellazione: l’azione chiede di tenere premuto e la scheda dice che è irreversibile."},
+      "actions": [
+        {"input": "A", "gesture": "hold", "ms": 2000, "does": {"en": "Wipe: acts once the hold fills its cell", "es": "Borrar: actúa cuando se llena su celda", "fr": "Effacer : agit quand sa case est pleine", "de": "Löschen: handelt, sobald die Zelle voll ist", "it": "Cancella: agisce quando la cella è piena"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Cancel: closes the card, nothing changes", "es": "Cancelar: cierra la tarjeta sin cambiar nada", "fr": "Annuler : ferme la carte sans rien changer", "de": "Abbrechen: schließt die Karte, nichts ändert sich", "it": "Annulla: chiude la scheda senza cambiare nulla"}}
+      ]
+    },
+    {
+      "id": "acknowledge",
+      "class": "stick",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "An acknowledgement: the decision's card with one answer, as the restore-incomplete notice draws it.", "es": "Una confirmación: la tarjeta de decisión con una sola respuesta, como la del aviso de restauración incompleta.", "fr": "Un accusé de lecture : la carte de décision à une seule réponse, comme l’avis de restauration incomplète.", "de": "Eine Bestätigung: die Entscheidungskarte mit einer Antwort, wie der Hinweis auf eine unvollständige Wiederherstellung.", "it": "Una presa d’atto: la scheda di decisione con una sola risposta, come l’avviso di ripristino incompleto."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "OK: acknowledges and closes the card", "es": "OK: confirma y cierra la tarjeta", "fr": "OK : valide et ferme la carte", "de": "OK: bestätigt und schließt die Karte", "it": "OK: conferma e chiude la scheda"}}
+      ]
+    },
+    {
+      "id": "notice",
+      "class": "stick",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/dialog_component.cpp:52",
+      "note": {"en": "A notice card: a result in its tone's color with no answer; it leaves when the screen that raised it clears it or its time ends.", "es": "Una tarjeta de aviso: un resultado en el color de su tono, sin respuesta; se va cuando la retira la pantalla que la abrió o acaba su tiempo.", "fr": "Une carte d’avis : un résultat dans la couleur de son ton, sans réponse ; elle part quand l’écran qui l’a ouverte la retire ou que son délai expire.", "de": "Eine Hinweiskarte: ein Ergebnis in der Farbe seines Tons, ohne Antwort; sie verschwindet, wenn der Bildschirm, der sie zeigte, sie entfernt oder ihre Zeit abläuft.", "it": "Una scheda di avviso: un risultato nel colore del suo tono, senza risposta; sparisce quando la toglie la schermata che l’ha aperta o quando scade il tempo."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Takes no key of its own; the card leaves on its own", "es": "No tiene tecla propia; la tarjeta se va sola", "fr": "N’a pas de touche à elle ; la carte part d’elle-même", "de": "Hat keine eigene Taste; die Karte verschwindet von selbst", "it": "Non ha un tasto suo; la scheda sparisce da sola"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Takes no key of its own; the card leaves on its own", "es": "No tiene tecla propia; la tarjeta se va sola", "fr": "N’a pas de touche à elle ; la carte part d’elle-même", "de": "Hat keine eigene Taste; die Karte verschwindet von selbst", "it": "Non ha un tasto suo; la scheda sparisce da sola"}}
+      ]
+    },
+    {
+      "id": "toast",
+      "class": "stick",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/toast_component.cpp:205",
+      "note": {"en": "A toast: a short confirmation over the screen that leaves on its own.", "es": "Un aviso breve sobre la pantalla que se va solo.", "fr": "Une notification brève sur l’écran, qui part d’elle-même.", "de": "Ein kurzer Hinweis über dem Bildschirm, der von selbst verschwindet.", "it": "Un avviso breve sopra lo schermo, che sparisce da solo."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Acts on the list below; the toast leaves on its own", "es": "Actúa sobre la lista; el aviso breve se va solo", "fr": "Agit sur la liste ; la notification brève part seule", "de": "Wirkt auf die Liste; der kurze Hinweis verschwindet von selbst", "it": "Agisce sulla lista; l’avviso breve sparisce da solo"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Acts on the list below; the toast leaves on its own", "es": "Actúa sobre la lista; el aviso breve se va solo", "fr": "Agit sur la liste ; la notification brève part seule", "de": "Wirkt auf die Liste; der kurze Hinweis verschwindet von selbst", "it": "Agisce sulla lista; l’avviso breve sparisce da solo"}}
+      ]
+    },
+    {
+      "id": "progress",
+      "class": "stick",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/progress_component.cpp:118",
+      "note": {"en": "A blocking progress card. The catalog keeps the list's bar under it; the real card turns the keys off.", "es": "Una tarjeta de progreso que bloquea. El catálogo deja debajo la barra de la lista; la tarjeta real desactiva las teclas.", "fr": "Une carte de progression bloquante. Le catalogue garde la barre de la liste dessous ; la vraie carte coupe les touches.", "de": "Eine blockierende Fortschrittskarte. Der Katalog lässt die Leiste der Liste darunter; die echte Karte schaltet die Tasten ab.", "it": "Una scheda di avanzamento bloccante. Il catalogo lascia sotto la barra della lista; la scheda reale disattiva i tasti."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Nothing: the keys are off until the work ends", "es": "Nada: las teclas no responden hasta que acaba", "fr": "Rien : les touches sont inactives jusqu’à la fin", "de": "Nichts: die Tasten ruhen, bis die Arbeit endet", "it": "Niente: i tasti non rispondono finché il lavoro non finisce"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Nothing: the keys are off until the work ends", "es": "Nada: las teclas no responden hasta que acaba", "fr": "Rien : les touches sont inactives jusqu’à la fin", "de": "Nichts: die Tasten ruhen, bis die Arbeit endet", "it": "Niente: i tasti non rispondono finché il lavoro non finisce"}}
+      ]
+    },
+    {
+      "id": "brand",
+      "class": "core",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/brand_mark_component.cpp:149",
+      "note": {"en": "The mark in its two drawings: in its ring, and set at a screen's edge.", "es": "La marca en sus dos dibujos: dentro de su anillo y apoyada en el borde de la pantalla.", "fr": "La marque dans ses deux dessins : dans son anneau, et posée au bord de l’écran.", "de": "Das Zeichen in seinen zwei Zeichnungen: im Ring und am Bildschirmrand.", "it": "Il marchio nei suoi due disegni: nel suo anello e appoggiato al bordo dello schermo."}
+    },
+    {
+      "id": "header",
+      "class": "core",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/header_component.cpp:620",
+      "note": {"en": "The header: the mark, the title, the lock and the battery, with the clock chip under it.", "es": "La cabecera: la marca, el título, el candado y la batería, con la etiqueta del reloj debajo.", "fr": "L’en-tête : la marque, le titre, le cadenas et la batterie, avec la puce de l’horloge dessous.", "de": "Die Kopfzeile: Zeichen, Titel, Schloss und Akku, darunter der Uhr-Chip.", "it": "L’intestazione: il marchio, il titolo, il lucchetto e la batteria, con l’etichetta dell’orologio sotto."}
+    },
+    {
+      "id": "action-bar",
+      "class": "core",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/action_bar_component.cpp:1078",
+      "note": {"en": "The action bar: a cell for each key, the hold's label, and the rule that fills while a key is held.", "es": "La barra de acciones: una celda por tecla, la etiqueta de mantener y la raya que se llena mientras se mantiene.", "fr": "La barre d’actions : une case par touche, l’étiquette de l’appui long et le trait qui se remplit pendant l’appui.", "de": "Die Aktionsleiste: eine Zelle je Taste, die Haltebeschriftung und die Linie, die sich beim Halten füllt.", "it": "La barra delle azioni: una cella per tasto, l’etichetta della pressione lunga e la linea che si riempie mentre si tiene premuto."}
+    },
+    {
+      "id": "tab-bar",
+      "class": "core",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/tab_bar_component.cpp:206",
+      "note": {"en": "The tabs, the second selected, and the indicator that follows the page.", "es": "Las pestañas, con la segunda elegida, y el indicador que sigue a la página.", "fr": "Les onglets, le deuxième choisi, et l’indicateur qui suit la page.", "de": "Die Reiter, der zweite gewählt, und der Indikator, der der Seite folgt.", "it": "Le schede, con la seconda selezionata, e l’indicatore che segue la pagina."}
+    },
+    {
+      "id": "icons",
+      "class": "core",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/icon_component.cpp:985",
+      "note": {"en": "Every icon of the firmware's set, at this panel's size.", "es": "Todos los iconos del firmware, al tamaño de esta pantalla.", "fr": "Toutes les icônes du firmware, à la taille de cet écran.", "de": "Alle Symbole der Firmware in der Größe dieses Displays.", "it": "Tutte le icone del firmware, alla dimensione di questo schermo."}
+    },
+    {
+      "id": "status-chips",
+      "class": "core",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/status_chip_component.cpp:124",
+      "note": {"en": "The status chips, one of each tone, each with its words, so no state is told by color alone.", "es": "Las etiquetas de estado, una de cada tono y cada una con su texto: ningún estado se dice solo con el color.", "fr": "Les puces d’état, une par ton, chacune avec ses mots : aucun état n’est dit par la seule couleur.", "de": "Die Status-Chips, je einer pro Ton, jeder mit Text: kein Zustand wird nur durch Farbe gezeigt.", "it": "Le etichette di stato, una per tono e ognuna con il suo testo: nessuno stato è detto dal solo colore."}
+    },
+    {
+      "id": "pin-dial",
+      "class": "core",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/pin_dial_component.cpp:118",
+      "note": {"en": "The PIN dial component, its arc swept two thirds of the way.", "es": "El componente del dial del PIN, con el arco recorrido en dos tercios.", "fr": "Le composant du cadran du PIN, son arc parcouru aux deux tiers.", "de": "Die PIN-Rad-Komponente, ihr Bogen zu zwei Dritteln durchlaufen.", "it": "Il componente della ghiera del PIN, con l’arco percorso per due terzi."}
+    },
+    {
+      "id": "typography",
+      "class": "core",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/hal/display/text_renderer.cpp:1480",
+      "note": {"en": "The type the firmware draws: heading, body, small, mono and large.", "es": "Los tipos que dibuja el firmware: título, cuerpo, pequeño, monoespaciado y grande.", "fr": "Les tailles de texte du firmware : titre, corps, petit, chasse fixe et grand.", "de": "Die Schriften der Firmware: Überschrift, Text, klein, Monospace und groß.", "it": "I caratteri del firmware: titolo, corpo, piccolo, monospaziato e grande."}
+    },
+    {
+      "id": "list",
+      "class": "core",
+      "area": "03-keychain",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/states/home/narrow_vault_view.cpp:806",
+      "note": {"en": "The list, under the Sticks' footer.", "es": "La lista, con el pie de los Sticks.", "fr": "La liste, sur le pied des Sticks.", "de": "Die Liste über der Sticks-Fußleiste.", "it": "La lista, col piè degli Stick."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Previous row, round to the last", "es": "Fila anterior, y vuelta a la última", "fr": "Ligne précédente, puis la dernière", "de": "Vorherige Zeile, dann wieder die letzte", "it": "Riga precedente, poi di nuovo l’ultima"}},
+        {"input": "A", "gesture": "hold", "ms": 600, "does": {"en": "Previous tab", "es": "Pestaña anterior", "fr": "Onglet précédent", "de": "Vorheriger Reiter", "it": "Scheda precedente"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Opens the selected row", "es": "Abre la fila elegida", "fr": "Ouvre la ligne choisie", "de": "Öffnet die gewählte Zeile", "it": "Apre la riga scelta"}},
+        {"input": "C", "gesture": "press", "does": {"en": "Next row, round to the first", "es": "Fila siguiente, y vuelta a la primera", "fr": "Ligne suivante, puis la première", "de": "Nächste Zeile, dann wieder die erste", "it": "Riga successiva, poi di nuovo la prima"}},
+        {"input": "C", "gesture": "hold", "ms": 600, "does": {"en": "Next tab", "es": "Pestaña siguiente", "fr": "Onglet suivant", "de": "Nächster Reiter", "it": "Scheda successiva"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "Selects a row; again, opens it", "es": "Elige una fila; otra vez, la abre", "fr": "Choisit une ligne ; encore, l’ouvre", "de": "Wählt eine Zeile; erneut, öffnet sie", "it": "Sceglie una riga; di nuovo, la apre"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "On a tab: shows that tab", "es": "Sobre una pestaña: la muestra", "fr": "Sur un onglet : l’affiche", "de": "Auf einem Reiter: zeigt ihn", "it": "Su una scheda: la mostra"}},
+        {"input": "GLASS", "gesture": "swipe", "does": {"en": "Scrolls; sideways, turns the tab", "es": "Desplaza; de lado, cambia de pestaña", "fr": "Fait défiler ; de côté, change d’onglet", "de": "Blättert; seitlich, wechselt den Reiter", "it": "Scorre; di lato, cambia scheda"}}
+      ]
+    },
+    {
+      "id": "decision",
+      "class": "core",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "The wipe's first question, answered by a press; the second asks for a hold.", "es": "La primera pregunta del borrado, que se responde con una pulsación; la segunda pide mantener.", "fr": "La première question de l’effacement, à laquelle on répond par un appui ; la seconde demande un appui long.", "de": "Die erste Frage des Löschens, mit einem Druck beantwortet; die zweite verlangt langes Halten.", "it": "La prima domanda della cancellazione, a cui si risponde con una pressione; la seconda chiede di tenere premuto."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Cancel: closes the card, nothing changes", "es": "Cancelar: cierra la tarjeta sin cambiar nada", "fr": "Annuler : ferme la carte sans rien changer", "de": "Abbrechen: schließt die Karte, nichts ändert sich", "it": "Annulla: chiude la scheda senza cambiare nulla"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Continue: answers yes", "es": "Continuar: responde que sí", "fr": "Continuer : répond oui", "de": "Weiter: antwortet Ja", "it": "Continua: risponde sì"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "On Continue: answers yes", "es": "Sobre Continuar: responde que sí", "fr": "Sur Continuer : répond oui", "de": "Auf Weiter: antwortet Ja", "it": "Su Continua: risponde sì"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "On Cancel or off the card: closes it, nothing changes", "es": "Sobre Cancelar o fuera de la tarjeta: la cierra sin cambiar nada", "fr": "Sur Annuler ou hors de la carte : la ferme sans rien changer", "de": "Auf Abbrechen oder neben der Karte: schließt sie, nichts ändert sich", "it": "Su Annulla o fuori dalla scheda: la chiude senza cambiare nulla"}}
+      ]
+    },
+    {
+      "id": "decision-hold",
+      "class": "core",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "The wipe's second question: the act needs a hold, and the card says it cannot be undone.", "es": "La segunda pregunta del borrado: el acto pide mantener y la tarjeta avisa de que no se puede deshacer.", "fr": "La seconde question de l’effacement : l’acte demande un appui long et la carte dit qu’il est irréversible.", "de": "Die zweite Frage des Löschens: Die Aktion verlangt langes Halten, und die Karte sagt, dass sie endgültig ist.", "it": "La seconda domanda della cancellazione: l’azione chiede di tenere premuto e la scheda dice che è irreversibile."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Cancel: closes the card, nothing changes", "es": "Cancelar: cierra la tarjeta sin cambiar nada", "fr": "Annuler : ferme la carte sans rien changer", "de": "Abbrechen: schließt die Karte, nichts ändert sich", "it": "Annulla: chiude la scheda senza cambiare nulla"}},
+        {"input": "B", "gesture": "hold", "ms": 2000, "does": {"en": "Wipe: acts once the hold fills its cell", "es": "Borrar: actúa cuando se llena su celda", "fr": "Effacer : agit quand sa case est pleine", "de": "Löschen: handelt, sobald die Zelle voll ist", "it": "Cancella: agisce quando la cella è piena"}},
+        {"input": "GLASS", "gesture": "hold", "ms": 2000, "does": {"en": "On Wipe: acts once the button fills", "es": "Sobre Borrar: actúa cuando se llena el botón", "fr": "Sur Effacer : agit quand le bouton est plein", "de": "Auf Löschen: handelt, sobald die Fläche voll ist", "it": "Su Cancella: agisce quando il pulsante è pieno"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "On Cancel: closes the card, nothing changes", "es": "Sobre Cancelar: cierra la tarjeta sin cambiar nada", "fr": "Sur Annuler : ferme la carte sans rien changer", "de": "Auf Abbrechen: schließt die Karte, nichts ändert sich", "it": "Su Annulla: chiude la scheda senza cambiare nulla"}}
+      ]
+    },
+    {
+      "id": "acknowledge",
+      "class": "core",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "An acknowledgement: the decision's card with one answer, as the restore-incomplete notice draws it.", "es": "Una confirmación: la tarjeta de decisión con una sola respuesta, como la del aviso de restauración incompleta.", "fr": "Un accusé de lecture : la carte de décision à une seule réponse, comme l’avis de restauration incomplète.", "de": "Eine Bestätigung: die Entscheidungskarte mit einer Antwort, wie der Hinweis auf eine unvollständige Wiederherstellung.", "it": "Una presa d’atto: la scheda di decisione con una sola risposta, come l’avviso di ripristino incompleto."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "OK: acknowledges and closes the card", "es": "OK: confirma y cierra la tarjeta", "fr": "OK : valide et ferme la carte", "de": "OK: bestätigt und schließt die Karte", "it": "OK: conferma e chiude la scheda"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Closes it too", "es": "También la cierra", "fr": "La ferme aussi", "de": "Schließt sie auch", "it": "La chiude anche"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "Anywhere: acknowledges and closes the card", "es": "En cualquier punto: confirma y cierra la tarjeta", "fr": "N’importe où : valide et ferme la carte", "de": "Überall: bestätigt und schließt die Karte", "it": "Ovunque: conferma e chiude la scheda"}}
+      ]
+    },
+    {
+      "id": "notice",
+      "class": "core",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/dialog_component.cpp:52",
+      "note": {"en": "A notice card: a result in its tone's color with no answer; it leaves when the screen that raised it clears it or its time ends.", "es": "Una tarjeta de aviso: un resultado en el color de su tono, sin respuesta; se va cuando la retira la pantalla que la abrió o acaba su tiempo.", "fr": "Une carte d’avis : un résultat dans la couleur de son ton, sans réponse ; elle part quand l’écran qui l’a ouverte la retire ou que son délai expire.", "de": "Eine Hinweiskarte: ein Ergebnis in der Farbe seines Tons, ohne Antwort; sie verschwindet, wenn der Bildschirm, der sie zeigte, sie entfernt oder ihre Zeit abläuft.", "it": "Una scheda di avviso: un risultato nel colore del suo tono, senza risposta; sparisce quando la toglie la schermata che l’ha aperta o quando scade il tempo."},
+      "actions": [
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "Off the card: closes it", "es": "Fuera de la tarjeta: la cierra", "fr": "Hors de la carte : la ferme", "de": "Neben der Karte: schließt sie", "it": "Fuori dalla scheda: la chiude"}},
+        {"input": "A", "gesture": "press", "does": {"en": "Takes no key of its own; the card leaves on its own", "es": "No tiene tecla propia; la tarjeta se va sola", "fr": "N’a pas de touche à elle ; la carte part d’elle-même", "de": "Hat keine eigene Taste; die Karte verschwindet von selbst", "it": "Non ha un tasto suo; la scheda sparisce da sola"}}
+      ]
+    },
+    {
+      "id": "toast",
+      "class": "core",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/toast_component.cpp:205",
+      "note": {"en": "A toast: a short confirmation over the screen that leaves on its own.", "es": "Un aviso breve sobre la pantalla que se va solo.", "fr": "Une notification brève sur l’écran, qui part d’elle-même.", "de": "Ein kurzer Hinweis über dem Bildschirm, der von selbst verschwindet.", "it": "Un avviso breve sopra lo schermo, che sparisce da solo."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Acts on the list below; the toast leaves on its own", "es": "Actúa sobre la lista; el aviso breve se va solo", "fr": "Agit sur la liste ; la notification brève part seule", "de": "Wirkt auf die Liste; der kurze Hinweis verschwindet von selbst", "it": "Agisce sulla lista; l’avviso breve sparisce da solo"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Acts on the list below", "es": "Actúa sobre la lista", "fr": "Agit sur la liste", "de": "Wirkt auf die Liste", "it": "Agisce sulla lista"}},
+        {"input": "C", "gesture": "press", "does": {"en": "Acts on the list below", "es": "Actúa sobre la lista", "fr": "Agit sur la liste", "de": "Wirkt auf die Liste", "it": "Agisce sulla lista"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "Acts on the list below", "es": "Actúa sobre la lista", "fr": "Agit sur la liste", "de": "Wirkt auf die Liste", "it": "Agisce sulla lista"}}
+      ]
+    },
+    {
+      "id": "progress",
+      "class": "core",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/progress_component.cpp:118",
+      "note": {"en": "A blocking progress card. The catalog keeps the list's bar under it; the real card turns the keys off.", "es": "Una tarjeta de progreso que bloquea. El catálogo deja debajo la barra de la lista; la tarjeta real desactiva las teclas.", "fr": "Une carte de progression bloquante. Le catalogue garde la barre de la liste dessous ; la vraie carte coupe les touches.", "de": "Eine blockierende Fortschrittskarte. Der Katalog lässt die Leiste der Liste darunter; die echte Karte schaltet die Tasten ab.", "it": "Una scheda di avanzamento bloccante. Il catalogo lascia sotto la barra della lista; la scheda reale disattiva i tasti."},
+      "actions": [
+        {"input": "A", "gesture": "press", "does": {"en": "Nothing: the zones are off until the work ends", "es": "Nada: las zonas no responden hasta que acaba", "fr": "Rien : les zones sont inactives jusqu’à la fin", "de": "Nichts: die Zonen ruhen, bis die Arbeit endet", "it": "Niente: le zone non rispondono fino alla fine"}},
+        {"input": "B", "gesture": "press", "does": {"en": "Nothing", "es": "Nada", "fr": "Rien", "de": "Nichts", "it": "Niente"}},
+        {"input": "C", "gesture": "press", "does": {"en": "Nothing", "es": "Nada", "fr": "Rien", "de": "Nichts", "it": "Niente"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "Nothing: the glass is off until the work ends", "es": "Nada: la pantalla no responde hasta que acaba", "fr": "Rien : l’écran est inactif jusqu’à la fin", "de": "Nichts: der Bildschirm ruht, bis die Arbeit endet", "it": "Niente: lo schermo non risponde finché il lavoro non finisce"}}
+      ]
+    },
+    {
+      "id": "brand",
+      "class": "cardputer",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/brand_mark_component.cpp:149",
+      "note": {"en": "The mark in its two drawings: in its ring, and set at a screen's edge.", "es": "La marca en sus dos dibujos: dentro de su anillo y apoyada en el borde de la pantalla.", "fr": "La marque dans ses deux dessins : dans son anneau, et posée au bord de l’écran.", "de": "Das Zeichen in seinen zwei Zeichnungen: im Ring und am Bildschirmrand.", "it": "Il marchio nei suoi due disegni: nel suo anello e appoggiato al bordo dello schermo."}
+    },
+    {
+      "id": "header",
+      "class": "cardputer",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/header_component.cpp:620",
+      "note": {"en": "The header: the mark, the title, the lock and the battery, with the clock chip under it.", "es": "La cabecera: la marca, el título, el candado y la batería, con la etiqueta del reloj debajo.", "fr": "L’en-tête : la marque, le titre, le cadenas et la batterie, avec la puce de l’horloge dessous.", "de": "Die Kopfzeile: Zeichen, Titel, Schloss und Akku, darunter der Uhr-Chip.", "it": "L’intestazione: il marchio, il titolo, il lucchetto e la batteria, con l’etichetta dell’orologio sotto."}
+    },
+    {
+      "id": "action-bar",
+      "class": "cardputer",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/action_bar_component.cpp:1078",
+      "note": {"en": "The action bar: a cell for each key, the hold's label, and the rule that fills while a key is held.", "es": "La barra de acciones: una celda por tecla, la etiqueta de mantener y la raya que se llena mientras se mantiene.", "fr": "La barre d’actions : une case par touche, l’étiquette de l’appui long et le trait qui se remplit pendant l’appui.", "de": "Die Aktionsleiste: eine Zelle je Taste, die Haltebeschriftung und die Linie, die sich beim Halten füllt.", "it": "La barra delle azioni: una cella per tasto, l’etichetta della pressione lunga e la linea che si riempie mentre si tiene premuto."}
+    },
+    {
+      "id": "tab-bar",
+      "class": "cardputer",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/tab_bar_component.cpp:206",
+      "note": {"en": "The tabs, the second selected, and the indicator that follows the page.", "es": "Las pestañas, con la segunda elegida, y el indicador que sigue a la página.", "fr": "Les onglets, le deuxième choisi, et l’indicateur qui suit la page.", "de": "Die Reiter, der zweite gewählt, und der Indikator, der der Seite folgt.", "it": "Le schede, con la seconda selezionata, e l’indicatore che segue la pagina."}
+    },
+    {
+      "id": "icons",
+      "class": "cardputer",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/icon_component.cpp:985",
+      "note": {"en": "Every icon of the firmware's set, at this panel's size.", "es": "Todos los iconos del firmware, al tamaño de esta pantalla.", "fr": "Toutes les icônes du firmware, à la taille de cet écran.", "de": "Alle Symbole der Firmware in der Größe dieses Displays.", "it": "Tutte le icone del firmware, alla dimensione di questo schermo."}
+    },
+    {
+      "id": "status-chips",
+      "class": "cardputer",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/status_chip_component.cpp:124",
+      "note": {"en": "The status chips, one of each tone, each with its words, so no state is told by color alone.", "es": "Las etiquetas de estado, una de cada tono y cada una con su texto: ningún estado se dice solo con el color.", "fr": "Les puces d’état, une par ton, chacune avec ses mots : aucun état n’est dit par la seule couleur.", "de": "Die Status-Chips, je einer pro Ton, jeder mit Text: kein Zustand wird nur durch Farbe gezeigt.", "it": "Le etichette di stato, una per tono e ognuna con il suo testo: nessuno stato è detto dal solo colore."}
+    },
+    {
+      "id": "pin-dial",
+      "class": "cardputer",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/pin_dial_component.cpp:118",
+      "note": {"en": "The PIN dial component, its arc swept two thirds of the way.", "es": "El componente del dial del PIN, con el arco recorrido en dos tercios.", "fr": "Le composant du cadran du PIN, son arc parcouru aux deux tiers.", "de": "Die PIN-Rad-Komponente, ihr Bogen zu zwei Dritteln durchlaufen.", "it": "Il componente della ghiera del PIN, con l’arco percorso per due terzi."}
+    },
+    {
+      "id": "typography",
+      "class": "cardputer",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/hal/display/text_renderer.cpp:1480",
+      "note": {"en": "The type the firmware draws: heading, body, small, mono and large.", "es": "Los tipos que dibuja el firmware: título, cuerpo, pequeño, monoespaciado y grande.", "fr": "Les tailles de texte du firmware : titre, corps, petit, chasse fixe et grand.", "de": "Die Schriften der Firmware: Überschrift, Text, klein, Monospace und groß.", "it": "I caratteri del firmware: titolo, corpo, piccolo, monospaziato e grande."}
+    },
+    {
+      "id": "list",
+      "class": "cardputer",
+      "area": "03-keychain",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/states/home/narrow_vault_view.cpp:806",
+      "note": {"en": "The list; the catalog draws the Sticks' footer under it.", "es": "La lista; el catálogo dibuja debajo el pie de los Sticks.", "fr": "La liste ; le catalogue dessine dessous le pied des Sticks.", "de": "Die Liste; der Katalog zeichnet die Fußleiste der Sticks.", "it": "La lista; il catalogo disegna sotto il piè degli Stick."},
+      "actions": [
+        {"input": "ARROWS", "gesture": "press", "does": {"en": "Up, down: row; left, right: tab", "es": "Arriba, abajo: fila; izquierda, derecha: pestaña", "fr": "Haut, bas : ligne ; gauche, droite : onglet", "de": "Hoch, runter: Zeile; links, rechts: Reiter", "it": "Su, giù: riga; sinistra, destra: scheda"}},
+        {"input": "ENTER", "gesture": "press", "does": {"en": "Opens the selected row", "es": "Abre la fila elegida", "fr": "Ouvre la ligne choisie", "de": "Öffnet die gewählte Zeile", "it": "Apre la riga scelta"}},
+        {"input": "KEYS", "gesture": "type", "does": {"en": "Letters filter; Backspace trims; Esc clears", "es": "Las letras filtran; Retroceso borra una; Esc, todas", "fr": "Les lettres filtrent ; Retour en efface une ; Échap, toutes", "de": "Buchstaben filtern; Rücktaste löscht eine; Esc leert", "it": "Le lettere filtrano; Backspace ne cancella una; Esc svuota"}},
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Space: opens the selected row; Tab: next tab", "es": "Espacio: abre la fila elegida; Tab: pestaña siguiente", "fr": "Espace : ouvre la ligne choisie ; Tab : onglet suivant", "de": "Leertaste: öffnet die gewählte Zeile; Tab: nächster Reiter", "it": "Spazio: apre la riga scelta; Tab: scheda successiva"}}
+      ]
+    },
+    {
+      "id": "decision",
+      "class": "cardputer",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "The wipe's first question, answered by a press; the second asks for a hold.", "es": "La primera pregunta del borrado, que se responde con una pulsación; la segunda pide mantener.", "fr": "La première question de l’effacement, à laquelle on répond par un appui ; la seconde demande un appui long.", "de": "Die erste Frage des Löschens, mit einem Druck beantwortet; die zweite verlangt langes Halten.", "it": "La prima domanda della cancellazione, a cui si risponde con una pressione; la seconda chiede di tenere premuto."},
+      "actions": [
+        {"input": "ENTER", "gesture": "press", "does": {"en": "Continue: answers yes", "es": "Continuar: responde que sí", "fr": "Continuer : répond oui", "de": "Weiter: antwortet Ja", "it": "Continua: risponde sì"}},
+        {"input": "G0", "gesture": "press", "does": {"en": "Continue, as Enter does", "es": "Continuar, como Intro", "fr": "Continuer, comme Entrée", "de": "Weiter, wie die Eingabetaste", "it": "Continua, come Invio"}},
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Esc or Backspace: Cancel, nothing changes", "es": "Esc o Retroceso: cancela sin cambiar nada", "fr": "Échap ou Retour : annule sans rien changer", "de": "Esc oder Rücktaste: bricht ab, nichts ändert sich", "it": "Esc o Backspace: annulla senza cambiare nulla"}}
+      ]
+    },
+    {
+      "id": "decision-hold",
+      "class": "cardputer",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "The wipe's second question: the act needs a hold, and the card says it cannot be undone.", "es": "La segunda pregunta del borrado: el acto pide mantener y la tarjeta avisa de que no se puede deshacer.", "fr": "La seconde question de l’effacement : l’acte demande un appui long et la carte dit qu’il est irréversible.", "de": "Die zweite Frage des Löschens: Die Aktion verlangt langes Halten, und die Karte sagt, dass sie endgültig ist.", "it": "La seconda domanda della cancellazione: l’azione chiede di tenere premuto e la scheda dice che è irreversibile."},
+      "actions": [
+        {"input": "ENTER", "gesture": "hold", "ms": 2000, "does": {"en": "Wipe: acts once its button fills", "es": "Borrar: actúa cuando se llena su botón", "fr": "Effacer : agit quand son bouton est plein", "de": "Löschen: handelt, sobald seine Fläche voll ist", "it": "Cancella: agisce quando il suo pulsante è pieno"}},
+        {"input": "G0", "gesture": "hold", "ms": 2000, "does": {"en": "Wipe, as Enter held does", "es": "Borrar, como Intro mantenida", "fr": "Effacer, comme Entrée maintenue", "de": "Löschen, wie die gehaltene Eingabetaste", "it": "Cancella, come Invio tenuto premuto"}},
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Esc or Backspace: Cancel, nothing changes", "es": "Esc o Retroceso: cancela sin cambiar nada", "fr": "Échap ou Retour : annule sans rien changer", "de": "Esc oder Rücktaste: bricht ab, nichts ändert sich", "it": "Esc o Backspace: annulla senza cambiare nulla"}}
+      ]
+    },
+    {
+      "id": "acknowledge",
+      "class": "cardputer",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "An acknowledgement: the decision's card with one answer, as the restore-incomplete notice draws it.", "es": "Una confirmación: la tarjeta de decisión con una sola respuesta, como la del aviso de restauración incompleta.", "fr": "Un accusé de lecture : la carte de décision à une seule réponse, comme l’avis de restauration incomplète.", "de": "Eine Bestätigung: die Entscheidungskarte mit einer Antwort, wie der Hinweis auf eine unvollständige Wiederherstellung.", "it": "Una presa d’atto: la scheda di decisione con una sola risposta, come l’avviso di ripristino incompleto."},
+      "actions": [
+        {"input": "ENTER", "gesture": "press", "does": {"en": "Acknowledges and closes the card", "es": "Confirma y cierra la tarjeta", "fr": "Valide et ferme la carte", "de": "Bestätigt und schließt die Karte", "it": "Conferma e chiude la scheda"}},
+        {"input": "G0", "gesture": "press", "does": {"en": "Acknowledges and closes the card", "es": "Confirma y cierra la tarjeta", "fr": "Valide et ferme la carte", "de": "Bestätigt und schließt die Karte", "it": "Conferma e chiude la scheda"}},
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Esc or Backspace: closes it too", "es": "Esc o Retroceso: también la cierra", "fr": "Échap ou Retour : la ferme aussi", "de": "Esc oder Rücktaste: schließt sie auch", "it": "Esc o Backspace: la chiude anche"}}
+      ]
+    },
+    {
+      "id": "notice",
+      "class": "cardputer",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/dialog_component.cpp:52",
+      "note": {"en": "A notice card: a result in its tone's color with no answer; it leaves when the screen that raised it clears it or its time ends.", "es": "Una tarjeta de aviso: un resultado en el color de su tono, sin respuesta; se va cuando la retira la pantalla que la abrió o acaba su tiempo.", "fr": "Une carte d’avis : un résultat dans la couleur de son ton, sans réponse ; elle part quand l’écran qui l’a ouverte la retire ou que son délai expire.", "de": "Eine Hinweiskarte: ein Ergebnis in der Farbe seines Tons, ohne Antwort; sie verschwindet, wenn der Bildschirm, der sie zeigte, sie entfernt oder ihre Zeit abläuft.", "it": "Una scheda di avviso: un risultato nel colore del suo tono, senza risposta; sparisce quando la toglie la schermata che l’ha aperta o quando scade il tempo."},
+      "actions": [
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Takes no key of its own; the card leaves on its own", "es": "No tiene tecla propia; la tarjeta se va sola", "fr": "N’a pas de touche à elle ; la carte part d’elle-même", "de": "Hat keine eigene Taste; die Karte verschwindet von selbst", "it": "Non ha un tasto suo; la scheda sparisce da sola"}}
+      ]
+    },
+    {
+      "id": "toast",
+      "class": "cardputer",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/toast_component.cpp:205",
+      "note": {"en": "A toast: a short confirmation over the screen that leaves on its own.", "es": "Un aviso breve sobre la pantalla que se va solo.", "fr": "Une notification brève sur l’écran, qui part d’elle-même.", "de": "Ein kurzer Hinweis über dem Bildschirm, der von selbst verschwindet.", "it": "Un avviso breve sopra lo schermo, che sparisce da solo."},
+      "actions": [
+        {"input": "ARROWS", "gesture": "press", "does": {"en": "Acts on the list below; the toast leaves on its own", "es": "Actúa sobre la lista; el aviso breve se va solo", "fr": "Agit sur la liste ; la notification brève part seule", "de": "Wirkt auf die Liste; der kurze Hinweis verschwindet von selbst", "it": "Agisce sulla lista; l’avviso breve sparisce da solo"}},
+        {"input": "ENTER", "gesture": "press", "does": {"en": "Acts on the list below", "es": "Actúa sobre la lista", "fr": "Agit sur la liste", "de": "Wirkt auf die Liste", "it": "Agisce sulla lista"}},
+        {"input": "KEYS", "gesture": "type", "does": {"en": "Acts on the list below", "es": "Actúa sobre la lista", "fr": "Agit sur la liste", "de": "Wirkt auf die Liste", "it": "Agisce sulla lista"}}
+      ]
+    },
+    {
+      "id": "progress",
+      "class": "cardputer",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/progress_component.cpp:118",
+      "note": {"en": "A blocking progress card. The catalog keeps the list's bar under it; the real card turns the keys off.", "es": "Una tarjeta de progreso que bloquea. El catálogo deja debajo la barra de la lista; la tarjeta real desactiva las teclas.", "fr": "Une carte de progression bloquante. Le catalogue garde la barre de la liste dessous ; la vraie carte coupe les touches.", "de": "Eine blockierende Fortschrittskarte. Der Katalog lässt die Leiste der Liste darunter; die echte Karte schaltet die Tasten ab.", "it": "Una scheda di avanzamento bloccante. Il catalogo lascia sotto la barra della lista; la scheda reale disattiva i tasti."},
+      "actions": [
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Nothing: the keys are off until the work ends", "es": "Nada: las teclas no responden hasta que acaba", "fr": "Rien : les touches sont inactives jusqu’à la fin", "de": "Nichts: die Tasten ruhen, bis die Arbeit endet", "it": "Niente: i tasti non rispondono finché il lavoro non finisce"}},
+        {"input": "G0", "gesture": "press", "does": {"en": "Nothing", "es": "Nada", "fr": "Rien", "de": "Nichts", "it": "Niente"}}
+      ]
+    },
+    {
+      "id": "brand",
+      "class": "tdeck",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/brand_mark_component.cpp:149",
+      "note": {"en": "The mark in its two drawings: in its ring, and set at a screen's edge.", "es": "La marca en sus dos dibujos: dentro de su anillo y apoyada en el borde de la pantalla.", "fr": "La marque dans ses deux dessins : dans son anneau, et posée au bord de l’écran.", "de": "Das Zeichen in seinen zwei Zeichnungen: im Ring und am Bildschirmrand.", "it": "Il marchio nei suoi due disegni: nel suo anello e appoggiato al bordo dello schermo."}
+    },
+    {
+      "id": "header",
+      "class": "tdeck",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/header_component.cpp:620",
+      "note": {"en": "The header: the mark, the title, the lock and the battery, with the clock chip under it.", "es": "La cabecera: la marca, el título, el candado y la batería, con la etiqueta del reloj debajo.", "fr": "L’en-tête : la marque, le titre, le cadenas et la batterie, avec la puce de l’horloge dessous.", "de": "Die Kopfzeile: Zeichen, Titel, Schloss und Akku, darunter der Uhr-Chip.", "it": "L’intestazione: il marchio, il titolo, il lucchetto e la batteria, con l’etichetta dell’orologio sotto."}
+    },
+    {
+      "id": "action-bar",
+      "class": "tdeck",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/action_bar_component.cpp:1078",
+      "note": {"en": "The action bar: a cell for each key, the hold's label, and the rule that fills while a key is held.", "es": "La barra de acciones: una celda por tecla, la etiqueta de mantener y la raya que se llena mientras se mantiene.", "fr": "La barre d’actions : une case par touche, l’étiquette de l’appui long et le trait qui se remplit pendant l’appui.", "de": "Die Aktionsleiste: eine Zelle je Taste, die Haltebeschriftung und die Linie, die sich beim Halten füllt.", "it": "La barra delle azioni: una cella per tasto, l’etichetta della pressione lunga e la linea che si riempie mentre si tiene premuto."}
+    },
+    {
+      "id": "tab-bar",
+      "class": "tdeck",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/tab_bar_component.cpp:206",
+      "note": {"en": "The tabs, the second selected, and the indicator that follows the page.", "es": "Las pestañas, con la segunda elegida, y el indicador que sigue a la página.", "fr": "Les onglets, le deuxième choisi, et l’indicateur qui suit la page.", "de": "Die Reiter, der zweite gewählt, und der Indikator, der der Seite folgt.", "it": "Le schede, con la seconda selezionata, e l’indicatore che segue la pagina."}
+    },
+    {
+      "id": "icons",
+      "class": "tdeck",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/icon_component.cpp:985",
+      "note": {"en": "Every icon of the firmware's set, at this panel's size.", "es": "Todos los iconos del firmware, al tamaño de esta pantalla.", "fr": "Toutes les icônes du firmware, à la taille de cet écran.", "de": "Alle Symbole der Firmware in der Größe dieses Displays.", "it": "Tutte le icone del firmware, alla dimensione di questo schermo."}
+    },
+    {
+      "id": "status-chips",
+      "class": "tdeck",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/status_chip_component.cpp:124",
+      "note": {"en": "The status chips, one of each tone, each with its words, so no state is told by color alone.", "es": "Las etiquetas de estado, una de cada tono y cada una con su texto: ningún estado se dice solo con el color.", "fr": "Les puces d’état, une par ton, chacune avec ses mots : aucun état n’est dit par la seule couleur.", "de": "Die Status-Chips, je einer pro Ton, jeder mit Text: kein Zustand wird nur durch Farbe gezeigt.", "it": "Le etichette di stato, una per tono e ognuna con il suo testo: nessuno stato è detto dal solo colore."}
+    },
+    {
+      "id": "pin-dial",
+      "class": "tdeck",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/pin_dial_component.cpp:118",
+      "note": {"en": "The PIN dial component, its arc swept two thirds of the way.", "es": "El componente del dial del PIN, con el arco recorrido en dos tercios.", "fr": "Le composant du cadran du PIN, son arc parcouru aux deux tiers.", "de": "Die PIN-Rad-Komponente, ihr Bogen zu zwei Dritteln durchlaufen.", "it": "Il componente della ghiera del PIN, con l’arco percorso per due terzi."}
+    },
+    {
+      "id": "typography",
+      "class": "tdeck",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/hal/display/text_renderer.cpp:1480",
+      "note": {"en": "The type the firmware draws: heading, body, small, mono and large.", "es": "Los tipos que dibuja el firmware: título, cuerpo, pequeño, monoespaciado y grande.", "fr": "Les tailles de texte du firmware : titre, corps, petit, chasse fixe et grand.", "de": "Die Schriften der Firmware: Überschrift, Text, klein, Monospace und groß.", "it": "I caratteri del firmware: titolo, corpo, piccolo, monospaziato e grande."}
+    },
+    {
+      "id": "list",
+      "class": "tdeck",
+      "area": "03-keychain",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/states/home/narrow_vault_view.cpp:806",
+      "note": {"en": "The list; the catalog draws the Sticks' footer under it.", "es": "La lista; el catálogo dibuja debajo el pie de los Sticks.", "fr": "La liste ; le catalogue dessine dessous le pied des Sticks.", "de": "Die Liste; der Katalog zeichnet die Fußleiste der Sticks.", "it": "La lista; il catalogo disegna sotto il piè degli Stick."},
+      "actions": [
+        {"input": "BALL", "gesture": "roll", "does": {"en": "Moves the row; sideways, the tab", "es": "Mueve la fila; de lado, la pestaña", "fr": "Change de ligne ; de côté, d’onglet", "de": "Wechselt die Zeile; seitlich den Reiter", "it": "Cambia riga; di lato, la scheda"}},
+        {"input": "BALL", "gesture": "press", "does": {"en": "Opens the selected row", "es": "Abre la fila elegida", "fr": "Ouvre la ligne choisie", "de": "Öffnet die gewählte Zeile", "it": "Apre la riga scelta"}},
+        {"input": "ENTER", "gesture": "press", "does": {"en": "Opens the selected row", "es": "Abre la fila elegida", "fr": "Ouvre la ligne choisie", "de": "Öffnet die gewählte Zeile", "it": "Apre la riga scelta"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "Selects a row; again, opens it", "es": "Elige una fila; otra vez, la abre", "fr": "Choisit une ligne ; encore, l’ouvre", "de": "Wählt eine Zeile; erneut, öffnet sie", "it": "Sceglie una riga; di nuovo, la apre"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "On a tab: shows that tab", "es": "Sobre una pestaña: la muestra", "fr": "Sur un onglet : l’affiche", "de": "Auf einem Reiter: zeigt ihn", "it": "Su una scheda: la mostra"}},
+        {"input": "GLASS", "gesture": "swipe", "does": {"en": "Scrolls; sideways, turns the tab", "es": "Desplaza; de lado, cambia de pestaña", "fr": "Fait défiler ; de côté, change d’onglet", "de": "Blättert; seitlich, wechselt den Reiter", "it": "Scorre; di lato, cambia scheda"}},
+        {"input": "KEYS", "gesture": "type", "does": {"en": "Letters filter; Backspace trims", "es": "Las letras filtran; Retroceso borra una", "fr": "Les lettres filtrent ; Retour en efface une", "de": "Buchstaben filtern; Rücktaste löscht eine", "it": "Le lettere filtrano; Backspace ne cancella una"}},
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Space: opens the selected row", "es": "Espacio: abre la fila elegida", "fr": "Espace : ouvre la ligne choisie", "de": "Leertaste: öffnet die gewählte Zeile", "it": "Spazio: apre la riga scelta"}}
+      ]
+    },
+    {
+      "id": "decision",
+      "class": "tdeck",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "The wipe's first question, answered by a press; the second asks for a hold.", "es": "La primera pregunta del borrado, que se responde con una pulsación; la segunda pide mantener.", "fr": "La première question de l’effacement, à laquelle on répond par un appui ; la seconde demande un appui long.", "de": "Die erste Frage des Löschens, mit einem Druck beantwortet; die zweite verlangt langes Halten.", "it": "La prima domanda della cancellazione, a cui si risponde con una pressione; la seconda chiede di tenere premuto."},
+      "actions": [
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "On Continue: answers yes", "es": "Sobre Continuar: responde que sí", "fr": "Sur Continuer : répond oui", "de": "Auf Weiter: antwortet Ja", "it": "Su Continua: risponde sì"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "On Cancel or off the card: closes it, nothing changes", "es": "Sobre Cancelar o fuera de la tarjeta: la cierra sin cambiar nada", "fr": "Sur Annuler ou hors de la carte : la ferme sans rien changer", "de": "Auf Abbrechen oder neben der Karte: schließt sie, nichts ändert sich", "it": "Su Annulla o fuori dalla scheda: la chiude senza cambiare nulla"}},
+        {"input": "ENTER", "gesture": "press", "does": {"en": "Continue: answers yes", "es": "Continuar: responde que sí", "fr": "Continuer : répond oui", "de": "Weiter: antwortet Ja", "it": "Continua: risponde sì"}},
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Backspace: Cancel, nothing changes", "es": "Retroceso: cancela sin cambiar nada", "fr": "Retour : annule sans rien changer", "de": "Rücktaste: bricht ab, nichts ändert sich", "it": "Backspace: annulla senza cambiare nulla"}}
+      ]
+    },
+    {
+      "id": "decision-hold",
+      "class": "tdeck",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "The wipe's second question: the act needs a hold, and the card says it cannot be undone.", "es": "La segunda pregunta del borrado: el acto pide mantener y la tarjeta avisa de que no se puede deshacer.", "fr": "La seconde question de l’effacement : l’acte demande un appui long et la carte dit qu’il est irréversible.", "de": "Die zweite Frage des Löschens: Die Aktion verlangt langes Halten, und die Karte sagt, dass sie endgültig ist.", "it": "La seconda domanda della cancellazione: l’azione chiede di tenere premuto e la scheda dice che è irreversibile."},
+      "actions": [
+        {"input": "GLASS", "gesture": "hold", "ms": 2000, "does": {"en": "On Wipe: acts once the button fills", "es": "Sobre Borrar: actúa cuando se llena el botón", "fr": "Sur Effacer : agit quand le bouton est plein", "de": "Auf Löschen: handelt, sobald die Fläche voll ist", "it": "Su Cancella: agisce quando il pulsante è pieno"}},
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "On Cancel: closes the card, nothing changes", "es": "Sobre Cancelar: cierra la tarjeta sin cambiar nada", "fr": "Sur Annuler : ferme la carte sans rien changer", "de": "Auf Abbrechen: schließt die Karte, nichts ändert sich", "it": "Su Annulla: chiude la scheda senza cambiare nulla"}},
+        {"input": "ENTER", "gesture": "hold", "ms": 2000, "does": {"en": "Wipe: acts once its button fills", "es": "Borrar: actúa cuando se llena su botón", "fr": "Effacer : agit quand son bouton est plein", "de": "Löschen: handelt, sobald seine Fläche voll ist", "it": "Cancella: agisce quando il suo pulsante è pieno"}},
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Backspace: Cancel, nothing changes", "es": "Retroceso: cancela sin cambiar nada", "fr": "Retour : annule sans rien changer", "de": "Rücktaste: bricht ab, nichts ändert sich", "it": "Backspace: annulla senza cambiare nulla"}}
+      ]
+    },
+    {
+      "id": "acknowledge",
+      "class": "tdeck",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "An acknowledgement: the decision's card with one answer, as the restore-incomplete notice draws it.", "es": "Una confirmación: la tarjeta de decisión con una sola respuesta, como la del aviso de restauración incompleta.", "fr": "Un accusé de lecture : la carte de décision à une seule réponse, comme l’avis de restauration incomplète.", "de": "Eine Bestätigung: die Entscheidungskarte mit einer Antwort, wie der Hinweis auf eine unvollständige Wiederherstellung.", "it": "Una presa d’atto: la scheda di decisione con una sola risposta, come l’avviso di ripristino incompleto."},
+      "actions": [
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "Anywhere: acknowledges and closes the card", "es": "En cualquier punto: confirma y cierra la tarjeta", "fr": "N’importe où : valide et ferme la carte", "de": "Überall: bestätigt und schließt die Karte", "it": "Ovunque: conferma e chiude la scheda"}},
+        {"input": "ENTER", "gesture": "press", "does": {"en": "Acknowledges and closes the card", "es": "Confirma y cierra la tarjeta", "fr": "Valide et ferme la carte", "de": "Bestätigt und schließt die Karte", "it": "Conferma e chiude la scheda"}},
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Backspace: closes it too", "es": "Retroceso: también la cierra", "fr": "Retour : la ferme aussi", "de": "Rücktaste: schließt sie auch", "it": "Backspace: la chiude anche"}}
+      ]
+    },
+    {
+      "id": "notice",
+      "class": "tdeck",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/dialog_component.cpp:52",
+      "note": {"en": "A notice card: a result in its tone's color with no answer; it leaves when the screen that raised it clears it or its time ends.", "es": "Una tarjeta de aviso: un resultado en el color de su tono, sin respuesta; se va cuando la retira la pantalla que la abrió o acaba su tiempo.", "fr": "Une carte d’avis : un résultat dans la couleur de son ton, sans réponse ; elle part quand l’écran qui l’a ouverte la retire ou que son délai expire.", "de": "Eine Hinweiskarte: ein Ergebnis in der Farbe seines Tons, ohne Antwort; sie verschwindet, wenn der Bildschirm, der sie zeigte, sie entfernt oder ihre Zeit abläuft.", "it": "Una scheda di avviso: un risultato nel colore del suo tono, senza risposta; sparisce quando la toglie la schermata che l’ha aperta o quando scade il tempo."},
+      "actions": [
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "Off the card: closes it", "es": "Fuera de la tarjeta: la cierra", "fr": "Hors de la carte : la ferme", "de": "Neben der Karte: schließt sie", "it": "Fuori dalla scheda: la chiude"}},
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Takes no key of its own; the card leaves on its own", "es": "No tiene tecla propia; la tarjeta se va sola", "fr": "N’a pas de touche à elle ; la carte part d’elle-même", "de": "Hat keine eigene Taste; die Karte verschwindet von selbst", "it": "Non ha un tasto suo; la scheda sparisce da sola"}}
+      ]
+    },
+    {
+      "id": "toast",
+      "class": "tdeck",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/toast_component.cpp:205",
+      "note": {"en": "A toast: a short confirmation over the screen that leaves on its own.", "es": "Un aviso breve sobre la pantalla que se va solo.", "fr": "Une notification brève sur l’écran, qui part d’elle-même.", "de": "Ein kurzer Hinweis über dem Bildschirm, der von selbst verschwindet.", "it": "Un avviso breve sopra lo schermo, che sparisce da solo."},
+      "actions": [
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "Acts on the list below; the toast leaves on its own", "es": "Actúa sobre la lista; el aviso breve se va solo", "fr": "Agit sur la liste ; la notification brève part seule", "de": "Wirkt auf die Liste; der kurze Hinweis verschwindet von selbst", "it": "Agisce sulla lista; l’avviso breve sparisce da solo"}},
+        {"input": "BALL", "gesture": "roll", "does": {"en": "Acts on the list below", "es": "Actúa sobre la lista", "fr": "Agit sur la liste", "de": "Wirkt auf die Liste", "it": "Agisce sulla lista"}},
+        {"input": "KEYS", "gesture": "type", "does": {"en": "Acts on the list below", "es": "Actúa sobre la lista", "fr": "Agit sur la liste", "de": "Wirkt auf die Liste", "it": "Agisce sulla lista"}}
+      ]
+    },
+    {
+      "id": "progress",
+      "class": "tdeck",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/progress_component.cpp:118",
+      "note": {"en": "A blocking progress card. The catalog keeps the list's bar under it; the real card turns the keys off.", "es": "Una tarjeta de progreso que bloquea. El catálogo deja debajo la barra de la lista; la tarjeta real desactiva las teclas.", "fr": "Une carte de progression bloquante. Le catalogue garde la barre de la liste dessous ; la vraie carte coupe les touches.", "de": "Eine blockierende Fortschrittskarte. Der Katalog lässt die Leiste der Liste darunter; die echte Karte schaltet die Tasten ab.", "it": "Una scheda di avanzamento bloccante. Il catalogo lascia sotto la barra della lista; la scheda reale disattiva i tasti."},
+      "actions": [
+        {"input": "GLASS", "gesture": "tap", "does": {"en": "Nothing: the glass is off until the work ends", "es": "Nada: la pantalla no responde hasta que acaba", "fr": "Rien : l’écran est inactif jusqu’à la fin", "de": "Nichts: der Bildschirm ruht, bis die Arbeit endet", "it": "Niente: lo schermo non risponde finché il lavoro non finisce"}},
+        {"input": "BALL", "gesture": "roll", "does": {"en": "Nothing: the ball is off until the work ends", "es": "Nada: la bola no responde hasta que acaba", "fr": "Rien : la boule est inactive jusqu’à la fin", "de": "Nichts: der Trackball ruht, bis die Arbeit endet", "it": "Niente: la trackball non risponde finché il lavoro non finisce"}},
+        {"input": "KEYS", "gesture": "press", "does": {"en": "Nothing: the keys are off until the work ends", "es": "Nada: las teclas no responden hasta que acaba", "fr": "Rien : les touches sont inactives jusqu’à la fin", "de": "Nichts: die Tasten ruhen, bis die Arbeit endet", "it": "Niente: i tasti non rispondono finché il lavoro non finisce"}}
+      ]
+    },
+    {
+      "id": "brand",
+      "class": "coreink",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/brand_mark_component.cpp:149",
+      "note": {"en": "The mark in its two drawings: in its ring, and set at a screen's edge.", "es": "La marca en sus dos dibujos: dentro de su anillo y apoyada en el borde de la pantalla.", "fr": "La marque dans ses deux dessins : dans son anneau, et posée au bord de l’écran.", "de": "Das Zeichen in seinen zwei Zeichnungen: im Ring und am Bildschirmrand.", "it": "Il marchio nei suoi due disegni: nel suo anello e appoggiato al bordo dello schermo."}
+    },
+    {
+      "id": "header",
+      "class": "coreink",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/header_component.cpp:620",
+      "note": {"en": "The header: the mark, the title, the lock and the battery, with the clock chip under it.", "es": "La cabecera: la marca, el título, el candado y la batería, con la etiqueta del reloj debajo.", "fr": "L’en-tête : la marque, le titre, le cadenas et la batterie, avec la puce de l’horloge dessous.", "de": "Die Kopfzeile: Zeichen, Titel, Schloss und Akku, darunter der Uhr-Chip.", "it": "L’intestazione: il marchio, il titolo, il lucchetto e la batteria, con l’etichetta dell’orologio sotto."}
+    },
+    {
+      "id": "action-bar",
+      "class": "coreink",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/action_bar_component.cpp:1078",
+      "note": {"en": "The action bar: a cell for each key, the hold's label, and the rule that fills while a key is held.", "es": "La barra de acciones: una celda por tecla, la etiqueta de mantener y la raya que se llena mientras se mantiene.", "fr": "La barre d’actions : une case par touche, l’étiquette de l’appui long et le trait qui se remplit pendant l’appui.", "de": "Die Aktionsleiste: eine Zelle je Taste, die Haltebeschriftung und die Linie, die sich beim Halten füllt.", "it": "La barra delle azioni: una cella per tasto, l’etichetta della pressione lunga e la linea che si riempie mentre si tiene premuto."}
+    },
+    {
+      "id": "tab-bar",
+      "class": "coreink",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/tab_bar_component.cpp:206",
+      "note": {"en": "The tabs, the second selected, and the indicator that follows the page.", "es": "Las pestañas, con la segunda elegida, y el indicador que sigue a la página.", "fr": "Les onglets, le deuxième choisi, et l’indicateur qui suit la page.", "de": "Die Reiter, der zweite gewählt, und der Indikator, der der Seite folgt.", "it": "Le schede, con la seconda selezionata, e l’indicatore che segue la pagina."}
+    },
+    {
+      "id": "icons",
+      "class": "coreink",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/icon_component.cpp:985",
+      "note": {"en": "Every icon of the firmware's set, at this panel's size.", "es": "Todos los iconos del firmware, al tamaño de esta pantalla.", "fr": "Toutes les icônes du firmware, à la taille de cet écran.", "de": "Alle Symbole der Firmware in der Größe dieses Displays.", "it": "Tutte le icone del firmware, alla dimensione di questo schermo."}
+    },
+    {
+      "id": "status-chips",
+      "class": "coreink",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/status_chip_component.cpp:124",
+      "note": {"en": "The status chips, one of each tone, each with its words, so no state is told by color alone.", "es": "Las etiquetas de estado, una de cada tono y cada una con su texto: ningún estado se dice solo con el color.", "fr": "Les puces d’état, une par ton, chacune avec ses mots : aucun état n’est dit par la seule couleur.", "de": "Die Status-Chips, je einer pro Ton, jeder mit Text: kein Zustand wird nur durch Farbe gezeigt.", "it": "Le etichette di stato, una per tono e ognuna con il suo testo: nessuno stato è detto dal solo colore."}
+    },
+    {
+      "id": "pin-dial",
+      "class": "coreink",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/pin_dial_component.cpp:118",
+      "note": {"en": "The PIN dial component, its arc swept two thirds of the way.", "es": "El componente del dial del PIN, con el arco recorrido en dos tercios.", "fr": "Le composant du cadran du PIN, son arc parcouru aux deux tiers.", "de": "Die PIN-Rad-Komponente, ihr Bogen zu zwei Dritteln durchlaufen.", "it": "Il componente della ghiera del PIN, con l’arco percorso per due terzi."}
+    },
+    {
+      "id": "typography",
+      "class": "coreink",
+      "area": "00-foundations",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/hal/display/text_renderer.cpp:1480",
+      "note": {"en": "The type the firmware draws: heading, body, small, mono and large.", "es": "Los tipos que dibuja el firmware: título, cuerpo, pequeño, monoespaciado y grande.", "fr": "Les tailles de texte du firmware : titre, corps, petit, chasse fixe et grand.", "de": "Die Schriften der Firmware: Überschrift, Text, klein, Monospace und groß.", "it": "I caratteri del firmware: titolo, corpo, piccolo, monospaziato e grande."}
+    },
+    {
+      "id": "pin-dial",
+      "class": "coreink",
+      "area": "01-lock",
+      "provenance": "real",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/entry/pin_entry_renderer.cpp:215",
+      "note": {"en": "The PIN dial, before the first digit.", "es": "El dial del PIN, antes del primer dígito.", "fr": "Le cadran du PIN, avant le chiffre un.", "de": "Das PIN-Rad vor der ersten Ziffer.", "it": "La ghiera del PIN, prima della cifra."},
+      "actions": [
+        {"input": "OK", "gesture": "hold", "ms": 3000, "does": {"en": "Sweeps 0 to 9; let go to enter", "es": "Del 0 al 9; suelta para fijarlo", "fr": "De 0 à 9 ; relâcher pour saisir", "de": "0 bis 9; loslassen übernimmt", "it": "Da 0 a 9; rilascia per inserire"}},
+        {"input": "UP", "gesture": "press", "does": {"en": "Clears the digits entered", "es": "Borra los dígitos introducidos", "fr": "Efface les chiffres saisis", "de": "Löscht die eingegebenen Ziffern", "it": "Cancella le cifre inserite"}}
+      ]
+    },
+    {
+      "id": "lock-face-clock",
+      "class": "coreink",
+      "area": "01-lock",
+      "provenance": "real",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/entry/pin_entry_renderer_lock_face.cpp:100",
+      "note": {"en": "The lock face with the time, the first screen of a locked board.", "es": "La esfera de bloqueo con la hora, la primera pantalla de una placa bloqueada.", "fr": "L’écran de verrouillage avec l’heure, le premier écran d’une carte verrouillée.", "de": "Das Sperrbild mit der Uhrzeit, der erste Bildschirm eines gesperrten Boards.", "it": "Il quadrante di blocco con l’ora, la prima schermata di una scheda bloccata."},
+      "actions": [
+        {"input": "OK", "gesture": "press", "does": {"en": "Leaves the face for the PIN dial", "es": "Deja la esfera y abre el dial del PIN", "fr": "Quitte l’écran pour le cadran du PIN", "de": "Wechselt zum PIN-Rad", "it": "Lascia il quadrante per la ghiera del PIN"}},
+        {"input": "SIDE", "gesture": "press", "does": {"en": "Wakes the board; the face stays on the paper while it sleeps", "es": "Despierta la placa; la esfera sigue en el papel mientras duerme", "fr": "Réveille la carte ; l’écran reste sur le papier pendant le sommeil", "de": "Weckt das Board; das Bild bleibt im Schlaf auf dem Papier", "it": "Riattiva la scheda; il quadrante resta sulla carta mentre dorme"}}
+      ]
+    },
+    {
+      "id": "lock-face-unset",
+      "class": "coreink",
+      "area": "01-lock",
+      "provenance": "real",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/entry/pin_entry_renderer_lock_face.cpp:104",
+      "note": {"en": "The lock face while the clock is not trusted: dashes for the time, and a line that says so.", "es": "La esfera de bloqueo mientras el reloj no es fiable: guiones en lugar de la hora y una línea que lo dice.", "fr": "L’écran de verrouillage quand l’horloge n’est pas fiable : des tirets pour l’heure, et une ligne qui le dit.", "de": "Das Sperrbild, solange der Uhr nicht vertraut wird: Striche statt Uhrzeit und eine Zeile, die es sagt.", "it": "Il quadrante di blocco quando l’orologio non è affidabile: trattini al posto dell’ora e una riga che lo dice."},
+      "actions": [
+        {"input": "OK", "gesture": "press", "does": {"en": "Leaves the face for the PIN dial", "es": "Deja la esfera y abre el dial del PIN", "fr": "Quitte l’écran pour le cadran du PIN", "de": "Wechselt zum PIN-Rad", "it": "Lascia il quadrante per la ghiera del PIN"}},
+        {"input": "SIDE", "gesture": "press", "does": {"en": "Wakes the board; the face stays on the paper while it sleeps", "es": "Despierta la placa; la esfera sigue en el papel mientras duerme", "fr": "Réveille la carte ; l’écran reste sur le papier pendant le sommeil", "de": "Weckt das Board; das Bild bleibt im Schlaf auf dem Papier", "it": "Riattiva la scheda; il quadrante resta sulla carta mentre dorme"}}
+      ]
+    },
+    {
+      "id": "list",
+      "class": "coreink",
+      "area": "03-keychain",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/states/home/narrow_vault_view.cpp:806",
+      "note": {"en": "The list; the catalog draws the Sticks' footer under it.", "es": "La lista; el catálogo dibuja debajo el pie de los Sticks.", "fr": "La liste ; le catalogue dessine dessous le pied des Sticks.", "de": "Die Liste; der Katalog zeichnet die Fußleiste der Sticks.", "it": "La lista; il catalogo disegna sotto il piè degli Stick."},
+      "actions": [
+        {"input": "UP", "gesture": "press", "does": {"en": "Previous row", "es": "Fila anterior", "fr": "Ligne précédente", "de": "Vorherige Zeile", "it": "Riga precedente"}},
+        {"input": "UP", "gesture": "hold", "ms": 600, "does": {"en": "Previous tab", "es": "Pestaña anterior", "fr": "Onglet précédent", "de": "Vorheriger Reiter", "it": "Scheda precedente"}},
+        {"input": "OK", "gesture": "press", "does": {"en": "Opens the selected row", "es": "Abre la fila elegida", "fr": "Ouvre la ligne choisie", "de": "Öffnet die gewählte Zeile", "it": "Apre la riga scelta"}},
+        {"input": "DOWN", "gesture": "press", "does": {"en": "Next row", "es": "Fila siguiente", "fr": "Ligne suivante", "de": "Nächste Zeile", "it": "Riga successiva"}},
+        {"input": "DOWN", "gesture": "hold", "ms": 600, "does": {"en": "Next tab", "es": "Pestaña siguiente", "fr": "Onglet suivant", "de": "Nächster Reiter", "it": "Scheda successiva"}}
+      ]
+    },
+    {
+      "id": "decision",
+      "class": "coreink",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "The wipe's first question, answered by a press; the second asks for a hold.", "es": "La primera pregunta del borrado, que se responde con una pulsación; la segunda pide mantener.", "fr": "La première question de l’effacement, à laquelle on répond par un appui ; la seconde demande un appui long.", "de": "Die erste Frage des Löschens, mit einem Druck beantwortet; die zweite verlangt langes Halten.", "it": "La prima domanda della cancellazione, a cui si risponde con una pressione; la seconda chiede di tenere premuto."},
+      "actions": [
+        {"input": "OK", "gesture": "press", "does": {"en": "Continue: answers yes", "es": "Continuar: responde que sí", "fr": "Continuer : répond oui", "de": "Weiter: antwortet Ja", "it": "Continua: risponde sì"}},
+        {"input": "SIDE", "gesture": "press", "does": {"en": "Cancel: closes the card, nothing changes", "es": "Cancelar: cierra la tarjeta sin cambiar nada", "fr": "Annuler : ferme la carte sans rien changer", "de": "Abbrechen: schließt die Karte, nichts ändert sich", "it": "Annulla: chiude la scheda senza cambiare nulla"}}
+      ]
+    },
+    {
+      "id": "decision-hold",
+      "class": "coreink",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "The wipe's second question: the act needs a hold, and the card says it cannot be undone.", "es": "La segunda pregunta del borrado: el acto pide mantener y la tarjeta avisa de que no se puede deshacer.", "fr": "La seconde question de l’effacement : l’acte demande un appui long et la carte dit qu’il est irréversible.", "de": "Die zweite Frage des Löschens: Die Aktion verlangt langes Halten, und die Karte sagt, dass sie endgültig ist.", "it": "La seconda domanda della cancellazione: l’azione chiede di tenere premuto e la scheda dice che è irreversibile."},
+      "actions": [
+        {"input": "OK", "gesture": "hold", "ms": 2000, "does": {"en": "Wipe: acts when the hold ends; its cell inverts", "es": "Borrar: actúa al acabar de mantener; su celda se invierte", "fr": "Effacer : agit à la fin de l’appui long ; sa case s’inverse", "de": "Löschen: handelt am Ende des Haltens; die Zelle wird invertiert", "it": "Cancella: agisce alla fine della pressione; la cella si inverte"}},
+        {"input": "SIDE", "gesture": "press", "does": {"en": "Cancel: closes the card, nothing changes", "es": "Cancelar: cierra la tarjeta sin cambiar nada", "fr": "Annuler : ferme la carte sans rien changer", "de": "Abbrechen: schließt die Karte, nichts ändert sich", "it": "Annulla: chiude la scheda senza cambiare nulla"}}
+      ]
+    },
+    {
+      "id": "acknowledge",
+      "class": "coreink",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/modal_card_component.cpp:290",
+      "note": {"en": "An acknowledgement: the decision's card with one answer, as the restore-incomplete notice draws it.", "es": "Una confirmación: la tarjeta de decisión con una sola respuesta, como la del aviso de restauración incompleta.", "fr": "Un accusé de lecture : la carte de décision à une seule réponse, comme l’avis de restauration incomplète.", "de": "Eine Bestätigung: die Entscheidungskarte mit einer Antwort, wie der Hinweis auf eine unvollständige Wiederherstellung.", "it": "Una presa d’atto: la scheda di decisione con una sola risposta, come l’avviso di ripristino incompleto."},
+      "actions": [
+        {"input": "OK", "gesture": "press", "does": {"en": "OK: acknowledges and closes the card", "es": "OK: confirma y cierra la tarjeta", "fr": "OK : valide et ferme la carte", "de": "OK: bestätigt und schließt die Karte", "it": "OK: conferma e chiude la scheda"}}
+      ]
+    },
+    {
+      "id": "notice",
+      "class": "coreink",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/dialog_component.cpp:52",
+      "note": {"en": "A notice card: a result in its tone's color with no answer; it leaves when the screen that raised it clears it or its time ends.", "es": "Una tarjeta de aviso: un resultado en el color de su tono, sin respuesta; se va cuando la retira la pantalla que la abrió o acaba su tiempo.", "fr": "Une carte d’avis : un résultat dans la couleur de son ton, sans réponse ; elle part quand l’écran qui l’a ouverte la retire ou que son délai expire.", "de": "Eine Hinweiskarte: ein Ergebnis in der Farbe seines Tons, ohne Antwort; sie verschwindet, wenn der Bildschirm, der sie zeigte, sie entfernt oder ihre Zeit abläuft.", "it": "Una scheda di avviso: un risultato nel colore del suo tono, senza risposta; sparisce quando la toglie la schermata che l’ha aperta o quando scade il tempo."},
+      "actions": [
+        {"input": "OK", "gesture": "press", "does": {"en": "Takes no key of its own; the card leaves on its own", "es": "No tiene tecla propia; la tarjeta se va sola", "fr": "N’a pas de touche à elle ; la carte part d’elle-même", "de": "Hat keine eigene Taste; die Karte verschwindet von selbst", "it": "Non ha un tasto suo; la scheda sparisce da sola"}}
+      ]
+    },
+    {
+      "id": "toast",
+      "class": "coreink",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/toast_component.cpp:205",
+      "note": {"en": "A toast: a short confirmation over the screen that leaves on its own.", "es": "Un aviso breve sobre la pantalla que se va solo.", "fr": "Une notification brève sur l’écran, qui part d’elle-même.", "de": "Ein kurzer Hinweis über dem Bildschirm, der von selbst verschwindet.", "it": "Un avviso breve sopra lo schermo, che sparisce da solo."},
+      "actions": [
+        {"input": "OK", "gesture": "press", "does": {"en": "Acts on the list below; the toast leaves on its own", "es": "Actúa sobre la lista; el aviso breve se va solo", "fr": "Agit sur la liste ; la notification brève part seule", "de": "Wirkt auf die Liste; der kurze Hinweis verschwindet von selbst", "it": "Agisce sulla lista; l’avviso breve sparisce da solo"}}
+      ]
+    },
+    {
+      "id": "progress",
+      "class": "coreink",
+      "area": "06-popups",
+      "provenance": "catalog",
+      "langs": ["en", "es", "fr", "de", "it"],
+      "source": "src/ui/components/progress_component.cpp:118",
+      "note": {"en": "A blocking progress card. The catalog keeps the list's bar under it; the real card turns the keys off.", "es": "Una tarjeta de progreso que bloquea. El catálogo deja debajo la barra de la lista; la tarjeta real desactiva las teclas.", "fr": "Une carte de progression bloquante. Le catalogue garde la barre de la liste dessous ; la vraie carte coupe les touches.", "de": "Eine blockierende Fortschrittskarte. Der Katalog lässt die Leiste der Liste darunter; die echte Karte schaltet die Tasten ab.", "it": "Una scheda di avanzamento bloccante. Il catalogo lascia sotto la barra della lista; la scheda reale disattiva i tasti."},
+      "actions": [
+        {"input": "OK", "gesture": "press", "does": {"en": "Nothing: the keys are off until the work ends", "es": "Nada: las teclas no responden hasta que acaba", "fr": "Rien : les touches sont inactives jusqu’à la fin", "de": "Nichts: die Tasten ruhen, bis die Arbeit endet", "it": "Niente: i tasti non rispondono finché il lavoro non finisce"}}
+      ]
+    }
+  ],
   "pages": [
-    {"kind": "cover", "class": "stick", "lang": "en"}
+    {"kind": "cover", "class": "stick", "lang": "en"},
+    {"kind": "cover", "class": "stick", "lang": "es"},
+    {"kind": "cover", "class": "stick", "lang": "fr"},
+    {"kind": "cover", "class": "stick", "lang": "de"},
+    {"kind": "cover", "class": "stick", "lang": "it"},
+    {"kind": "cover", "class": "core", "lang": "en"},
+    {"kind": "cover", "class": "core", "lang": "es"},
+    {"kind": "cover", "class": "core", "lang": "fr"},
+    {"kind": "cover", "class": "core", "lang": "de"},
+    {"kind": "cover", "class": "core", "lang": "it"},
+    {"kind": "cover", "class": "cardputer", "lang": "en"},
+    {"kind": "cover", "class": "cardputer", "lang": "es"},
+    {"kind": "cover", "class": "cardputer", "lang": "fr"},
+    {"kind": "cover", "class": "cardputer", "lang": "de"},
+    {"kind": "cover", "class": "cardputer", "lang": "it"},
+    {"kind": "cover", "class": "tdeck", "lang": "en"},
+    {"kind": "cover", "class": "tdeck", "lang": "es"},
+    {"kind": "cover", "class": "tdeck", "lang": "fr"},
+    {"kind": "cover", "class": "tdeck", "lang": "de"},
+    {"kind": "cover", "class": "tdeck", "lang": "it"},
+    {"kind": "cover", "class": "coreink", "lang": "en"},
+    {"kind": "cover", "class": "coreink", "lang": "es"},
+    {"kind": "cover", "class": "coreink", "lang": "fr"},
+    {"kind": "cover", "class": "coreink", "lang": "de"},
+    {"kind": "cover", "class": "coreink", "lang": "it"},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "en", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "es", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "fr", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "de", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "it", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "en", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "es", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "fr", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "de", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "it", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "en", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "es", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "fr", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "de", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "stick", "lang": "it", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "en", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "es", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "fr", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "de", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "it", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "en", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "es", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "fr", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "de", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "it", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "en", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "es", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "fr", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "de", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "core", "lang": "it", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "cardputer", "lang": "en", "part": "1", "scenes": ["brand", "header", "action-bar", "tab-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "cardputer", "lang": "es", "part": "1", "scenes": ["brand", "header", "action-bar", "tab-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "cardputer", "lang": "fr", "part": "1", "scenes": ["brand", "header", "action-bar", "tab-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "cardputer", "lang": "de", "part": "1", "scenes": ["brand", "header", "action-bar", "tab-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "cardputer", "lang": "it", "part": "1", "scenes": ["brand", "header", "action-bar", "tab-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "cardputer", "lang": "en", "part": "2", "scenes": ["icons", "status-chips", "pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "cardputer", "lang": "es", "part": "2", "scenes": ["icons", "status-chips", "pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "cardputer", "lang": "fr", "part": "2", "scenes": ["icons", "status-chips", "pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "cardputer", "lang": "de", "part": "2", "scenes": ["icons", "status-chips", "pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "cardputer", "lang": "it", "part": "2", "scenes": ["icons", "status-chips", "pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "en", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "es", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "fr", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "de", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "it", "part": "1", "scenes": ["brand", "header", "action-bar"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "en", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "es", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "fr", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "de", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "it", "part": "2", "scenes": ["tab-bar", "icons", "status-chips"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "en", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "es", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "fr", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "de", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "tdeck", "lang": "it", "part": "3", "scenes": ["pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "coreink", "lang": "en", "part": "1", "scenes": ["brand", "header", "action-bar", "tab-bar", "icons"]},
+    {"kind": "area", "area": "00-foundations", "class": "coreink", "lang": "es", "part": "1", "scenes": ["brand", "header", "action-bar", "tab-bar", "icons"]},
+    {"kind": "area", "area": "00-foundations", "class": "coreink", "lang": "fr", "part": "1", "scenes": ["brand", "header", "action-bar", "tab-bar", "icons"]},
+    {"kind": "area", "area": "00-foundations", "class": "coreink", "lang": "de", "part": "1", "scenes": ["brand", "header", "action-bar", "tab-bar", "icons"]},
+    {"kind": "area", "area": "00-foundations", "class": "coreink", "lang": "it", "part": "1", "scenes": ["brand", "header", "action-bar", "tab-bar", "icons"]},
+    {"kind": "area", "area": "00-foundations", "class": "coreink", "lang": "en", "part": "2", "scenes": ["status-chips", "pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "coreink", "lang": "es", "part": "2", "scenes": ["status-chips", "pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "coreink", "lang": "fr", "part": "2", "scenes": ["status-chips", "pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "coreink", "lang": "de", "part": "2", "scenes": ["status-chips", "pin-dial", "typography"]},
+    {"kind": "area", "area": "00-foundations", "class": "coreink", "lang": "it", "part": "2", "scenes": ["status-chips", "pin-dial", "typography"]},
+    {"kind": "area", "area": "01-lock", "class": "stick", "lang": "en", "scenes": ["pin-dial", "lock-face-clock", "lock-face-unset"]},
+    {"kind": "area", "area": "01-lock", "class": "stick", "lang": "es", "scenes": ["pin-dial", "lock-face-clock", "lock-face-unset"]},
+    {"kind": "area", "area": "01-lock", "class": "stick", "lang": "fr", "scenes": ["pin-dial", "lock-face-clock", "lock-face-unset"]},
+    {"kind": "area", "area": "01-lock", "class": "stick", "lang": "de", "scenes": ["pin-dial", "lock-face-clock", "lock-face-unset"]},
+    {"kind": "area", "area": "01-lock", "class": "stick", "lang": "it", "scenes": ["pin-dial", "lock-face-clock", "lock-face-unset"]},
+    {"kind": "area", "area": "01-lock", "class": "coreink", "lang": "en", "scenes": ["pin-dial", "lock-face-clock", "lock-face-unset"]},
+    {"kind": "area", "area": "01-lock", "class": "coreink", "lang": "es", "scenes": ["pin-dial", "lock-face-clock", "lock-face-unset"]},
+    {"kind": "area", "area": "01-lock", "class": "coreink", "lang": "fr", "scenes": ["pin-dial", "lock-face-clock", "lock-face-unset"]},
+    {"kind": "area", "area": "01-lock", "class": "coreink", "lang": "de", "scenes": ["pin-dial", "lock-face-clock", "lock-face-unset"]},
+    {"kind": "area", "area": "01-lock", "class": "coreink", "lang": "it", "scenes": ["pin-dial", "lock-face-clock", "lock-face-unset"]},
+    {"kind": "area", "area": "03-keychain", "class": "stick", "lang": "en", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "stick", "lang": "es", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "stick", "lang": "fr", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "stick", "lang": "de", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "stick", "lang": "it", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "core", "lang": "en", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "core", "lang": "es", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "core", "lang": "fr", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "core", "lang": "de", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "core", "lang": "it", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "cardputer", "lang": "en", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "cardputer", "lang": "es", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "cardputer", "lang": "fr", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "cardputer", "lang": "de", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "cardputer", "lang": "it", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "tdeck", "lang": "en", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "tdeck", "lang": "es", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "tdeck", "lang": "fr", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "tdeck", "lang": "de", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "tdeck", "lang": "it", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "coreink", "lang": "en", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "coreink", "lang": "es", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "coreink", "lang": "fr", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "coreink", "lang": "de", "scenes": ["list"]},
+    {"kind": "area", "area": "03-keychain", "class": "coreink", "lang": "it", "scenes": ["list"]},
+    {"kind": "area", "area": "06-popups", "class": "stick", "lang": "en", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "stick", "lang": "es", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "stick", "lang": "fr", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "stick", "lang": "de", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "stick", "lang": "it", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "stick", "lang": "en", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "stick", "lang": "es", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "stick", "lang": "fr", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "stick", "lang": "de", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "stick", "lang": "it", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "core", "lang": "en", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "core", "lang": "es", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "core", "lang": "fr", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "core", "lang": "de", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "core", "lang": "it", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "core", "lang": "en", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "core", "lang": "es", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "core", "lang": "fr", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "core", "lang": "de", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "core", "lang": "it", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "cardputer", "lang": "en", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge", "notice"]},
+    {"kind": "area", "area": "06-popups", "class": "cardputer", "lang": "es", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge", "notice"]},
+    {"kind": "area", "area": "06-popups", "class": "cardputer", "lang": "fr", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge", "notice"]},
+    {"kind": "area", "area": "06-popups", "class": "cardputer", "lang": "de", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge", "notice"]},
+    {"kind": "area", "area": "06-popups", "class": "cardputer", "lang": "it", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge", "notice"]},
+    {"kind": "area", "area": "06-popups", "class": "cardputer", "lang": "en", "part": "2", "scenes": ["toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "cardputer", "lang": "es", "part": "2", "scenes": ["toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "cardputer", "lang": "fr", "part": "2", "scenes": ["toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "cardputer", "lang": "de", "part": "2", "scenes": ["toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "cardputer", "lang": "it", "part": "2", "scenes": ["toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "tdeck", "lang": "en", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "tdeck", "lang": "es", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "tdeck", "lang": "fr", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "tdeck", "lang": "de", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "tdeck", "lang": "it", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "tdeck", "lang": "en", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "tdeck", "lang": "es", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "tdeck", "lang": "fr", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "tdeck", "lang": "de", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "tdeck", "lang": "it", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "coreink", "lang": "en", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "coreink", "lang": "es", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "coreink", "lang": "fr", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "coreink", "lang": "de", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "coreink", "lang": "it", "part": "1", "scenes": ["decision", "decision-hold", "acknowledge"]},
+    {"kind": "area", "area": "06-popups", "class": "coreink", "lang": "en", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "coreink", "lang": "es", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "coreink", "lang": "fr", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "coreink", "lang": "de", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "area", "area": "06-popups", "class": "coreink", "lang": "it", "part": "2", "scenes": ["notice", "toast", "progress"]},
+    {"kind": "fleet", "area": "00-foundations", "lang": "en", "part": "brand", "scenes": {"stick": "brand", "core": "brand", "cardputer": "brand", "tdeck": "brand", "coreink": "brand"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "es", "part": "brand", "scenes": {"stick": "brand", "core": "brand", "cardputer": "brand", "tdeck": "brand", "coreink": "brand"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "fr", "part": "brand", "scenes": {"stick": "brand", "core": "brand", "cardputer": "brand", "tdeck": "brand", "coreink": "brand"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "de", "part": "brand", "scenes": {"stick": "brand", "core": "brand", "cardputer": "brand", "tdeck": "brand", "coreink": "brand"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "it", "part": "brand", "scenes": {"stick": "brand", "core": "brand", "cardputer": "brand", "tdeck": "brand", "coreink": "brand"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "en", "part": "header", "scenes": {"stick": "header", "core": "header", "cardputer": "header", "tdeck": "header", "coreink": "header"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "es", "part": "header", "scenes": {"stick": "header", "core": "header", "cardputer": "header", "tdeck": "header", "coreink": "header"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "fr", "part": "header", "scenes": {"stick": "header", "core": "header", "cardputer": "header", "tdeck": "header", "coreink": "header"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "de", "part": "header", "scenes": {"stick": "header", "core": "header", "cardputer": "header", "tdeck": "header", "coreink": "header"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "it", "part": "header", "scenes": {"stick": "header", "core": "header", "cardputer": "header", "tdeck": "header", "coreink": "header"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "en", "part": "action-bar", "scenes": {"stick": "action-bar", "core": "action-bar", "cardputer": "action-bar", "tdeck": "action-bar", "coreink": "action-bar"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "es", "part": "action-bar", "scenes": {"stick": "action-bar", "core": "action-bar", "cardputer": "action-bar", "tdeck": "action-bar", "coreink": "action-bar"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "fr", "part": "action-bar", "scenes": {"stick": "action-bar", "core": "action-bar", "cardputer": "action-bar", "tdeck": "action-bar", "coreink": "action-bar"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "de", "part": "action-bar", "scenes": {"stick": "action-bar", "core": "action-bar", "cardputer": "action-bar", "tdeck": "action-bar", "coreink": "action-bar"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "it", "part": "action-bar", "scenes": {"stick": "action-bar", "core": "action-bar", "cardputer": "action-bar", "tdeck": "action-bar", "coreink": "action-bar"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "en", "part": "tab-bar", "scenes": {"stick": "tab-bar", "core": "tab-bar", "cardputer": "tab-bar", "tdeck": "tab-bar", "coreink": "tab-bar"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "es", "part": "tab-bar", "scenes": {"stick": "tab-bar", "core": "tab-bar", "cardputer": "tab-bar", "tdeck": "tab-bar", "coreink": "tab-bar"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "fr", "part": "tab-bar", "scenes": {"stick": "tab-bar", "core": "tab-bar", "cardputer": "tab-bar", "tdeck": "tab-bar", "coreink": "tab-bar"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "de", "part": "tab-bar", "scenes": {"stick": "tab-bar", "core": "tab-bar", "cardputer": "tab-bar", "tdeck": "tab-bar", "coreink": "tab-bar"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "it", "part": "tab-bar", "scenes": {"stick": "tab-bar", "core": "tab-bar", "cardputer": "tab-bar", "tdeck": "tab-bar", "coreink": "tab-bar"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "en", "part": "icons", "scenes": {"stick": "icons", "core": "icons", "cardputer": "icons", "tdeck": "icons", "coreink": "icons"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "es", "part": "icons", "scenes": {"stick": "icons", "core": "icons", "cardputer": "icons", "tdeck": "icons", "coreink": "icons"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "fr", "part": "icons", "scenes": {"stick": "icons", "core": "icons", "cardputer": "icons", "tdeck": "icons", "coreink": "icons"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "de", "part": "icons", "scenes": {"stick": "icons", "core": "icons", "cardputer": "icons", "tdeck": "icons", "coreink": "icons"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "it", "part": "icons", "scenes": {"stick": "icons", "core": "icons", "cardputer": "icons", "tdeck": "icons", "coreink": "icons"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "en", "part": "status-chips", "scenes": {"stick": "status-chips", "core": "status-chips", "cardputer": "status-chips", "tdeck": "status-chips", "coreink": "status-chips"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "es", "part": "status-chips", "scenes": {"stick": "status-chips", "core": "status-chips", "cardputer": "status-chips", "tdeck": "status-chips", "coreink": "status-chips"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "fr", "part": "status-chips", "scenes": {"stick": "status-chips", "core": "status-chips", "cardputer": "status-chips", "tdeck": "status-chips", "coreink": "status-chips"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "de", "part": "status-chips", "scenes": {"stick": "status-chips", "core": "status-chips", "cardputer": "status-chips", "tdeck": "status-chips", "coreink": "status-chips"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "it", "part": "status-chips", "scenes": {"stick": "status-chips", "core": "status-chips", "cardputer": "status-chips", "tdeck": "status-chips", "coreink": "status-chips"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "en", "part": "pin-dial", "scenes": {"stick": "pin-dial", "core": "pin-dial", "cardputer": "pin-dial", "tdeck": "pin-dial", "coreink": "pin-dial"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "es", "part": "pin-dial", "scenes": {"stick": "pin-dial", "core": "pin-dial", "cardputer": "pin-dial", "tdeck": "pin-dial", "coreink": "pin-dial"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "fr", "part": "pin-dial", "scenes": {"stick": "pin-dial", "core": "pin-dial", "cardputer": "pin-dial", "tdeck": "pin-dial", "coreink": "pin-dial"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "de", "part": "pin-dial", "scenes": {"stick": "pin-dial", "core": "pin-dial", "cardputer": "pin-dial", "tdeck": "pin-dial", "coreink": "pin-dial"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "it", "part": "pin-dial", "scenes": {"stick": "pin-dial", "core": "pin-dial", "cardputer": "pin-dial", "tdeck": "pin-dial", "coreink": "pin-dial"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "en", "part": "typography", "scenes": {"stick": "typography", "core": "typography", "cardputer": "typography", "tdeck": "typography", "coreink": "typography"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "es", "part": "typography", "scenes": {"stick": "typography", "core": "typography", "cardputer": "typography", "tdeck": "typography", "coreink": "typography"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "fr", "part": "typography", "scenes": {"stick": "typography", "core": "typography", "cardputer": "typography", "tdeck": "typography", "coreink": "typography"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "de", "part": "typography", "scenes": {"stick": "typography", "core": "typography", "cardputer": "typography", "tdeck": "typography", "coreink": "typography"}},
+    {"kind": "fleet", "area": "00-foundations", "lang": "it", "part": "typography", "scenes": {"stick": "typography", "core": "typography", "cardputer": "typography", "tdeck": "typography", "coreink": "typography"}},
+    {"kind": "fleet", "area": "03-keychain", "lang": "en", "scenes": {"stick": "list", "core": "list", "cardputer": "list", "tdeck": "list", "coreink": "list"}},
+    {"kind": "fleet", "area": "03-keychain", "lang": "es", "scenes": {"stick": "list", "core": "list", "cardputer": "list", "tdeck": "list", "coreink": "list"}},
+    {"kind": "fleet", "area": "03-keychain", "lang": "fr", "scenes": {"stick": "list", "core": "list", "cardputer": "list", "tdeck": "list", "coreink": "list"}},
+    {"kind": "fleet", "area": "03-keychain", "lang": "de", "scenes": {"stick": "list", "core": "list", "cardputer": "list", "tdeck": "list", "coreink": "list"}},
+    {"kind": "fleet", "area": "03-keychain", "lang": "it", "scenes": {"stick": "list", "core": "list", "cardputer": "list", "tdeck": "list", "coreink": "list"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "en", "part": "decision", "scenes": {"stick": "decision", "core": "decision", "cardputer": "decision", "tdeck": "decision", "coreink": "decision"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "es", "part": "decision", "scenes": {"stick": "decision", "core": "decision", "cardputer": "decision", "tdeck": "decision", "coreink": "decision"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "fr", "part": "decision", "scenes": {"stick": "decision", "core": "decision", "cardputer": "decision", "tdeck": "decision", "coreink": "decision"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "de", "part": "decision", "scenes": {"stick": "decision", "core": "decision", "cardputer": "decision", "tdeck": "decision", "coreink": "decision"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "it", "part": "decision", "scenes": {"stick": "decision", "core": "decision", "cardputer": "decision", "tdeck": "decision", "coreink": "decision"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "en", "part": "decision-hold", "scenes": {"stick": "decision-hold", "core": "decision-hold", "cardputer": "decision-hold", "tdeck": "decision-hold", "coreink": "decision-hold"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "es", "part": "decision-hold", "scenes": {"stick": "decision-hold", "core": "decision-hold", "cardputer": "decision-hold", "tdeck": "decision-hold", "coreink": "decision-hold"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "fr", "part": "decision-hold", "scenes": {"stick": "decision-hold", "core": "decision-hold", "cardputer": "decision-hold", "tdeck": "decision-hold", "coreink": "decision-hold"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "de", "part": "decision-hold", "scenes": {"stick": "decision-hold", "core": "decision-hold", "cardputer": "decision-hold", "tdeck": "decision-hold", "coreink": "decision-hold"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "it", "part": "decision-hold", "scenes": {"stick": "decision-hold", "core": "decision-hold", "cardputer": "decision-hold", "tdeck": "decision-hold", "coreink": "decision-hold"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "en", "part": "acknowledge", "scenes": {"stick": "acknowledge", "core": "acknowledge", "cardputer": "acknowledge", "tdeck": "acknowledge", "coreink": "acknowledge"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "es", "part": "acknowledge", "scenes": {"stick": "acknowledge", "core": "acknowledge", "cardputer": "acknowledge", "tdeck": "acknowledge", "coreink": "acknowledge"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "fr", "part": "acknowledge", "scenes": {"stick": "acknowledge", "core": "acknowledge", "cardputer": "acknowledge", "tdeck": "acknowledge", "coreink": "acknowledge"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "de", "part": "acknowledge", "scenes": {"stick": "acknowledge", "core": "acknowledge", "cardputer": "acknowledge", "tdeck": "acknowledge", "coreink": "acknowledge"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "it", "part": "acknowledge", "scenes": {"stick": "acknowledge", "core": "acknowledge", "cardputer": "acknowledge", "tdeck": "acknowledge", "coreink": "acknowledge"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "en", "part": "notice", "scenes": {"stick": "notice", "core": "notice", "cardputer": "notice", "tdeck": "notice", "coreink": "notice"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "es", "part": "notice", "scenes": {"stick": "notice", "core": "notice", "cardputer": "notice", "tdeck": "notice", "coreink": "notice"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "fr", "part": "notice", "scenes": {"stick": "notice", "core": "notice", "cardputer": "notice", "tdeck": "notice", "coreink": "notice"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "de", "part": "notice", "scenes": {"stick": "notice", "core": "notice", "cardputer": "notice", "tdeck": "notice", "coreink": "notice"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "it", "part": "notice", "scenes": {"stick": "notice", "core": "notice", "cardputer": "notice", "tdeck": "notice", "coreink": "notice"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "en", "part": "toast", "scenes": {"stick": "toast", "core": "toast", "cardputer": "toast", "tdeck": "toast", "coreink": "toast"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "es", "part": "toast", "scenes": {"stick": "toast", "core": "toast", "cardputer": "toast", "tdeck": "toast", "coreink": "toast"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "fr", "part": "toast", "scenes": {"stick": "toast", "core": "toast", "cardputer": "toast", "tdeck": "toast", "coreink": "toast"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "de", "part": "toast", "scenes": {"stick": "toast", "core": "toast", "cardputer": "toast", "tdeck": "toast", "coreink": "toast"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "it", "part": "toast", "scenes": {"stick": "toast", "core": "toast", "cardputer": "toast", "tdeck": "toast", "coreink": "toast"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "en", "part": "progress", "scenes": {"stick": "progress", "core": "progress", "cardputer": "progress", "tdeck": "progress", "coreink": "progress"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "es", "part": "progress", "scenes": {"stick": "progress", "core": "progress", "cardputer": "progress", "tdeck": "progress", "coreink": "progress"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "fr", "part": "progress", "scenes": {"stick": "progress", "core": "progress", "cardputer": "progress", "tdeck": "progress", "coreink": "progress"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "de", "part": "progress", "scenes": {"stick": "progress", "core": "progress", "cardputer": "progress", "tdeck": "progress", "coreink": "progress"}},
+    {"kind": "fleet", "area": "06-popups", "lang": "it", "part": "progress", "scenes": {"stick": "progress", "core": "progress", "cardputer": "progress", "tdeck": "progress", "coreink": "progress"}}
   ]
 }

@@ -83,9 +83,14 @@ EMAIL = re.compile(
 #: A pattern whose ``shown`` group is not the whole match shows that group in its finding.
 PRIVATE = [
     (
+        # A home folder anywhere in an absolute path, under a root prefix too (``/var``, ``/srv``,
+        # a drive mount, the macOS data volume); a relative path's folder named home
+        # (``src/states/home/x.cpp``) is no home directory.
         "a home-directory path",
         re.compile(
-            r"/Users/[A-Za-z][\w.-]*|/home/(?!runner\b)[a-z][\w.-]*|[A-Za-z]:\\\\?Users\\\\?[A-Za-z]"
+            r"/Users/[A-Za-z][\w.-]*"
+            r"|(?<![\w.-])(?:/[\w.-]+)*/home/(?!runner\b)[a-z][\w.-]*"
+            r"|[A-Za-z]:\\\\?Users\\\\?[A-Za-z]"
         ),
     ),
     (

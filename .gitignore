@@ -11,6 +11,12 @@ __pycache__/
 # pack's one-off exports (a video's thumbnail)
 /dist/
 /social/dist/
+# The device UI library's PNG and WebP pages: CI builds them as an artifact and
+# a machine keeps its own on disk, with the record of what it drew them from
+# (mockups/tools/build.py); only the SVG pages are committed
+/mockups/png/
+/mockups/webp/
+/mockups/.rasters.json
 
 # Coverage written by pytest --cov (CI hands coverage.xml to SonarQube Cloud)
 .coverage

@@ -33,6 +33,13 @@ What it holds:
              stated in TRADEMARKS.md;
 - public:    nothing private, no picture out of place, no board drawing outside boards/, no
              registered-trademark sign but a board's own print;
+- imagery:   the device UI library is never imagery (owner, 2026-12-19): no file of the folders
+             that make what the public sees (the about texts, colors, the logo, the press kit, the
+             social pack, the boards, the KiCad sheets and the drawing code) names mockups/ or a
+             library page, and no picture outside mockups/ is a copy of a library picture: its
+             bytes, its pixels in another format or compression, a capture enlarged by a whole
+             number, or a page resized or encoded again with loss (a page by what
+             mockups/exports.json records of its picture, as no PNG or WebP page is committed);
 - social:    the social pack under social/ and the device UI library under mockups/ are projects
              of their own inside this tree: their files are held by their own checks
              (social/tools/check.py, mockups/tools/check.py) and left out of every rule here, the
@@ -71,6 +78,7 @@ from kleidos_brand import (
     meta,
     palette,
     photos,
+    png,
     press,
     public_tree,
     svg_rules,
@@ -93,6 +101,34 @@ PICTURE_DIRS = (
     photos.PHOTOS_DIR.as_posix(),
     kicad.PREVIEW_DIR.as_posix(),
 )
+#: The folders and files that make what the public sees: none may route the device UI library
+#: (mockups/) into a picture, since its pages keep the UI design versioned and are never imagery.
+IMAGERY_SOURCES = (
+    "about",
+    "boards",
+    "colors",
+    "kicad",
+    "logo",
+    "press-kit",
+    "social",
+    "tools/build.py",
+    "tools/kleidos_brand",
+)
+IMAGERY_TEXT = frozenset(
+    {".py", ".json", ".svg", ".md", ".txt", ".html", ".css", ".js", ".mjs", ".toml", ".yaml"}
+)
+MOCKUP_REFERENCE = re.compile(r"(?<![\w-])mockups/|kleidos-ui-[a-z0-9]")
+LIBRARY = "mockups"
+LIBRARY_PICTURES = ("captures", "png", "svg", "webp")
+#: The pictures the imagery rule decodes to compare their pixels with the library's.
+DECODED_SUFFIXES = frozenset({".png", ".jpg", ".jpeg", ".webp"})
+#: How far a picture's thumbnail may be from a library page's, as the mean difference of their
+#: grays (0 to 255), and still count as that page resized or encoded again. A page saved again as
+#: a JPEG at quality 60, or halved, lands under 1; the public pictures nearest any page today (the
+#: repository cards of social/) stand at about 20.
+PAGE_LIKENESS = 4.0
+#: How far a picture's width to height may stray from a page's, as a ratio, and still be compared.
+ASPECT_SLACK = 0.02
 SPANISH_BANNED = re.compile(r"\b(?:vault|vaults|b[oó]veda|b[oó]vedas)\b", re.I)
 URL = re.compile(r"https?://[^\s<>)\"'`]+")
 MISWRITTEN = re.compile(r"KLEIDOS|KleidOS|Kleidos OS")
@@ -597,6 +633,163 @@ def metadata_findings(
     return found
 
 
+#: A library picture as the imagery rule compares it: its path, size, pixel digest and thumbnail.
+type LibraryPixels = tuple[Path, tuple[int, int], str, bytes]
+
+
+#: What a library picture's file decodes to (its size, pixel digest and thumbnail), by the SHA-256
+#: of its bytes: one run of the tests reads the same pages in many copies of the tree.
+_DECODED: dict[str, tuple[tuple[int, int], str, bytes]] = {}
+
+
+def _library_pixels(root: Path, paths: list[Path]) -> list[LibraryPixels]:
+    """Return each library picture's path, size, pixel digest and gray thumbnail, decoded in
+    parallel (the decoder lets go of the interpreter's lock)."""
+    import hashlib
+    from concurrent.futures import ThreadPoolExecutor
+
+    def read(path: Path) -> LibraryPixels:
+        data = (root / path).read_bytes()
+        key = hashlib.sha256(data).hexdigest()
+        if key not in _DECODED:
+            _DECODED[key] = png.likeness(data)
+        size, digest, thumbnail = _DECODED[key]
+        return path, size, digest, thumbnail
+
+    with ThreadPoolExecutor() as pool:
+        return list(pool.map(read, paths))
+
+
+def _library_pages(root: Path) -> list[LibraryPixels]:
+    """Return each library page as its record gives it: the page's PNG, its size, pixel digest and
+    gray thumbnail. The pages' PNG and WebP files are built, never committed (owner, 2026-12-20),
+    so the library's ``exports.json`` keeps what a copy of one is told by."""
+    path = root / LIBRARY / "exports.json"
+    if not path.is_file():
+        return []
+    pages: dict[str, Any] = json.loads(path.read_text(encoding="utf-8")).get("pages", {})
+    out: list[LibraryPixels] = []
+    for svg, entry in sorted(pages.items()):
+        seen = entry.get("likeness")
+        if not seen:
+            continue
+        picture = Path(LIBRARY, "png", *Path(svg).parts[1:]).with_suffix(".png")
+        width, height = seen["size"]
+        out.append((picture, (width, height), seen["pixels"], bytes.fromhex(seen["thumbnail"])))
+    return out
+
+
+def imagery_findings(root: Path) -> list[str]:
+    """Return every route of the device UI library into what the public sees: a mention of
+    mockups/ or of a library page in a file that makes public imagery, or a copy of a library
+    picture anywhere outside the library.
+
+    A copy is a picture whose bytes are a library picture's; or whose pixels are a capture's or a
+    page's, whatever format or compression holds them; or a capture enlarged by a whole number;
+    or a page resized or encoded again with loss, which looks like it at a glance (its thumbnail
+    is within ``PAGE_LIKENESS`` of the page's). A page cut down to a part of it is not caught."""
+    import hashlib
+
+    from PIL import Image, UnidentifiedImageError
+
+    found: list[str] = []
+    files = public_tree.tracked(root)
+    library_digests: dict[str, Path] = {}
+    captures: list[Path] = []
+    for path in files:
+        if path.parts[0] == LIBRARY and len(path.parts) > 1 and path.parts[1] in LIBRARY_PICTURES:
+            library_digests[hashlib.sha256((root / path).read_bytes()).hexdigest()] = path
+            if path.suffix == ".png" and path.parts[1] == "captures":
+                captures.append(path)
+    capture_sizes: set[tuple[int, int]] = set()
+    for path in captures:
+        with Image.open(root / path) as opened:
+            capture_sizes.add(opened.size)
+    recorded_pages = _library_pages(root)
+    page_sizes = {size for _, size, _, _ in recorded_pages}
+    decoded: dict[str, list[LibraryPixels]] = {}
+
+    def library(kind: str) -> list[LibraryPixels]:
+        if kind == "pages":
+            return recorded_pages
+        if kind not in decoded:
+            decoded[kind] = _library_pixels(root, captures)
+        return decoded[kind]
+
+    for path in files:
+        if path.parts[0] == LIBRARY or not (root / path).is_file():
+            continue
+        name = path.as_posix()
+        if path.suffix in IMAGERY_TEXT and any(
+            name == source or name.startswith(f"{source}/") for source in IMAGERY_SOURCES
+        ):
+            match = MOCKUP_REFERENCE.search(
+                (root / path).read_text(encoding="utf-8", errors="replace")
+            )
+            if match:
+                found.append(
+                    f"{name}: names the device UI library ({match.group(0)!r}); its pages keep the"
+                    " UI design and are never imagery: the public sees real captures only"
+                )
+        if path.suffix not in MEDIA_SUFFIXES:
+            continue
+        copied = library_digests.get(hashlib.sha256((root / path).read_bytes()).hexdigest())
+        if copied is not None:
+            found.append(
+                f"{name}: is a copy of {copied.as_posix()}; a library picture is never imagery"
+            )
+            continue
+        if path.suffix.lower() not in DECODED_SUFFIXES:
+            continue
+        try:
+            with Image.open(root / path) as opened:
+                width, height = opened.size
+                aspect = width / height
+                enlarged = [
+                    (w, h)
+                    for w, h in capture_sizes
+                    if width % w == 0 and height % h == 0 and width // w == height // h > 1
+                ]
+                page_like = [
+                    size for size in page_sizes if abs(size[0] / size[1] - aspect) <= ASPECT_SLACK
+                ]
+                if (width, height) not in capture_sizes and not enlarged and not page_like:
+                    continue
+                pixels = opened.convert("RGB")
+        except OSError, UnidentifiedImageError, ValueError:
+            continue  # an unreadable picture is the metadata rule's to report
+        copied = None
+        if (width, height) in capture_sizes:
+            digest = png.pixel_digest(pixels)
+            copied = next((p for p, _, d, _ in library("captures") if d == digest), None)
+        for size in enlarged:
+            if copied is not None:
+                break
+            digest = png.pixel_digest(pixels.resize(size, Image.Resampling.NEAREST))
+            copied = next(
+                (p for p, s, d, _ in library("captures") if s == size and d == digest), None
+            )
+        if copied is None and page_like:
+            digest = png.pixel_digest(pixels)
+            thumbnail = png.thumbnail(pixels)
+            nearest = min(
+                (
+                    (0.0 if d == digest else png.unlikeness(thumbnail, t), p)
+                    for p, s, d, t in library("pages")
+                    if abs(s[0] / s[1] - aspect) <= ASPECT_SLACK
+                ),
+                default=None,
+            )
+            if nearest is not None and nearest[0] <= PAGE_LIKENESS:
+                copied = nearest[1]
+        if copied is not None:
+            found.append(
+                f"{name}: shows the pixels of {copied.as_posix()} in another file; a library "
+                "picture is never imagery"
+            )
+    return found
+
+
 def findings(root: Path = BRAND_ROOT) -> list[str]:
     """Return everything in the tree at *root* that breaks a rule."""
     files = brand_files(root)
@@ -612,6 +805,7 @@ def findings(root: Path = BRAND_ROOT) -> list[str]:
     found += text_findings(root)
     found += boards.findings(root)
     found += kicad.findings(root)
+    found += imagery_findings(root)
     found += public_tree.findings(
         root, files, PICTURE_DIRS, board_dirs=(boards.BOARDS_DIR.as_posix(),)
     )

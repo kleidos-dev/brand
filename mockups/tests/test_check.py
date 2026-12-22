@@ -11,6 +11,7 @@ from typing import Any
 import pytest
 
 import check
+import library
 
 BRAND = Path(__file__).resolve().parents[2]
 #: What the public rules refuse, put together at run time so this file holds neither.
@@ -111,3 +112,51 @@ def test_the_command_line(capsys: pytest.CaptureFixture[str], tree: Path) -> Non
     assert "keeps its rules" in capsys.readouterr().out
     (tree / "LICENSE").write_text("MIT", encoding="utf-8")
     assert check.main(["--root", str(tree)]) == 1
+
+
+SIGN = chr(0xAE)
+SVG_HEAD = '<svg xmlns="http://www.w3.org/2000/svg">'
+
+
+@pytest.mark.parametrize(
+    ("body", "outside"),
+    [
+        (f'<g class="board tdeck-plus"><path aria-label="{SIGN}"/></g>', 0),
+        (f'<g class="boards"><g class="board x"><text>{SIGN}</text></g></g>', 0),
+        (f"<text>Kleidos{SIGN}</text>", 1),
+        (f'<path aria-label="{SIGN}"/>', 1),
+        (f'<g class="boards"><text>{SIGN}</text></g>', 1),
+        (f'<g class="board x"><text>{SIGN}</text></g>{SIGN}', 1),
+    ],
+)
+def test_a_sign_counts_only_outside_the_pasted_boards(
+    tmp_path: Path, body: str, outside: int
+) -> None:
+    drawing = tmp_path / "cover.svg"
+    drawing.write_text(f"{SVG_HEAD}{body}</svg>", encoding="utf-8")
+    assert check.signs_outside_boards(drawing) == outside
+
+
+def test_a_cover_may_print_the_sign_only_in_its_boards(tree: Path) -> None:
+    cover = next((tree / "svg/covers").glob("*.svg"))
+    name = cover.relative_to(tree).as_posix()
+
+    def sign_found() -> bool:
+        return any(
+            line.startswith(f"{name}: prints the registered-trademark sign")
+            for line in check.public_findings(tree, check.tracked(tree))
+        )
+
+    replace_in(cover, "</svg>", f'<g class="board x"><text>{SIGN}</text></g></svg>')
+    assert not sign_found()
+    replace_in(cover, "</svg>", f"<text>Kleidos{SIGN}</text></svg>")
+    assert sign_found()
+
+
+def test_a_specimen_carries_no_legend_on_any_class(
+    tree: Path, edit_library: Any, data: dict[str, Any]
+) -> None:
+    """A specimen takes no input: each screen that uses its component says what its inputs do."""
+    assert check.specimen_findings(data) == []
+    edit_library(tree, lambda d: d["scenes"][0].update(area=library.SPECIMENS))
+    assert any("is a specimen and carries an input legend" in line for line in check.findings(tree))

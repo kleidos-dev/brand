@@ -156,7 +156,7 @@ def set_words(element: ET.Element, words: str) -> None:
 
 def split_at(word: str, style: layout.Style, room: float, separators: str) -> list[str]:
     """Return a word that has no space broken after its *separators* into lines no wider than
-    *room* (a scene's id at its hyphens, a firmware path at its slashes)."""
+    *room* (a scene's id at its hyphens, a firmware path at its slashes, colon and underscores)."""
     pieces = re.findall(rf"[^{re.escape(separators)}]*[{re.escape(separators)}]?", word)
     lines: list[str] = []
     current = ""
@@ -220,6 +220,26 @@ def pixels_digest(path: Path) -> str:
         return hashlib.sha256(opened.convert("RGB").tobytes()).hexdigest()
 
 
+#: The secret scan's rule for a bare hardware address (``mac-address-bare`` of
+#: ``.gitleaks-mac.toml``): a word naming an address, then twelve hex digits. Base64 is letters
+#: and digits, so a long run of it can spell one by chance; ``encoded`` breaks every such run with
+#: a line break, which a data URL's base64 decoder skips (whitespace is no part of the data), so
+#: no page reads as a leak.
+ADDRESS_LIKE = re.compile(
+    r"(?i)(?:mac|addr|bssid)[a-z0-9_]*[\"']?[ \t]*[:=]?[ \t]*[\"']?(?:0x)?"
+    r"([0-9a-f]{12})(?:[^0-9a-f]|$)"
+)
+
+
+def encoded(data: bytes) -> str:
+    """Return *data* in base64, a line break before every run the secret scan reads as an
+    address."""
+    text = base64.b64encode(data).decode("ascii")
+    while match := ADDRESS_LIKE.search(text):
+        text = text[: match.start(1)] + "\n" + text[match.start(1) :]
+    return text
+
+
 def image(parent: ET.Element, box: layout.Box, data: bytes) -> None:
     """Add a picture, its pixels embedded, stretched to *box*."""
     attributes = {
@@ -228,7 +248,7 @@ def image(parent: ET.Element, box: layout.Box, data: bytes) -> None:
         "width": number(box[2] - box[0]),
         "height": number(box[3] - box[1]),
         "preserveAspectRatio": "none",
-        "href": "data:image/png;base64," + base64.b64encode(data).decode("ascii"),
+        "href": "data:image/png;base64," + encoded(data),
     }
     ET.SubElement(parent, f"{{{SVG_NS}}}image", attributes)
 
@@ -241,6 +261,13 @@ def duration(ms: int, lang: str) -> str:
     ``1.001 s`` (``0,6 s`` but in English)."""
     seconds = f"{ms / 1000:.3f}".rstrip("0").rstrip(".")
     return seconds.replace(".", DECIMAL.get(lang, ",")) + " s"
+
+
+def cap(data: dict[str, Any], code: str, lang: str) -> str:
+    """Return what an input's chip prints in *lang*: its word in that language when its code is a
+    word (``caps`` in ``library.json``), else its code."""
+    labels = data.get("caps", {}).get(code)
+    return str(labels[lang]) if isinstance(labels, dict) else code
 
 
 def gesture_words(data: dict[str, Any], action: library.Action, lang: str) -> str:
@@ -285,8 +312,10 @@ def scene_words(
     scene: library.Scene,
     lang: str,
     legend: bool = True,
+    legend_right: float | None = None,
 ) -> None:
-    """Set a scene's words in *column*: badge, name, state, note, firmware line, input legend."""
+    """Set a scene's words in *column*: badge, name, state, note, firmware line, input legend.
+    Where *legend_right* is given, a legend too long for one column takes a second one there."""
     badge_style = style_of(frame["badge-label"])
     badge_rect = frame["badge"]
     badge_height = float(badge_rect.get("height", "36"))
@@ -326,9 +355,33 @@ def scene_words(
     column.lines(layout.wrap(scene.note[lang], note_style, column.room), note_style)
     column.gap(PART_GAP / 2)
     source_style = style_of(frame["source"])
-    column.lines(split_at(scene.source, source_style, column.room, "/:"), source_style)
+    column.lines(split_at(scene.source, source_style, column.room, "/:_"), source_style)
     if not legend or not scene.actions:
         return
+    trial = Column(ET.Element("g"), column.box, column.name)
+    trial.top = column.top
+    try:
+        legend_block(trial, frame, data, scene, lang)
+    except ValueError:
+        if legend_right is None:
+            raise
+    else:
+        legend_block(column, frame, data, scene, lang)
+        return
+    legend_block(column, frame, data, scene, lang, legend_right)
+
+
+def legend_block(
+    column: Column,
+    frame: dict[str, ET.Element],
+    data: dict[str, Any],
+    scene: library.Scene,
+    lang: str,
+    right: float | None = None,
+) -> None:
+    """Set the input legend under a rule: its title, then one row per action. Given *right*, the
+    rule runs to it and the rows take two columns as wide as *column*, the second beside the
+    first, so a long legend under a lone frame uses the row's free room instead of running out."""
     column.gap(PART_GAP)
     rule = frame["rule"]
     ET.SubElement(
@@ -337,7 +390,7 @@ def scene_words(
         {
             "x1": number(column.box[0]),
             "y1": number(column.top),
-            "x2": number(column.box[2]),
+            "x2": number(column.box[2] if right is None else right),
             "y2": number(column.top),
             "stroke": rule.get("stroke", "#2e3033"),
             "stroke-width": rule.get("stroke-width", "2"),
@@ -347,7 +400,15 @@ def scene_words(
     title_style = style_of(frame["legend-title"])
     column.lines(layout.wrap(data["words"]["legend"][lang], title_style, column.room), title_style)
     column.gap(PART_GAP / 2)
-    legend_rows(column, frame, data, scene, lang)
+    if right is None:
+        legend_rows(column, frame, data, scene, lang, scene.actions)
+        return
+    left, width, bottom = column.box[0], column.room, column.box[3]
+    half = (len(scene.actions) + 1) // 2
+    for index, actions in enumerate((scene.actions[:half], scene.actions[half:])):
+        x = left + index * (width + layout.GUTTER)
+        part = Column(column.parent, (x, column.top, x + width, bottom), column.name)
+        legend_rows(part, frame, data, scene, lang, actions)
 
 
 def legend_rows(
@@ -356,8 +417,11 @@ def legend_rows(
     data: dict[str, Any],
     scene: library.Scene,
     lang: str,
+    actions: tuple[library.Action, ...],
 ) -> None:
-    """Set one row per action: the key chip, the gesture and its duration, then what it does."""
+    """Set one row per action of *actions*: the key chip, the gesture and its duration, then what
+    it does. The chips are as wide as the widest of all the scene's actions, so two columns of
+    one legend line up."""
     key = frame["key"]
     key_style, gesture_style, does_style = (
         style_of(frame["key-label"]),
@@ -367,11 +431,15 @@ def legend_rows(
     key_height = float(key.get("height", "36"))
     baseline_offset = float(frame["key-label"].get("y", "0")) - float(key.get("y", "0"))
     chip = max(
-        KEY_MIN, *(layout.width(action.input, key_style) + 2 * KEY_PAD for action in scene.actions)
+        KEY_MIN,
+        *(
+            layout.width(cap(data, action.input, lang), key_style) + 2 * KEY_PAD
+            for action in scene.actions
+        ),
     )
     words_left = column.box[0] + chip + GESTURE_GAP
     room = column.box[2] - words_left
-    for action in scene.actions:
+    for action in actions:
         top = column.top
         ET.SubElement(
             column.parent,
@@ -388,7 +456,14 @@ def legend_rows(
             },
         )
         baseline = top + baseline_offset
-        text(column.parent, key_style, column.box[0] + chip / 2, baseline, action.input, "middle")
+        text(
+            column.parent,
+            key_style,
+            column.box[0] + chip / 2,
+            baseline,
+            cap(data, action.input, lang),
+            "middle",
+        )
         gesture = gesture_words(data, action, lang)
         lines = layout.wrap(gesture, gesture_style, room)
         for index, line in enumerate(lines):
@@ -501,9 +576,27 @@ def header(
     left = chips(named, chip_texts, guide[2])
     if left < guide[0]:
         raise ValueError(f"{page.stem}: the chips run out of their guide")
-    unused = {"chip-class", "chip-lang", "chip-variant"} - {name for name, _ in chip_texts}
+    unused = {"chip-class", "chip-lang", "chip-variant", "chip-part"} - {
+        name for name, _ in chip_texts
+    }
     for name in unused:
         _drop(tree, named, name, f"{name}-box")
+
+
+def part_chip(data: dict[str, Any], page: library.Page) -> list[tuple[str, str]]:
+    """Return the chip that names a page's part of its area: ``2 / 3`` when the parts are
+    numbered, the part itself (the screen a fleet page compares) when it is named."""
+    if page.part is None:
+        return []
+    if not page.part.isdigit():
+        return [("chip-part", page.part)]
+    siblings = [
+        other
+        for other in library.pages(data)
+        if (other.kind, other.cls, other.area, other.variant, other.lang)
+        == (page.kind, page.cls, page.area, page.variant, page.lang)
+    ]
+    return [("chip-part", f"{page.part} / {len(siblings)}")]
 
 
 def area_page(root: Path, data: dict[str, Any], page: library.Page, digest: str) -> str:
@@ -513,7 +606,10 @@ def area_page(root: Path, data: dict[str, Any], page: library.Page, digest: str)
     tree = template(root, "area")
     named = by_id(tree)
     paste_lockup(named["lockup"], library.brand_root(root), cls["ground"])
-    chip_texts = [("chip-class", cls["title"][page.lang]), ("chip-lang", page.lang)]
+    chip_texts = part_chip(data, page) + [
+        ("chip-class", cls["title"][page.lang]),
+        ("chip-lang", page.lang),
+    ]
     if page.variant:
         chip_texts.append(("chip-variant", page.variant))
     names = board_names(root, cls["boards"])
@@ -529,7 +625,12 @@ def area_page(root: Path, data: dict[str, Any], page: library.Page, digest: str)
         group = ET.SubElement(content, f"{{{SVG_NS}}}g", {"id": f"scene-{index}"})
         draw_frame(root, group, frame, cell.frame, scene, page.lang, cls["scale"])
         scene_words(
-            Column(group, cell.words, f"{page.stem} {scene.key}"), frame, data, scene, page.lang
+            Column(group, cell.words, f"{page.stem} {scene.key}"),
+            frame,
+            data,
+            scene,
+            page.lang,
+            legend_right=cell.legend_right,
         )
     return finish(tree, root, cls["ground"])
 
@@ -570,7 +671,10 @@ def fleet_page(root: Path, data: dict[str, Any], page: library.Page, digest: str
     paste_lockup(named["lockup"], library.brand_root(root), "dark")
     classes = data["classes"]
     titles = [classes[name]["title"][page.lang] for name in library.CLASSES]
-    chip_texts = [("chip-class", data["words"]["fleet"][page.lang]), ("chip-lang", page.lang)]
+    chip_texts = part_chip(data, page) + [
+        ("chip-class", data["words"]["fleet"][page.lang]),
+        ("chip-lang", page.lang),
+    ]
     header(tree, named, data, page, " · ".join(titles), chip_texts)
     footer(named, data, digest)
     frame = frame_parts(root)
@@ -605,7 +709,10 @@ def cover(root: Path, data: dict[str, Any], page: library.Page, digest: str) -> 
     key, key_label, input_name = named["input-key"], named["input-key-label"], named["input-name"]
     step = min(60.0, (inputs_box[3] - inputs_box[1]) / max(len(cls["inputs"]), 1))
     key_style = style_of(key_label)
-    chip = max(KEY_MIN, *(layout.width(code, key_style) + 2 * KEY_PAD for code in cls["inputs"]))
+    chip = max(
+        KEY_MIN,
+        *(layout.width(cap(data, code, lang), key_style) + 2 * KEY_PAD for code in cls["inputs"]),
+    )
     for index, (code, names) in enumerate(cls["inputs"].items()):
         dy = index * step
         rect = copy.deepcopy(key)
@@ -615,7 +722,7 @@ def cover(root: Path, data: dict[str, Any], page: library.Page, digest: str) -> 
         content.append(rect)
         baseline = float(key_label.get("y", "0")) + dy
         x0 = float(key.get("x", "0"))
-        text(content, key_style, x0 + chip / 2, baseline, code, "middle")
+        text(content, key_style, x0 + chip / 2, baseline, cap(data, code, lang), "middle")
         name_style = style_of(input_name)
         if layout.width(names[lang], name_style) > inputs_box[2] - x0 - chip - 24:
             raise ValueError(f"{page.stem}: the input {code}'s name is wider than its column")
@@ -666,7 +773,7 @@ def canvas(page: library.Page) -> tuple[int, int]:
     return layout.FLEET_CANVAS if page.kind == "fleet" else layout.CANVAS
 
 
-INNER_PICTURE = re.compile(r"data:image/png;base64,([A-Za-z0-9+/=]+)")
+INNER_PICTURE = re.compile(r"data:image/png;base64,((?:[A-Za-z0-9+/=]|&#10;|\n)+)")
 
 
 def normalized(svg: str) -> str:
@@ -675,7 +782,8 @@ def normalized(svg: str) -> str:
     from PIL import Image
 
     def pixels(match: re.Match[str]) -> str:
-        with Image.open(io.BytesIO(base64.b64decode(match.group(1)))) as opened:
+        data = re.sub(r"&#10;|\n", "", match.group(1))
+        with Image.open(io.BytesIO(base64.b64decode(data))) as opened:
             return "pixels:" + hashlib.sha256(opened.convert("RGBA").tobytes()).hexdigest()
 
     return INNER_PICTURE.sub(pixels, svg)

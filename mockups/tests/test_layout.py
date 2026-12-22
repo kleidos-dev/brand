@@ -90,3 +90,12 @@ def test_a_word_wider_than_its_column_is_refused() -> None:
 def test_capitals_are_measured_as_they_are_drawn() -> None:
     upper = layout.Style("Mona Sans Mono", 20, 500, "#eceef1", upper=True)
     assert layout.width("abc", upper) == layout.width("ABC", MONO)
+
+
+def test_words_under_a_frame_take_the_height_the_page_leaves(data: dict[str, Any]) -> None:
+    """A CoreInk page holds one row: its words reach the frames' box's bottom edge."""
+    entry = data["classes"]["coreink"]
+    assert layout.grid(entry)[1] == 1
+    cell = layout.cells(entry, 1)[0]
+    assert cell.words[3] == layout.FRAMES_BOX[3]
+    assert cell.words[3] - cell.words[1] > layout.BELOW_HEIGHT

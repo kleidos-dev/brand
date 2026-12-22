@@ -26,8 +26,9 @@ extend-ignore-re = [
 [files]
 # The device UI library's data holds every word of its pages in the five
 # languages of the firmware's catalog; an English dictionary reads the
-# French, German, Italian and Spanish ones as misspellings.
-extend-exclude = ["mockups/library.json"]
+# French, German, Italian and Spanish ones as misspellings. Its pages
+# (mockups/svg/) are built from that data and label every word they draw.
+extend-exclude = ["mockups/library.json", "mockups/svg/"]
 
 [default.extend-identifiers]
 # A JPEG's application segments, APP0 to APP15, as the format names them.

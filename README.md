@@ -34,7 +34,7 @@ The identity of [Kleidos](https://kleidos.dev), free firmware that turns a small
 | [`boards/`](boards/) | The nine boards' fronts, copied from the [`boards`](https://github.com/kleidos-dev/boards) repository with the commit they were taken at, for the line-up images |
 | [`press-kit/`](press-kit/) | Ready images (16:9, 1:1 and 4:5, dark and light, English and Spanish), the nine boards at one scale on their unlock screens, real captures of the product's screens, a photograph of four boards running Kleidos, a fact sheet, and how all of it may be used |
 | [`social/`](social/) | The social pack: the profile images for YouTube and MakerTube, the social preview card of every kleidos-dev repository and the banner at the top of every kleidos-dev README, all drawn from this repository, with the tooling that exports and checks them; it was the `kleidos-dev/social` repository until 2026-11-24 ([`social/MOVED.md`](social/MOVED.md)) |
-| [`mockups/`](mockups/) | The device UI library: every screen of the device as pages with the Kleidos identity, by area and screen class, each screen with what each input does on it, and covers with each class's boards; drawn from this repository, with the tooling that builds and checks it |
+| [`mockups/`](mockups/) | The device UI library: every screen of the device as pages with the Kleidos identity, by area and screen class, each screen with what each input does on it, and covers with each class's boards; drawn from this repository and the firmware's host renders, with the tooling that builds and checks it. It keeps the UI design versioned and is never used as imagery: what the public sees shows real captures only |
 | [`tools/`](tools/), [`tests/`](tests/) | The builder, the checks and their tests |
 
 ## Building

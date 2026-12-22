@@ -31,13 +31,13 @@ def test_an_enlarged_capture_is_brought_back_to_the_panel(tree: Path, tmp_path: 
     from PIL import Image
 
     source = picture(tmp_path / "shot.png", (135, 240), factor=2)
-    written = import_capture.take(tree, "confirm-destructive-first", "en", source)
+    written = import_capture.take(tree, "stick/06-popups/confirm-destructive-first", "en", source)
     data = (tree / written).read_bytes()
     with Image.open(tree / written) as opened:
         assert opened.size == (135, 240)
         assert opened.convert("RGB").getpixel((3, 5)) == (255, 107, 107)
     library_data = library.load(tree)
-    scene = library.scenes(library_data)["confirm-destructive-first"]
+    scene = library.scenes(library_data)["stick/06-popups/confirm-destructive-first"]
     record = ui_records.capture(tree, library_data, scene, "en")
     assert meta.png_findings(written.as_posix(), data, record) == []
 
@@ -45,13 +45,13 @@ def test_an_enlarged_capture_is_brought_back_to_the_panel(tree: Path, tmp_path: 
 def test_a_resampled_picture_is_refused(tree: Path, tmp_path: Path) -> None:
     source = picture(tmp_path / "shot.png", (135, 240), factor=2, noisy=True)
     with pytest.raises(ValueError, match="pixel for pixel"):
-        import_capture.take(tree, "confirm-destructive-first", "en", source)
+        import_capture.take(tree, "stick/06-popups/confirm-destructive-first", "en", source)
 
 
 def test_a_picture_of_another_panel_is_refused(tree: Path, tmp_path: Path) -> None:
     source = picture(tmp_path / "shot.png", (320, 240))
     with pytest.raises(ValueError, match="the panel is 135 x 240"):
-        import_capture.take(tree, "confirm-destructive-first", "en", source)
+        import_capture.take(tree, "stick/06-popups/confirm-destructive-first", "en", source)
 
 
 def test_a_scene_or_language_not_listed_is_refused(tree: Path, tmp_path: Path) -> None:
@@ -59,15 +59,17 @@ def test_a_scene_or_language_not_listed_is_refused(tree: Path, tmp_path: Path) -
     with pytest.raises(ValueError, match="not a scene"):
         import_capture.take(tree, "nowhere", "en", source)
     with pytest.raises(ValueError, match="not 'es'"):
-        import_capture.take(tree, "confirm-destructive-first", "es", source)
+        import_capture.take(tree, "stick/06-popups/confirm-destructive-first", "es", source)
 
 
 def test_the_command_reports_and_fails(tree: Path, tmp_path: Path) -> None:
     source = picture(tmp_path / "shot.png", (320, 240))
-    args = ["confirm-destructive-first", "en", str(source), "--root", str(tree)]
+    args = ["stick/06-popups/confirm-destructive-first", "en", str(source), "--root", str(tree)]
     assert import_capture.main(args) == 1
     good = picture(tmp_path / "good.png", (135, 240))
     assert (
-        import_capture.main(["confirm-destructive-first", "en", str(good), "--root", str(tree)])
+        import_capture.main(
+            ["stick/06-popups/confirm-destructive-first", "en", str(good), "--root", str(tree)]
+        )
         == 0
     )

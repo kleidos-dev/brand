@@ -111,10 +111,13 @@ def wrap(text: str, style: Style, room: float, root: Path = BRAND_ROOT) -> list[
 
 @dataclass(frozen=True)
 class Cell:
-    """One scene's place on a page: its frame and the box its words go in."""
+    """One scene's place on a page: its frame, the box its words go in, and how far right its
+    input legend may spread when its rows do not fit under the frame in one column (the words'
+    own right edge when nothing beside them is free)."""
 
     frame: Box
     words: Box
+    legend_right: float | None = None
 
 
 def frame_size(entry: dict[str, Any], scale: int | None = None) -> tuple[float, float]:
@@ -148,12 +151,17 @@ def capacity(entry: dict[str, Any], box: Box = FRAMES_BOX) -> int:
 
 def cells(entry: dict[str, Any], count: int, box: Box = FRAMES_BOX) -> list[Cell]:
     """Return the cells of *count* scenes of a class: rows filled left to right, each row centered
-    in *box*, the rows from the top."""
+    in *box*, the rows from the top. A words block under its frame also takes its share of the
+    height the rows leave in *box*, so a page with room to spare gives a long legend that room
+    rather than refusing it."""
     columns, rows = grid(entry, box)
     if count > columns * rows:
         raise ValueError(f"{count} scenes do not fit; the page holds {columns * rows}")
     cell_w, cell_h = cell_size(entry)
     frame_w, frame_h = frame_size(entry)
+    if entry["legend"] != "side":
+        spare = box[3] - box[1] - rows * cell_h - (rows - 1) * GUTTER
+        cell_h += max(spare, 0.0) / rows
     out = []
     for index in range(count):
         row, column = divmod(index, columns)
@@ -166,7 +174,11 @@ def cells(entry: dict[str, Any], count: int, box: Box = FRAMES_BOX) -> list[Cell
             words = (frame[2] + SIDE_GAP, top, left + cell_w, top + frame_h)
         else:
             words = (left, frame[3] + BELOW_GAP, left + cell_w, top + cell_h)
-        out.append(Cell(frame, words))
+        # A lone scene has the row beside it free: a legend too long for one column under its
+        # frame takes a second column there, as wide as the first.
+        wide = words[0] + 2 * cell_w + GUTTER
+        legend_right = wide if count == 1 and entry["legend"] != "side" and wide <= box[2] else None
+        out.append(Cell(frame, words, legend_right))
     return out
 
 

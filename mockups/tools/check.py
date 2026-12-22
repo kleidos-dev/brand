@@ -16,6 +16,9 @@ What it holds:
              say for how long when they are holds; every scene of a class that needs a legend
              (the Sticks) carries one; every page shows scenes of its class and area that are
              captured in its language, no more than its class's page holds;
+- renders:   every capture is the firmware's host render renders.json records for it, of the
+             composition and the source file its scene names, and renders.json records the
+             firmware library.json names (tools/sync_from_kleidos.py --check);
 - built:     every page is what its sources give and its digest is current, every file is the
              recorded one, every capture carries its record, the README's index is current
              (tools/build.py --check --static);
@@ -41,10 +44,12 @@ import os
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build
+import sync_from_kleidos
 
 import library
 import pages
@@ -192,14 +197,69 @@ def public_findings(root: Path, files: list[Path]) -> list[str]:
         if line not in NO_LICENSING_OF_ITS_OWN
     ]
     found += public_tree.font_findings(root, files, {})
+    board_print = board_printed_covers(root)
     found += [
         line
         for line in public_tree.findings(
             root, files, PICTURE_DIRS, ALLOWED_EMAILS, license_texts=False
         )
         if not (line.endswith(": embeds a picture") and line.startswith(f"{PAGE_DIR}/"))
+        and line not in board_print
     ]
     return found
+
+
+def board_printed_covers(root: Path) -> set[str]:
+    """Return the registered-trademark findings of the covers that print the sign only inside the
+    board fronts they paste: a cover pastes brand's board fronts whole (each a ``<g class="board
+    ...">``), and a board's own print is the one place the sign may stand (brand's rule, which
+    leaves boards/ out of it). A sign anywhere else on a cover stays a finding."""
+    try:
+        data = library.load(root)
+    except ValueError, OSError:
+        return set()
+    return {
+        f"{page.svg().as_posix()}: prints the registered-trademark sign; Kleidos is not a"
+        " registered trademark"
+        for page in library.pages(data)
+        if page.kind == "cover"
+        and (root / page.svg()).is_file()
+        and signs_outside_boards(root / page.svg()) == 0
+    }
+
+
+def signs_outside_boards(svg: Path) -> int | None:
+    """Return how many registered-trademark signs an SVG prints outside its pasted board fronts,
+    in text and attributes alike, or None when it cannot be read."""
+    try:
+        drawing = xmlsafe.parse(svg)
+    except ET.ParseError, OSError, ValueError:
+        return None
+
+    def count(element: ET.Element) -> int:
+        if "board" in element.get("class", "").split():
+            return (element.tail or "").count(public_tree.REGISTERED)
+        own = sum(
+            str(value).count(public_tree.REGISTERED)
+            for value in (element.text, element.tail, *element.attrib.values())
+            if value
+        )
+        return own + sum(count(child) for child in element)
+
+    return count(drawing)
+
+
+def specimen_findings(data: dict[str, Any]) -> list[str]:
+    """Return every specimen of ``00-foundations`` that carries an input legend. A specimen is no
+    screen and takes no input, on any class: each screen that uses its component says what its
+    inputs do, so the Sticks, which need a legend on every screen, ask none of a specimen."""
+    return [
+        f"library.json: scene {entry.get('class')}/{library.SPECIMENS}/{entry.get('id')} is a"
+        " specimen and carries an input legend; a specimen takes no input, and each screen that"
+        " uses its component says what its inputs do"
+        for entry in data.get("scenes", [])
+        if entry.get("area") == library.SPECIMENS and entry.get("actions")
+    ]
 
 
 def findings(root: Path = library.ROOT) -> list[str]:
@@ -210,9 +270,11 @@ def findings(root: Path = library.ROOT) -> list[str]:
     except (ValueError, OSError) as error:
         return [f"library.json cannot be read, so nothing else was checked: {error!r}"]
     found = library.findings(root, data, frozenset(boards.load(library.brand_root(root))["boards"]))
+    found += specimen_findings(data)
     found += source_findings(root)
     if not found:
         try:
+            found += sync_from_kleidos.recorded_findings(root)
             found += build.static_findings(root)
             found += metadata_findings(root)
         except (ValueError, KeyError, ET.ParseError, OSError) as error:

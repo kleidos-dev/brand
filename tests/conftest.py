@@ -28,14 +28,19 @@ SKIPPED_ANYWHERE = {".venv", ".git", "__pycache__", ".pytest_cache", ".ruff_cach
 #: What the root holds that is not part of the tree: the press-kit archive and the coverage pytest
 #: --cov writes.
 ROOT_OUTPUT = {"dist", ".coverage", "coverage.xml"}
+#: What the device UI library's builder draws on a machine and git ignores: a copy starts without
+#: it, as a clone does.
+LIBRARY_OUTPUT = {"png", "webp", ".rasters.json"}
 
 
 def skipped(folder: str, names: list[str]) -> set[str]:
-    """Leave out what is not part of the tree: caches, the environment, and the root's build and
-    coverage output."""
+    """Leave out what is not part of the tree: caches, the environment, the root's build and
+    coverage output, and the pictures the device UI library's builder draws."""
     out = {name for name in names if name in SKIPPED_ANYWHERE}
     if Path(folder) == ROOT:
         out |= {name for name in names if name in ROOT_OUTPUT or name.startswith(".coverage.")}
+    if Path(folder) == ROOT / "mockups":
+        out |= {name for name in names if name in LIBRARY_OUTPUT}
     return out
 
 

@@ -73,6 +73,9 @@ LANGUAGES = ("en", "es", "fr", "de", "it")
 #: paints hardware addresses and device names, so it stays in the firmware as an oracle and never
 #: reaches this public tree (owner decision D2 of the library's plan).
 PROVENANCES = ("catalog", "real")
+#: The area of the component specimens: sheets of one component each, no screen, so a class that
+#: needs an input legend on every scene asks one of them only where the component takes an input.
+SPECIMENS = "00-foundations"
 #: The words every page needs besides the library's data.
 WORDS = ("library", "inputs", "legend", "areas", "fleet")
 GROUNDS = ("dark", "paper")
@@ -85,6 +88,8 @@ PAGE_KINDS = ("area", "fleet", "cover")
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 #: An input's code as its chip prints it.
 INPUT_CODE = re.compile(r"[A-Z0-9]{1,6}")
+#: What a chip prints for a code that is a word, in a language: capitals, accented ones too.
+CAP = re.compile(r"[A-Z0-9ÀÂÄÇÈÉÊËÌÎÏÒÔÖÙÛÜ]{1,8}")
 #: The line of the firmware a scene is drawn by.
 SOURCE_REF = re.compile(r"src/[A-Za-z0-9_./-]+\.(?:h|hpp|c|cpp):[1-9]\d*")
 #: What a scene id never says: the container is the keychain (brand's words rule, and the Spanish
@@ -123,6 +128,14 @@ class Scene:
         return self.id if self.state is None else f"{self.id}@{self.state}"
 
     @property
+    def ref(self) -> str:
+        """Return the scene's reference across the library: ``<class>/<area>/<key>``, as its
+        capture's path is. One screen keeps the same id in every class it is drawn in, so a fleet
+        page compares it, and an id may come back in another area (a component's specimen and the
+        screen it is drawn on)."""
+        return f"{self.cls}/{self.area}/{self.key}"
+
+    @property
     def file_key(self) -> str:
         """Return the scene's key as a file name writes it: the state after two hyphens, since an
         ``@`` in a path reads as an e-mail address to every scan of a public tree."""
@@ -143,16 +156,18 @@ class Page:
     area: str | None = None
     variant: str | None = None
     scenes: tuple[str, ...] = ()
+    part: str | None = None
 
     @property
     def stem(self) -> str:
         """Return the page's file name without its suffix."""
+        part = f"-{self.part}" if self.part else ""
         if self.kind == "cover":
             return f"kleidos-ui-cover-{self.cls}-{self.lang}"
         if self.kind == "fleet":
-            return f"kleidos-ui-fleet-{self.area}-{self.lang}"
+            return f"kleidos-ui-fleet-{self.area}{part}-{self.lang}"
         variant = f"-{self.variant}" if self.variant else ""
-        return f"kleidos-ui-{self.area}-{self.cls}{variant}-{self.lang}"
+        return f"kleidos-ui-{self.area}-{self.cls}{variant}{part}-{self.lang}"
 
     @property
     def folder(self) -> str:
@@ -200,7 +215,7 @@ def _action(entry: dict[str, Any]) -> Action:
 
 
 def scenes(data: dict[str, Any]) -> dict[str, Scene]:
-    """Return every scene, by its key, in file order."""
+    """Return every scene, by its reference (``<class>/<area>/<key>``), in file order."""
     out: dict[str, Scene] = {}
     for entry in data["scenes"]:
         scene = Scene(
@@ -214,17 +229,22 @@ def scenes(data: dict[str, Any]) -> dict[str, Scene]:
             entry["note"],
             tuple(_action(action) for action in entry.get("actions", ())),
         )
-        out[scene.key] = scene
+        out[scene.ref] = scene
     return out
 
 
 def pages(data: dict[str, Any]) -> list[Page]:
-    """Return every page, in file order."""
+    """Return every page, in file order, its scenes given by their references: an area page lists
+    the keys of its class's scenes, a fleet page one key for each class."""
     out = []
     for entry in data["pages"]:
         listed = entry.get("scenes", ())
         if isinstance(listed, dict):  # a fleet page: one scene per class, in the classes' order
-            listed = tuple(listed[cls] for cls in CLASSES if cls in listed)
+            refs = tuple(
+                f"{cls}/{entry.get('area')}/{listed[cls]}" for cls in CLASSES if cls in listed
+            )
+        else:
+            refs = tuple(f"{entry.get('class')}/{entry.get('area')}/{key}" for key in listed)
         out.append(
             Page(
                 entry["kind"],
@@ -232,7 +252,8 @@ def pages(data: dict[str, Any]) -> list[Page]:
                 entry.get("class"),
                 entry.get("area"),
                 entry.get("variant"),
-                tuple(listed),
+                refs,
+                entry.get("part"),
             )
         )
     return out
@@ -362,6 +383,20 @@ def findings(root: Path, data: dict[str, Any], boards: frozenset[str] | None = N
                 f"library.json: gesture {name!r} does not say when it is timed ({', '.join(TIMED)})"
             )
         found += _texts(f"gesture {name!r}", entry)
+    codes = {code for entry in data.get("classes", {}).values() for code in entry.get("inputs", {})}
+    for code, labels in data.get("caps", {}).items():
+        if code == "$comment":
+            continue
+        if code not in codes:
+            found.append(f"library.json: cap {code!r} is no class's input")
+        found += _translated(f"cap {code!r}", labels)
+        found += [
+            f"library.json: cap {code!r} prints {label!r} in {lang}; a chip prints 1 to 8 capitals"
+            for lang, label in (labels.items() if isinstance(labels, dict) else ())
+            if isinstance(label, str) and not CAP.fullmatch(label)
+        ]
+        if isinstance(labels, dict) and labels.get("en") != code:
+            found.append(f"library.json: cap {code!r} prints its code in English")
     if tuple(data.get("provenance", {})) != PROVENANCES:
         found.append(f"library.json: the provenances are {list(PROVENANCES)}")
     for name, badge in data.get("provenance", {}).items():
@@ -386,10 +421,11 @@ def _scene_findings(root: Path, data: dict[str, Any]) -> list[str]:
         key = (ident if isinstance(ident, str) else f"#{index}") + (
             "" if state is None else f"@{state}"
         )
-        where = f"scene {key!r}"
-        if key in seen:
+        ref = f"{entry.get('class')}/{entry.get('area')}/{key}"
+        where = f"scene {ref!r}"
+        if ref in seen:
             found.append(f"library.json: {where} is listed twice")
-        seen.add(key)
+        seen.add(ref)
         if not (isinstance(ident, str) and SLUG.fullmatch(ident)):
             found.append(
                 f"library.json: {where} has an id that is not lowercase words joined by hyphens"
@@ -432,7 +468,7 @@ def _scene_findings(root: Path, data: dict[str, Any]) -> list[str]:
             continue
         inputs = classes[cls]["inputs"]
         actions = entry.get("actions", [])
-        if classes[cls]["actions_required"] and not actions:
+        if classes[cls]["actions_required"] and not actions and entry["area"] != SPECIMENS:
             found.append(
                 f"library.json: {where} has no input legend; every scene of class {cls!r} says what"
                 " each input does"
@@ -469,7 +505,7 @@ def _scene_findings(root: Path, data: dict[str, Any]) -> list[str]:
             found += _translated(f"{at} does", action.get("does"))
         if len(found) > before:
             continue  # a scene is built, and its captures read, only from a sound entry
-        scene = scenes({"scenes": [entry]})[key]
+        scene = scenes({"scenes": [entry]})[ref]
         width, height = classes[cls]["panel"]
         for lang in langs:
             path = root / scene.capture(lang)
@@ -518,6 +554,13 @@ def _page_findings(data: dict[str, Any]) -> list[str]:
                 f"library.json: {where} has a variant that is not lowercase words joined by hyphens"
             )
             continue
+        part = entry.get("part")
+        if part is not None and (kind == "cover" or not SLUG.fullmatch(str(part))):
+            found.append(
+                f"library.json: {where} has a part that is not lowercase words joined by hyphens"
+                " on an area or fleet page"
+            )
+            continue
         page = pages({"pages": [entry]})[0]
         where = f"page {page.stem}"
         if page.stem in seen:
@@ -541,7 +584,18 @@ def _page_findings(data: dict[str, Any]) -> list[str]:
         for key in page.scenes:
             scene = by_key.get(key)
             if scene is None:
-                found.append(f"library.json: {where} shows {key!r}, which is not a scene")
+                elsewhere = [
+                    other
+                    for ref, other in by_key.items()
+                    if other.cls == key.split("/", 1)[0] and other.key == key.rsplit("/", 1)[-1]
+                ]
+                if kind == "area" and elsewhere:
+                    found.append(
+                        f"library.json: {where} shows {elsewhere[0].key!r}, a {elsewhere[0].cls}"
+                        f" scene of {elsewhere[0].area}"
+                    )
+                else:
+                    found.append(f"library.json: {where} shows {key!r}, which is not a scene")
                 continue
             if kind == "area" and (scene.cls, scene.area) != (page.cls, page.area):
                 found.append(

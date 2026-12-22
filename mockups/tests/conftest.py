@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: MIT
 """What the tests share: the tools on the path, a throwaway copy of the library, a stand-in browser.
 
-- ``tree``: a copy of the library (its data, templates, pages and record, without the caches)
+- ``tree``: a copy of the library (its data, templates, pages and record, without the caches;
+  its PNG and WebP the fake browser's, never this machine's)
   with the synthetic scenes below planted and built, for a test to plant a defect in,
   at ``<tmp>/brand/mockups``. Every other entry of that ``<tmp>/brand`` is a link to the real
   brand repository, which no test changes;
@@ -33,6 +34,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 SKIPPED_ANYWHERE = {".venv", ".git", "__pycache__", ".pytest_cache", ".ruff_cache"}
 SKIPPED_IN_BRAND = {ROOT.name, "dist", ".coverage", "coverage.xml"}
+#: What the builder draws on a machine and git ignores: a copy of the real library starts
+#: without it, as CI does.
+BUILT = {"png", "webp", ".rasters.json"}
 
 
 def _skipped(names: list[str]) -> set[str]:
@@ -47,7 +51,13 @@ def _copy(source: Path, base: Path) -> Path:
         if entry.name not in SKIPPED_ANYWHERE | SKIPPED_IN_BRAND:
             (brand / entry.name).symlink_to(entry, target_is_directory=entry.is_dir())
     target = brand / ROOT.name
-    shutil.copytree(source, target, ignore=lambda _folder, names: _skipped(names))
+
+    def ignore(folder: str, names: list[str]) -> set[str]:
+        top = Path(folder) == source == ROOT
+        built = {name for name in names if name in BUILT} if top else set()
+        return _skipped(names) | built
+
+    shutil.copytree(source, target, ignore=ignore)
     return target
 
 
@@ -58,7 +68,9 @@ def planted(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
     target = _copy(ROOT, tmp_path_factory.mktemp("planted"))
     plant(target)
-    build.build(target, browser_factory=FakeBrowser)
+    # Every page drawn by the fake browser, its record too: a page the plant leaves unchanged (the
+    # cover) would keep the real Chromium's record, which no fake drawing matches.
+    build.build(target, browser_factory=FakeBrowser, force=True)
     return target
 
 
@@ -130,10 +142,11 @@ def fake_browser() -> type[FakeBrowser]:
 # --- The synthetic library -----------------------------------------------------------------
 #
 # The committed library holds only what the firmware's host render gives (owner decision D2 of
-# the library's plan: a capture taken on a board never reaches this public tree), and until the
-# first render is synced it holds no scene at all. The tests need scenes, so they plant these in
-# a throwaway copy: the shape of the Sticks' two-card confirmation before a wipe, with screens
-# drawn here from nothing (a token ground, a card and a pattern of known pixels), never a capture.
+# the library's plan: a capture taken on a board never reaches this public tree), synced in by
+# tools/sync_from_kleidos.py. The tests need scenes they can change without the firmware, so they
+# plant these in a throwaway copy in place of the synced ones: the shape of the Sticks' two-card
+# confirmation before a wipe, with screens drawn here from nothing (a token ground, a card and a
+# pattern of known pixels), never a capture, and a renders.json that records them as renders.
 
 #: The area and class every scene of the fixture is in.
 AREA = "06-popups"
@@ -240,17 +253,42 @@ def screen(size: tuple[int, int], name: str) -> Any:
     return image
 
 
+@pytest.fixture(scope="session")
+def synthetic() -> tuple[list[dict[str, Any]], Callable[[tuple[int, int], str], Any]]:
+    """Return the planted scenes and the function that draws their screens, for a test that
+    writes renders of its own."""
+    return SCENES, screen
+
+
 def plant(root: Path) -> dict[str, Any]:
-    """Give the library at *root* the fixture's scenes, its page and their screens."""
+    """Give the library at *root* the fixture's scenes, its page, one cover, their screens and a
+    renders.json that records those screens, in place of the synced ones."""
+    import sync_from_kleidos
+
     path = root / "library.json"
     data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
     data["scenes"] = json.loads(json.dumps(SCENES))
-    data["pages"] = [dict(PAGE), *data["pages"]]
+    cover = next(page for page in data["pages"] if page["kind"] == "cover")
+    data["pages"] = [dict(PAGE), cover]
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    shutil.rmtree(root / "captures", ignore_errors=True)
     panel = tuple(data["classes"][CLASS]["panel"])
+    captures = {}
     for entry in SCENES:
         key = entry["id"] + (f"--{entry['state']}" if "state" in entry else "")
-        target = root / "captures" / CLASS / AREA / f"{key}-en.png"
+        name = f"captures/{CLASS}/{AREA}/{key}-en.png"
+        target = root / name
         target.parent.mkdir(parents=True, exist_ok=True)
         screen(panel, key).save(target)
+        captures[name] = {
+            "file": f"{CLASS}/{AREA}/{key}-en.png",
+            "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+            "pixels": sync_from_kleidos.pixels_of(target),
+            "inputs_digest": "0" * 64,
+            "composition": entry["provenance"],
+            "source": entry["source"].split(":", 1)[0],
+            "renderer_version": 1,
+        }
+    record = {"$comment": "planted", "firmware": data["firmware"], "captures": captures}
+    (root / "renders.json").write_text(sync_from_kleidos.dump(record), encoding="utf-8")
     return data

@@ -75,7 +75,10 @@ def test_each_capture_is_enlarged_pixel_for_pixel(area_svg: str, planted: Path) 
     pictures = re.findall(r'href="data:image/png;base64,([^"]+)"', area_svg)
     assert len(pictures) == 3
     capture = planted / "captures/stick/06-popups/confirm-destructive-first-en.png"
-    with Image.open(capture) as small, Image.open(io.BytesIO(base64.b64decode(pictures[0]))) as big:
+    with (
+        Image.open(capture) as small,
+        Image.open(io.BytesIO(base64.b64decode(pictures[0].replace("&#10;", "")))) as big,
+    ):
         assert big.size == (small.width * 3, small.height * 3)
         again = small.convert("RGB").resize(big.size, Image.Resampling.NEAREST)
         assert again.tobytes() == big.convert("RGB").tobytes()
@@ -91,7 +94,7 @@ def test_pixels_compare_as_pixels_not_as_bytes(area_svg: str) -> None:
 
     match = re.search(r"data:image/png;base64,([^\"]+)", area_svg)
     assert match is not None
-    with Image.open(io.BytesIO(base64.b64decode(match.group(1)))) as opened:
+    with Image.open(io.BytesIO(base64.b64decode(match.group(1).replace("&#10;", "")))) as opened:
         buffer = io.BytesIO()
         opened.save(buffer, "PNG", compress_level=1)
     other = area_svg.replace(match.group(1), base64.b64encode(buffer.getvalue()).decode())
@@ -100,8 +103,8 @@ def test_pixels_compare_as_pixels_not_as_bytes(area_svg: str) -> None:
 
 
 def test_a_cover_draws_the_class_boards_with_their_screens(data: dict[str, Any]) -> None:
-    (cover,) = library.pages(data)
-    assert cover.kind == "cover"
+    cover = library.pages(data)[0]
+    assert (cover.kind, cover.cls, cover.lang) == ("cover", "stick", "en")
     svg = pages.compose(library.ROOT, data, cover, DIGEST)
     assert svg.count('class="board ') == 4
     assert len(re.findall(r"<image\b", svg)) == 4
@@ -223,3 +226,18 @@ def test_a_fleet_page_sets_each_class_once(tree: Path, edit_library: Any) -> Non
     assert 'viewBox="0 0 3200 1600"' in svg
     assert len(re.findall(r"<image\b", svg)) == 5
     assert "What each input does" not in svg  # a fleet page compares screens, without legends
+
+
+def test_no_embedded_picture_reads_as_a_hardware_address() -> None:
+    """A run of base64 that the secret scan's address rule would match is broken by a line break,
+    and the picture decodes to the same bytes."""
+    data = b"\x00" * 7 + bytes.fromhex("31a6b1c7") + bytes(range(256)) * 4
+    for prefix in (b"", b"\x01", b"\x02\x03"):
+        payload = prefix + data
+        text = pages.encoded(payload)
+        assert pages.ADDRESS_LIKE.search(text) is None
+        assert base64.b64decode(text.replace("\n", "")) == payload
+    planted = "mac" + "0123456789ab" + "/"
+    raw = base64.b64decode(planted + "=" * (-len(planted) % 4))
+    assert pages.ADDRESS_LIKE.search(base64.b64encode(raw).decode()) is not None
+    assert pages.ADDRESS_LIKE.search(pages.encoded(raw)) is None

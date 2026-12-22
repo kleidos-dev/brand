@@ -12,7 +12,7 @@ import ui_records
 
 
 def a_scene(fixture_data: dict[str, Any], **changes: Any) -> library.Scene:
-    scene = library.scenes(fixture_data)["confirm-destructive-first"]
+    scene = library.scenes(fixture_data)["stick/06-popups/confirm-destructive-first"]
     return dataclasses.replace(scene, **changes)
 
 

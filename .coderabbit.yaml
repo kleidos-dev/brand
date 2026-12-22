@@ -88,8 +88,9 @@ reviews:
     - "!social/svg/readme/**"
     - "!social/exports.json"
     # Written by the device UI library's mockups/tools/build.py: its pages
-    # (outlined SVG with the captures embedded) and their record (its PNG
-    # and WebP files and its captures are pictures, above).
+    # (outlined SVG with the captures embedded) and their record (its
+    # captures are pictures, above; its PNG and WebP pages are never
+    # committed).
     - "!mockups/svg/**"
     - "!mockups/exports.json"
     # Byte copies of the boards repository's fronts and their manifest,
@@ -192,12 +193,15 @@ reviews:
         CI runs beside brand's. Everything is drawn from brand (mark, lockup,
         tokens, Mona Sans, the board fronts on the covers only); a frame is a
         token rectangle, never a drawing of a device. mockups/svg/,
-        mockups/png/, mockups/webp/, mockups/exports.json and the index of
-        mockups/README.md are written by mockups/tools/build.py only; the
-        captures under mockups/captures/ come in through
-        mockups/tools/import_capture.py and show no hardware address, device
-        or host name, or another company's mark. A Spanish text in
-        library.json never says "vault" or "bóveda".
+        mockups/exports.json and the index of mockups/README.md are written
+        by mockups/tools/build.py only; its PNG and WebP pages are built
+        (CI's library-pictures artifact) and never committed: flag one added
+        to the tree. The captures under mockups/captures/ and
+        mockups/renders.json come in through mockups/tools/sync_from_kleidos.py
+        from the firmware's host renders and show no hardware address, device
+        or host name, or another company's mark. A Spanish text in library.json never says "vault" or
+        "bóveda". The library is never imagery: nothing outside mockups/ may
+        route one of its pages or captures into a picture the public sees.
     - path: "social/**"
       instructions: >-
         The social pack, moved here from the kleidos-dev/social repository

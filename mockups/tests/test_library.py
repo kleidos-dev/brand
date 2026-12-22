@@ -45,7 +45,7 @@ def test_a_board_capture_is_no_provenance_of_the_library(data: dict[str, Any]) -
 
 def test_a_scene_key_and_its_capture(fixture_data: dict[str, Any]) -> None:
     scenes = library.scenes(fixture_data)
-    held = scenes["confirm-destructive-final@holding"]
+    held = scenes["stick/06-popups/confirm-destructive-final@holding"]
     assert held.state == "holding"
     assert held.capture("en").as_posix() == (
         "captures/stick/06-popups/confirm-destructive-final--holding-en.png"
@@ -91,7 +91,10 @@ def scene(data: dict[str, Any], index: int = 0) -> dict[str, Any]:
         (lambda d: scene(d)["note"].update(es="Borrar la bóveda."), "el llavero"),
         (lambda d: scene(d).update(id="vault-wipe-first"), "names the vault"),
         (lambda d: scene(d).update(id="Confirm_First"), "not lowercase words"),
-        (lambda d: scene(d).update(id=123), "scene '#0' has an id that is not lowercase"),
+        (
+            lambda d: scene(d).update(id=123),
+            "scene 'stick/06-popups/#0' has an id that is not lowercase",
+        ),
         (lambda d: scene(d, 2).update(state=0), "has a state that is not lowercase"),
         (lambda d: scene(d, 2).update(state=""), "has a state that is not lowercase"),
         (lambda d: scene(d).update(id="123"), "stick/06-popups/123-en.png is missing"),
@@ -181,3 +184,30 @@ def test_a_capture_at_the_wrong_size_is_refused(tree: Path) -> None:
 def test_a_class_without_a_required_legend_may_leave_it_out(data: dict[str, Any]) -> None:
     assert data["classes"]["stick"]["actions_required"] is True
     assert all(data["classes"][name]["actions_required"] is False for name in library.CLASSES[1:])
+
+
+def test_a_page_part_names_the_page_and_must_be_a_slug(tree: Path, edit_library: Any) -> None:
+    data = edit_library(tree, lambda d: d["pages"][0].update(part="2"))
+    assert library.pages(data)[0].stem == "kleidos-ui-06-popups-stick-2-en"
+    edit_library(tree, lambda d: d["pages"][0].update(part="Two Parts"))
+    assert any("has a part that is not lowercase" in line for line in findings(tree))
+    edit_library(tree, lambda d: (d["pages"][0].pop("part"), d["pages"][1].update(part="x")))
+    assert any("has a part that is not lowercase" in line for line in findings(tree))
+
+
+def test_scene_ids_may_repeat_across_classes_and_areas(data: dict[str, Any]) -> None:
+    """One screen keeps its id in every class, and a specimen may share its screen's id."""
+    refs = list(library.scenes(data))
+    assert len(refs) == len(set(refs)) == len(data["scenes"])
+    assert "stick/00-foundations/pin-dial" in refs
+    assert "stick/01-lock/pin-dial" in refs
+    assert "coreink/06-popups/decision" in refs
+
+
+def test_a_stick_specimen_may_leave_its_legend_out(tree: Path, edit_library: Any) -> None:
+    def specimen(d: dict[str, Any]) -> None:
+        d["scenes"][0]["actions"] = []
+        d["scenes"][0]["area"] = library.SPECIMENS
+
+    edit_library(tree, specimen)
+    assert not any("has no input legend" in line for line in findings(tree))
