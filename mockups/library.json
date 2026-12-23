@@ -3,7 +3,7 @@
   "schema": 1,
   "firmware": {
     "version": "0.1.0",
-    "manifest_digest": "c877044122503a49bb7af15224bafcde7d81c6d4b281c1d547a484cb3c4ed89d"
+    "manifest_digest": "93e5b23071507ecf96370148540e8a02c645a1a8e4a643e5245a361f2c81007f"
   },
   "languages": {
     "en": "English",
@@ -448,8 +448,8 @@
       "area": "03-keychain",
       "provenance": "catalog",
       "langs": ["en", "es", "fr", "de", "it"],
-      "source": "src/states/home/narrow_vault_view.cpp:806",
-      "note": {"en": "The list, under the Sticks' footer.", "es": "La lista, con el pie de los Sticks.", "fr": "La liste, sur le pied des Sticks.", "de": "Die Liste über der Sticks-Fußleiste.", "it": "La lista, col piè degli Stick."},
+      "source": "src/states/home/wide_vault_view.cpp:773",
+      "note": {"en": "The keychain list, its first row selected.", "es": "La lista del llavero, con la primera fila elegida.", "fr": "La liste du trousseau, sa première ligne choisie.", "de": "Die Schlüsselbund-Liste, erste Zeile gewählt.", "it": "La lista del portachiavi, prima riga selezionata."},
       "actions": [
         {"input": "A", "gesture": "press", "does": {"en": "Previous row, round to the last", "es": "Fila anterior, y vuelta a la última", "fr": "Ligne précédente, puis la dernière", "de": "Vorherige Zeile, dann wieder die letzte", "it": "Riga precedente, poi di nuovo l’ultima"}},
         {"input": "A", "gesture": "hold", "ms": 600, "does": {"en": "Previous tab", "es": "Pestaña anterior", "fr": "Onglet précédent", "de": "Vorheriger Reiter", "it": "Scheda precedente"}},
@@ -581,8 +581,8 @@
       "area": "00-foundations",
       "provenance": "catalog",
       "langs": ["en", "es", "fr", "de", "it"],
-      "source": "src/ui/components/tab_bar_component.cpp:206",
-      "note": {"en": "The tabs, the second selected, and the indicator that follows the page.", "es": "Las pestañas, con la segunda elegida, y el indicador que sigue a la página.", "fr": "Les onglets, le deuxième choisi, et l’indicateur qui suit la page.", "de": "Die Reiter, der zweite gewählt, und der Indikator, der der Seite folgt.", "it": "Le schede, con la seconda selezionata, e l’indicatore che segue la pagina."}
+      "source": "src/states/home/keyboard_vault_view.cpp:1503",
+      "note": {"en": "The tab track the keychain shows instead of a strip, the second tab selected.", "es": "La pista de pestañas que el llavero muestra en lugar de una tira, con la segunda elegida.", "fr": "La piste d’onglets que le trousseau montre au lieu d’une barre, le deuxième choisi.", "de": "Die Reiterspur, die der Schlüsselbund statt einer Leiste zeigt, der zweite gewählt.", "it": "La traccia delle schede che il portachiavi mostra al posto di una barra, con la seconda selezionata."}
     },
     {
       "id": "icons",
@@ -626,8 +626,8 @@
       "area": "03-keychain",
       "provenance": "catalog",
       "langs": ["en", "es", "fr", "de", "it"],
-      "source": "src/states/home/narrow_vault_view.cpp:806",
-      "note": {"en": "The list; the catalog draws the Sticks' footer under it.", "es": "La lista; el catálogo dibuja debajo el pie de los Sticks.", "fr": "La liste ; le catalogue dessine dessous le pied des Sticks.", "de": "Die Liste; der Katalog zeichnet die Fußleiste der Sticks.", "it": "La lista; il catalogo disegna sotto il piè degli Stick."},
+      "source": "src/states/home/keyboard_vault_view.cpp:1744",
+      "note": {"en": "The keychain list, its first row selected.", "es": "La lista del llavero, con la primera fila elegida.", "fr": "La liste du trousseau, sa première ligne choisie.", "de": "Die Schlüsselbund-Liste, erste Zeile gewählt.", "it": "La lista del portachiavi, prima riga selezionata."},
       "actions": [
         {"input": "ARROWS", "gesture": "press", "does": {"en": "Up, down: row; left, right: tab", "es": "Arriba, abajo: fila; izquierda, derecha: pestaña", "fr": "Haut, bas : ligne ; gauche, droite : onglet", "de": "Hoch, runter: Zeile; links, rechts: Reiter", "it": "Su, giù: riga; sinistra, destra: scheda"}},
         {"input": "ENTER", "gesture": "press", "does": {"en": "Opens the selected row", "es": "Abre la fila elegida", "fr": "Ouvre la ligne choisie", "de": "Öffnet die gewählte Zeile", "it": "Apre la riga scelta"}},
@@ -794,8 +794,8 @@
       "area": "03-keychain",
       "provenance": "catalog",
       "langs": ["en", "es", "fr", "de", "it"],
-      "source": "src/states/home/narrow_vault_view.cpp:806",
-      "note": {"en": "The list; the catalog draws the Sticks' footer under it.", "es": "La lista; el catálogo dibuja debajo el pie de los Sticks.", "fr": "La liste ; le catalogue dessine dessous le pied des Sticks.", "de": "Die Liste; der Katalog zeichnet die Fußleiste der Sticks.", "it": "La lista; il catalogo disegna sotto il piè degli Stick."},
+      "source": "src/states/home/keyboard_vault_view.cpp:1744",
+      "note": {"en": "The keychain list, its first row selected.", "es": "La lista del llavero, con la primera fila elegida.", "fr": "La liste du trousseau, sa première ligne choisie.", "de": "Die Schlüsselbund-Liste, erste Zeile gewählt.", "it": "La lista del portachiavi, prima riga selezionata."},
       "actions": [
         {"input": "BALL", "gesture": "roll", "does": {"en": "Moves the row; sideways, the tab", "es": "Mueve la fila; de lado, la pestaña", "fr": "Change de ligne ; de côté, d’onglet", "de": "Wechselt die Zeile; seitlich den Reiter", "it": "Cambia riga; di lato, la scheda"}},
         {"input": "BALL", "gesture": "press", "does": {"en": "Opens the selected row", "es": "Abre la fila elegida", "fr": "Ouvre la ligne choisie", "de": "Öffnet die gewählte Zeile", "it": "Apre la riga scelta"}},
@@ -1009,8 +1009,8 @@
       "area": "03-keychain",
       "provenance": "catalog",
       "langs": ["en", "es", "fr", "de", "it"],
-      "source": "src/states/home/narrow_vault_view.cpp:806",
-      "note": {"en": "The list; the catalog draws the Sticks' footer under it.", "es": "La lista; el catálogo dibuja debajo el pie de los Sticks.", "fr": "La liste ; le catalogue dessine dessous le pied des Sticks.", "de": "Die Liste; der Katalog zeichnet die Fußleiste der Sticks.", "it": "La lista; il catalogo disegna sotto il piè degli Stick."},
+      "source": "src/states/home/epaper_vault_render.cpp:273",
+      "note": {"en": "The keychain list, its first row selected.", "es": "La lista del llavero, con la primera fila elegida.", "fr": "La liste du trousseau, sa première ligne choisie.", "de": "Die Schlüsselbund-Liste, erste Zeile gewählt.", "it": "La lista del portachiavi, prima riga selezionata."},
       "actions": [
         {"input": "UP", "gesture": "press", "does": {"en": "Previous row", "es": "Fila anterior", "fr": "Ligne précédente", "de": "Vorherige Zeile", "it": "Riga precedente"}},
         {"input": "UP", "gesture": "hold", "ms": 600, "does": {"en": "Previous tab", "es": "Pestaña anterior", "fr": "Onglet précédent", "de": "Vorheriger Reiter", "it": "Scheda precedente"}},
