@@ -1,6 +1,6 @@
 {
   "$comment": "Written by tools/export.py: the browser the pictures were drawn with, and the bytes of each picture and of what it was drawn from, the brand files included. Do not edit; run the exporter.",
-  "chromium": "159.0.8154.6",
+  "chromium": "161.0.8219.4",
   "files": {
     "png/youtube/avatar.png": {
       "sha256": "2c3da0cad75450f58413762f68aa29431816094c318931dfad5d074c6d84eeeb",

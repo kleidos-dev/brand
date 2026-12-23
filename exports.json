@@ -1,6 +1,6 @@
 {
   "$comment": "Written by tools/build.py: the bytes of each picture and of what it was drawn from. Do not edit; run the builder.",
-  "chromium": "159.0.8154.6",
+  "chromium": "161.0.8219.4",
   "webp": {
     "pillow": "13.0.0",
     "libwebp": "1.6.0",
@@ -1897,8 +1897,8 @@
       }
     },
     "kicad/preview/kleidos-kicad-fixture-dark.png": {
-      "sha256": "c84ce17b9681a5620a20bacf6ab2ea1202fa0b91c67ad17e82e7983738a0fc3e",
-      "bytes": 139918,
+      "sha256": "7fbe8459eef45c012dc1ea2b3c9700851033097932efad053f590b74f9fc33fd",
+      "bytes": 139928,
       "size": [
         2000,
         1414
@@ -1915,8 +1915,8 @@
       }
     },
     "kicad/preview/kleidos-kicad-fixture-light.png": {
-      "sha256": "b647f4e8d967378d7914d4c6947d6a5608521dc56d3f0b492a63c39d95389632",
-      "bytes": 142007,
+      "sha256": "b7175dfb9e1625acd7d5672f47824d62cace7bff2a22ac639fea810e483b476e",
+      "bytes": 142018,
       "size": [
         2000,
         1414
@@ -3728,27 +3728,27 @@
       }
     },
     "kicad/preview/kleidos-kicad-fixture-dark.webp": {
-      "sha256": "da1a76438b0134c4ac3c154f7d1eecc8c8a435fc0c908f6cc99f0300aa399eef",
-      "bytes": 59340,
+      "sha256": "0b754820a143c5da5e96feb79a48d39f0b79532ac56c781ee06aa4f368c3ddf0",
+      "bytes": 59368,
       "size": [
         2000,
         1414
       ],
       "drawn_from": "72ca0f7d72c2b290ee0d67f475267a49f418bf53c052ab1d33256ac12e9036df",
       "inputs": {
-        "kicad/preview/kleidos-kicad-fixture-dark.png": "c84ce17b9681a5620a20bacf6ab2ea1202fa0b91c67ad17e82e7983738a0fc3e"
+        "kicad/preview/kleidos-kicad-fixture-dark.png": "7fbe8459eef45c012dc1ea2b3c9700851033097932efad053f590b74f9fc33fd"
       }
     },
     "kicad/preview/kleidos-kicad-fixture-light.webp": {
-      "sha256": "662547bb437380e762e6cc521ab34fe2faca745a70a2c96a03279c7b35f1c756",
-      "bytes": 59050,
+      "sha256": "17fcc7d84f517851abc159a55c617e1f2280f75a335f33f9784619d7075ff29a",
+      "bytes": 59060,
       "size": [
         2000,
         1414
       ],
       "drawn_from": "07d0664ce682fbfe04c542d9688d7efe35399a8d3823b900af0f2fe4557c4fef",
       "inputs": {
-        "kicad/preview/kleidos-kicad-fixture-light.png": "b647f4e8d967378d7914d4c6947d6a5608521dc56d3f0b492a63c39d95389632"
+        "kicad/preview/kleidos-kicad-fixture-light.png": "b7175dfb9e1625acd7d5672f47824d62cace7bff2a22ac639fea810e483b476e"
       }
     },
     "logo/webp/kleidos-mark-opaque-black-64.webp": {
