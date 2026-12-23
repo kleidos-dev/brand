@@ -61,12 +61,16 @@ RGB is the color as a screen shows it (sRGB). The CMYK column is arithmetic from
 | `device.dark.status.success` | `#51cf66` | 81, 207, 102 | 61, 0, 51, 19 | Confirmations, healthy state, success toasts |
 | `device.dark.status.warning` | `#ff6b6b` | 255, 107, 107 | 0, 58, 58, 0 | Destructive actions, errors, alerts |
 | `device.dark.status.caution` | `#ffd43b` | 255, 212, 59 | 0, 17, 77, 0 | Reversible-destructive, lockout, attention |
-| `device.dark.status.info` | `#ffa500` | 255, 165, 0 | 0, 35, 100, 0 | Neutral info, non-critical notices |
-| `device.dark.status.admin` | `#c48500` | 196, 133, 0 | 0, 32, 100, 23 | Admin-mode persistent banner (yellow/amber) |
+| `device.dark.status.info` | `#ffa500` | 255, 165, 0 | 0, 35, 100, 0 | Neutral info, non-critical notices, Wi-Fi activity and the admin-mode banner (status.admin was retired into it, 2026-12-01) |
 | `device.dark.bg.success` | `#0d3b1e` | 13, 59, 30 | 78, 0, 49, 77 | Success container — the dark fill a light foreground sits on, paired with a status.success ring. Never a text color |
 | `device.dark.bg.warning` | `#1a0e0e` | 26, 14, 14 | 0, 46, 46, 90 | Alert / destructive container — the dark fill a light foreground sits on, paired with a status.warning ring. Never a text color |
 | `device.dark.bg.titleWarning` | `#4a1b1b` | 74, 27, 27 | 0, 64, 64, 71 | Destructive popup title bar — the dark tint of status.warning the icon and title of a card that asks for something sit on. Never a text color |
 | `device.dark.bg.titleCaution` | `#3d3312` | 61, 51, 18 | 0, 16, 70, 76 | Caution popup title bar — the dark tint of status.caution the icon and title sit on. Never a text color |
+| `device.dark.tile.indigo` | `#748ffc` | 116, 143, 252 | 54, 43, 0, 1 | Letter tile fill — a credential with no registry logo, picked by the brand token's hash; the letter is knocked out in bg.base. Never a status, never text |
+| `device.dark.tile.violet` | `#9775fa` | 151, 117, 250 | 40, 53, 0, 2 | Letter tile fill — a credential with no registry logo, picked by the brand token's hash; the letter is knocked out in bg.base. Never a status, never text |
+| `device.dark.tile.grape` | `#da77f2` | 218, 119, 242 | 10, 51, 0, 5 | Letter tile fill — a credential with no registry logo, picked by the brand token's hash; the letter is knocked out in bg.base. Never a status, never text |
+| `device.dark.tile.pink` | `#f783ac` | 247, 131, 172 | 0, 47, 30, 3 | Letter tile fill — a credential with no registry logo, picked by the brand token's hash; the letter is knocked out in bg.base. Never a status, never text |
+| `device.dark.tile.slate` | `#94a3b8` | 148, 163, 184 | 20, 11, 0, 28 | Letter tile fill — a credential with no registry logo, picked by the brand token's hash; the letter is knocked out in bg.base. Never a status, never text |
 | `device.eink.k5-paper` | `#ffffff` | 255, 255, 255 | 0, 0, 0, 0 | Base |
 | `device.eink.k4` | `#cccccc` | 204, 204, 204 | 0, 0, 0, 20 | Fill, dither 25 % |
 | `device.eink.k3` | `#999999` | 153, 153, 153 | 0, 0, 0, 40 | Icon, dither 50 % |
@@ -114,7 +118,11 @@ WCAG 2 contrast ratios, computed by `tools/kleidos_brand/tokens.py` from the val
 | `device.dark.status.warning` `#ff6b6b` | `device.dark.bg.base` `#000000` | 7.57:1 | warning |
 | `device.dark.status.caution` `#ffd43b` | `device.dark.bg.base` `#000000` | 14.73:1 | caution |
 | `device.dark.status.info` `#ffa500` | `device.dark.bg.base` `#000000` | 10.63:1 | info |
-| `device.dark.status.admin` `#c48500` | `device.dark.bg.base` `#000000` | 6.70:1 | the admin banner |
+| `device.dark.bg.base` `#000000` | `device.dark.tile.indigo` `#748ffc` | 7.08:1 | a letter tile's letter |
+| `device.dark.bg.base` `#000000` | `device.dark.tile.violet` `#9775fa` | 6.24:1 | a letter tile's letter |
+| `device.dark.bg.base` `#000000` | `device.dark.tile.grape` `#da77f2` | 7.90:1 | a letter tile's letter |
+| `device.dark.bg.base` `#000000` | `device.dark.tile.pink` `#f783ac` | 8.80:1 | a letter tile's letter |
+| `device.dark.bg.base` `#000000` | `device.dark.tile.slate` `#94a3b8` | 8.19:1 | a letter tile's letter |
 
 <!-- END GENERATED: contrast -->
 
@@ -143,7 +151,11 @@ What the firmware's dark panels draw, with the 16-bit value a panel stores and t
 | `device.dark.status.warning` | `#ff6b6b` | `0xFB4D` | `kWarning` |
 | `device.dark.status.caution` | `#ffd43b` | `0xFEA7` | `kLockout` |
 | `device.dark.status.info` | `#ffa500` | `0xFD20` | `kInfo` |
-| `device.dark.status.admin` | `#c48500` | `0xC420` | `kAdmin` |
+| `device.dark.tile.indigo` | `#748ffc` | `0x747F` | `kTileIndigo` |
+| `device.dark.tile.violet` | `#9775fa` | `0x93BF` | `kTileViolet` |
+| `device.dark.tile.grape` | `#da77f2` | `0xDBBE` | `kTileGrape` |
+| `device.dark.tile.pink` | `#f783ac` | `0xF415` | `kTilePink` |
+| `device.dark.tile.slate` | `#94a3b8` | `0x9517` | `kTileSlate` |
 
 <!-- END GENERATED: device -->
 

@@ -66,11 +66,20 @@ ROWS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "device.dark.status.warning",
             "device.dark.status.caution",
             "device.dark.status.info",
-            "device.dark.status.admin",
             "device.dark.bg.success",
             "device.dark.bg.warning",
             "device.dark.bg.titleWarning",
             "device.dark.bg.titleCaution",
+        ),
+    ),
+    (
+        "Device, letter tiles",
+        (
+            "device.dark.tile.indigo",
+            "device.dark.tile.violet",
+            "device.dark.tile.grape",
+            "device.dark.tile.pink",
+            "device.dark.tile.slate",
         ),
     ),
     (
@@ -127,7 +136,11 @@ PAIRS: tuple[tuple[str, str, str], ...] = (
     ("device.dark.status.warning", "device.dark.bg.base", "warning"),
     ("device.dark.status.caution", "device.dark.bg.base", "caution"),
     ("device.dark.status.info", "device.dark.bg.base", "info"),
-    ("device.dark.status.admin", "device.dark.bg.base", "the admin banner"),
+    ("device.dark.bg.base", "device.dark.tile.indigo", "a letter tile's letter"),
+    ("device.dark.bg.base", "device.dark.tile.violet", "a letter tile's letter"),
+    ("device.dark.bg.base", "device.dark.tile.grape", "a letter tile's letter"),
+    ("device.dark.bg.base", "device.dark.tile.pink", "a letter tile's letter"),
+    ("device.dark.bg.base", "device.dark.tile.slate", "a letter tile's letter"),
 )
 
 MONO = (("wght", 500.0),)

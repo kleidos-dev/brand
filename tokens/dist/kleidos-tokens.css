@@ -187,7 +187,11 @@
   --device-status-warning: #ff6b6b;
   --device-status-caution: #ffd43b;
   --device-status-info: #ffa500;
-  --device-status-admin: #c48500;
+  --device-tile-indigo: #748ffc;
+  --device-tile-violet: #9775fa;
+  --device-tile-grape: #da77f2;
+  --device-tile-pink: #f783ac;
+  --device-tile-slate: #94a3b8;
   --eink-k5-paper: #ffffff;
   --eink-k4: #cccccc;
   --eink-k3: #999999;

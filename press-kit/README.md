@@ -25,7 +25,7 @@ That covers an article, a blog post, a review, a video, a thumbnail, a slide, a 
 
 > Kleidos is free firmware that turns one of the small ESP32 boards it runs on, from M5Stack and LILYGO, into a hardware password manager. Your passwords stay encrypted on the board, which types the one you pick into your computer or phone over Bluetooth, and only after you have unlocked it on the board itself.
 
-> Kleidos es un firmware libre y gratuito que convierte una de las pequeñas placas ESP32 en las que funciona, de M5Stack y LILYGO, en un gestor de contraseñas por hardware. Tus contraseñas se quedan cifradas en la placa, que escribe por Bluetooth en tu ordenador o tu móvil la que elijas, y solo después de que hayas desbloqueado la placa en la propia placa.
+> Kleidos es un firmware libre y gratuito que convierte una de las placas ESP32 pequeñas en las que funciona, de M5Stack y LILYGO, en un gestor de contraseñas por hardware. Tus contraseñas se quedan cifradas en la placa, que escribe por Bluetooth en tu ordenador o tu móvil la que elijas, y solo después de que la hayas desbloqueado en la propia placa.
 
 The facts, what not to write, and how to write the name: [`en/fact-sheet.md`](en/fact-sheet.md), [`es/fact-sheet.md`](es/fact-sheet.md). Longer and shorter texts: [`../about/`](../about/).
 
