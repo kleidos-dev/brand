@@ -3,7 +3,7 @@
   "schema": 1,
   "firmware": {
     "version": "0.1.0",
-    "manifest_digest": "93e5b23071507ecf96370148540e8a02c645a1a8e4a643e5245a361f2c81007f"
+    "manifest_digest": "1751d19b32c9a54b223b64483ac12280ddcf1ccf4f3f942f277d52cb8c58ddeb"
   },
   "languages": {
     "en": "English",
@@ -210,7 +210,7 @@
       "area": "00-foundations",
       "provenance": "catalog",
       "langs": ["en", "es", "fr", "de", "it"],
-      "source": "src/ui/components/icon_component.cpp:985",
+      "source": "src/ui/components/icon_component.cpp:1019",
       "note": {"en": "Every icon of the firmware's set, at this panel's size.", "es": "Todos los iconos del firmware, al tamaño de esta pantalla.", "fr": "Toutes les icônes du firmware, à la taille de cet écran.", "de": "Alle Symbole der Firmware in der Größe dieses Displays.", "it": "Tutte le icone del firmware, alla dimensione di questo schermo."}
     },
     {
@@ -412,7 +412,7 @@
       "area": "00-foundations",
       "provenance": "catalog",
       "langs": ["en", "es", "fr", "de", "it"],
-      "source": "src/ui/components/icon_component.cpp:985",
+      "source": "src/ui/components/icon_component.cpp:1019",
       "note": {"en": "Every icon of the firmware's set, at this panel's size.", "es": "Todos los iconos del firmware, al tamaño de esta pantalla.", "fr": "Toutes les icônes du firmware, à la taille de cet écran.", "de": "Alle Symbole der Firmware in der Größe dieses Displays.", "it": "Tutte le icone del firmware, alla dimensione di questo schermo."}
     },
     {
@@ -590,7 +590,7 @@
       "area": "00-foundations",
       "provenance": "catalog",
       "langs": ["en", "es", "fr", "de", "it"],
-      "source": "src/ui/components/icon_component.cpp:985",
+      "source": "src/ui/components/icon_component.cpp:1019",
       "note": {"en": "Every icon of the firmware's set, at this panel's size.", "es": "Todos los iconos del firmware, al tamaño de esta pantalla.", "fr": "Toutes les icônes du firmware, à la taille de cet écran.", "de": "Alle Symbole der Firmware in der Größe dieses Displays.", "it": "Tutte le icone del firmware, alla dimensione di questo schermo."}
     },
     {
@@ -758,7 +758,7 @@
       "area": "00-foundations",
       "provenance": "catalog",
       "langs": ["en", "es", "fr", "de", "it"],
-      "source": "src/ui/components/icon_component.cpp:985",
+      "source": "src/ui/components/icon_component.cpp:1019",
       "note": {"en": "Every icon of the firmware's set, at this panel's size.", "es": "Todos los iconos del firmware, al tamaño de esta pantalla.", "fr": "Toutes les icônes du firmware, à la taille de cet écran.", "de": "Alle Symbole der Firmware in der Größe dieses Displays.", "it": "Tutte le icone del firmware, alla dimensione di questo schermo."}
     },
     {
@@ -934,7 +934,7 @@
       "area": "00-foundations",
       "provenance": "catalog",
       "langs": ["en", "es", "fr", "de", "it"],
-      "source": "src/ui/components/icon_component.cpp:985",
+      "source": "src/ui/components/icon_component.cpp:1019",
       "note": {"en": "Every icon of the firmware's set, at this panel's size.", "es": "Todos los iconos del firmware, al tamaño de esta pantalla.", "fr": "Toutes les icônes du firmware, à la taille de cet écran.", "de": "Alle Symbole der Firmware in der Größe dieses Displays.", "it": "Tutte le icone del firmware, alla dimensione di questo schermo."}
     },
     {
