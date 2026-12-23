@@ -182,7 +182,7 @@ jobs:
           retention-days: 30
 
   # The KiCad kit through the KiCad that boards and the meter export with
-  # (10.0.8): the fixture on each ground, ERC clean, both exports written with
+  # (10.0.9): the fixture on each ground, ERC clean, both exports written with
   # the theme found and one wire width, so a drawing sheet or a theme KiCad
   # cannot read never merges. The image is pinned by digest, its tag beside
   # it: the quality kit holds the pin to that form, and a newer KiCad release
@@ -199,7 +199,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:
-      image: kicad/kicad@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34 # 10.0.8
+      image: kicad/kicad@sha256:a76312572fee46b01e877c387935de542c5715d5c538ae7a6b3557663e92cc10 # 10.0.9
       options: --user root
     defaults:
       run:

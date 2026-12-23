@@ -56,7 +56,7 @@ python3 -m venv .venv
 .venv/bin/pre-commit run --all-files                # the Kleidos quality kit's checks (AGENTS.md)
 .venv/bin/python tools/build.py --zip               # dist/kleidos-press-kit.zip, not committed
 .venv/bin/python tools/sync_from_boards.py --copy <boards checkout>   # copy the fronts again, with the commit
-.venv/bin/python tools/build.py --kicad             # also draw the KiCad kit's previews (needs kicad-cli 10.0.8)
+.venv/bin/python tools/build.py --kicad             # also draw the KiCad kit's previews (needs kicad-cli 10.0.9)
 .venv/bin/python tools/sync_kicad.py --copy <kit folder>     # hand the KiCad kit to boards or the meter, with KIT.json
 ```
 

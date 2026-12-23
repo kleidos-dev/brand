@@ -4,7 +4,7 @@
 """Run the KiCad kit through kicad-cli: the fixture on each ground, ERC and both exports.
 
     tools/check_kicad.py     needs kicad-cli (KICAD_CLI names another); CI runs it in
-                             kicad/kicad:10.0.8 (pinned by digest)
+                             kicad/kicad:10.0.9 (pinned by digest)
 
 For each ground: ERC on the fixture (recolored for the ground, as every light
 export is) reports no message; the SVG export has the theme's background and

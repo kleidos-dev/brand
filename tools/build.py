@@ -793,7 +793,7 @@ def write(root: Path = BRAND_ROOT, with_kicad: bool = False) -> int:
                     files[picture.path.as_posix()] = kept[picture.path.as_posix()]
                     continue
                 raise SystemExit(
-                    f"{picture.path}: missing; run tools/build.py --kicad (kicad-cli 10.0.8)"
+                    f"{picture.path}: missing; run tools/build.py --kicad (kicad-cli 10.0.9)"
                 )
             data = picture.draw(browser, cache)
             (root / picture.path).parent.mkdir(parents=True, exist_ok=True)

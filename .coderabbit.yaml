@@ -224,7 +224,7 @@ reviews:
         The KiCad kit's rules are in kicad/README.md. kicad/src/style.json,
         kicad/kleidos_kicad.py and kicad/fixture/ are by hand; the drawing
         sheets, the themes and kicad/style.json are generated, and every theme
-        color is a token's value. kicad-cli is 10.0.8. A kit change is synced
+        color is a token's value. kicad-cli is 10.0.9. A kit change is synced
         to boards and the meter with tools/sync_kicad.py.
     - path: "fonts/**"
       instructions: >-
