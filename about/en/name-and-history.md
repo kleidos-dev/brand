@@ -19,14 +19,14 @@ Then it grew to other boards, and the name stopped fitting. A pocket computer wi
 
 A key fits the job. It keeps a door shut, and it opens it to whoever holds it. Kleidos does the same with your passwords: it keeps them encrypted on the board, and it types one only for the person who has unlocked the board on the board itself. The mark says it too: a keyhole inside a ring.
 
-## From the Sticks to nine boards
+## From the Sticks to ten boards
 
-The M5Stick boards came first. Today Kleidos runs on nine boards from M5Stack and LILYGO, on two chip families:
+The M5Stick boards came first. Today Kleidos runs on ten boards from M5Stack and LILYGO, on two chip families:
 
-- On the ESP32-S3: M5StickS3, M5Stack Cardputer ADV, LILYGO T-Deck Plus, M5Stack CoreS3 SE.
+- On the ESP32-S3: M5StickS3, M5Stack Cardputer ADV, M5Stack Cardputer v1.1, LILYGO T-Deck Plus, M5Stack CoreS3 SE.
 - On the classic ESP32: M5StickC Plus2, M5StickC Plus 1.1, M5StickC Plus SE, M5Stack CoreInk, M5Stack Core2 v1.3.
 
-They differ in almost everything you touch: buttons on a stick, a keyboard, a touch screen, a dial and e-paper. Four of them are still sticks. The name now covers the five that are not.
+They differ in almost everything you touch: buttons on a stick, a keyboard, a touch screen, a dial and e-paper. Four of them are still sticks. The name now covers the six that are not.
 
 ## Since 2022
 

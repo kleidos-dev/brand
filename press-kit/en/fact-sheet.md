@@ -16,7 +16,7 @@ Kleidos is free firmware that turns one of the small ESP32 boards it runs on, fr
 | | |
 | --- | --- |
 | Status | In development. Not released: there is nothing to download yet. |
-| Boards | Nine, on the ESP32-S3 and the classic ESP32: M5StickS3, M5Stack Cardputer ADV, LILYGO T-Deck Plus, M5Stack CoreS3 SE; M5StickC Plus2, M5StickC Plus 1.1, M5StickC Plus SE, M5Stack CoreInk, M5Stack Core2 v1.3 |
+| Boards | Ten, on the ESP32-S3 and the classic ESP32: M5StickS3, M5Stack Cardputer ADV, M5Stack Cardputer v1.1, LILYGO T-Deck Plus, M5Stack CoreS3 SE; M5StickC Plus2, M5StickC Plus 1.1, M5StickC Plus SE, M5Stack CoreInk, M5Stack Core2 v1.3 |
 | Link to the computer or phone | A Bluetooth LE keyboard: it sends keystrokes and reads nothing |
 | Encryption | AES-256-CBC + HMAC-SHA256, its key derived from your PIN or passphrase by PBKDF2-SHA256 |
 | Capacity | 90 to 500 credentials and 30 to 50 two-factor (TOTP) codes, depending on the board |

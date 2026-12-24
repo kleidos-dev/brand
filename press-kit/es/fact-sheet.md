@@ -16,7 +16,7 @@ Kleidos es un firmware libre y gratuito que convierte una de las placas ESP32 pe
 | | |
 | --- | --- |
 | Estado | En desarrollo. Sin publicar: todavía no hay nada que descargar. |
-| Placas | Nueve, con el ESP32-S3 y con el ESP32 clásico: M5StickS3, M5Stack Cardputer ADV, LILYGO T-Deck Plus, M5Stack CoreS3 SE; M5StickC Plus2, M5StickC Plus 1.1, M5StickC Plus SE, M5Stack CoreInk, M5Stack Core2 v1.3 |
+| Placas | Diez, con el ESP32-S3 y con el ESP32 clásico: M5StickS3, M5Stack Cardputer ADV, M5Stack Cardputer v1.1, LILYGO T-Deck Plus, M5Stack CoreS3 SE; M5StickC Plus2, M5StickC Plus 1.1, M5StickC Plus SE, M5Stack CoreInk, M5Stack Core2 v1.3 |
 | Enlace con el ordenador o el móvil | Un teclado Bluetooth LE: envía pulsaciones y no lee nada |
 | Cifrado | AES-256-CBC + HMAC-SHA256, con la clave derivada de tu PIN o tu contraseña de desbloqueo mediante PBKDF2-SHA256 |
 | Capacidad | De 90 a 500 credenciales y de 30 a 50 códigos 2FA (TOTP), según la placa |

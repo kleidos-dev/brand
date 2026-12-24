@@ -17,9 +17,9 @@ There is no server and no account: no copy of your passwords is kept anywhere bu
 
 ## The boards
 
-A board, here, is a pocket-size ESP32 device that M5Stack or LILYGO sells finished, in its own case and with its own screen. Kleidos runs on nine of them.
+A board, here, is a pocket-size ESP32 device that M5Stack or LILYGO sells finished, in its own case and with its own screen. Kleidos runs on ten of them.
 
-- On the ESP32-S3: M5StickS3, M5Stack Cardputer ADV, LILYGO T-Deck Plus, M5Stack CoreS3 SE.
+- On the ESP32-S3: M5StickS3, M5Stack Cardputer ADV, M5Stack Cardputer v1.1, LILYGO T-Deck Plus, M5Stack CoreS3 SE.
 - On the classic ESP32: M5StickC Plus2, M5StickC Plus 1.1, M5StickC Plus SE, M5Stack CoreInk, M5Stack Core2 v1.3.
 
 Kleidos is an independent project, not affiliated with M5Stack or LILYGO. Product names are their owners' trademarks.

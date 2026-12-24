@@ -19,14 +19,14 @@ Luego llegó a otras placas, y el nombre dejó de encajar. Un ordenador de bolsi
 
 Una llave encaja con lo que hace el proyecto. Mantiene cerrada una puerta y se la abre a quien la tiene. Kleidos hace lo mismo con tus contraseñas: las guarda cifradas en la placa y escribe una solo para quien ha desbloqueado la placa en la propia placa. El símbolo también lo dice: una cerradura dentro de un anillo.
 
-## De las Stick a nueve placas
+## De las Stick a diez placas
 
-Las M5Stick fueron las primeras. Hoy Kleidos funciona en nueve placas de M5Stack y LILYGO, con dos familias de chip:
+Las M5Stick fueron las primeras. Hoy Kleidos funciona en diez placas de M5Stack y LILYGO, con dos familias de chip:
 
-- Con el ESP32-S3: M5StickS3, M5Stack Cardputer ADV, LILYGO T-Deck Plus, M5Stack CoreS3 SE.
+- Con el ESP32-S3: M5StickS3, M5Stack Cardputer ADV, M5Stack Cardputer v1.1, LILYGO T-Deck Plus, M5Stack CoreS3 SE.
 - Con el ESP32 clásico: M5StickC Plus2, M5StickC Plus 1.1, M5StickC Plus SE, M5Stack CoreInk, M5Stack Core2 v1.3.
 
-Se diferencian en casi todo lo que se toca: botones en una Stick, un teclado, una pantalla táctil, una rueda y papel electrónico. Cuatro siguen siendo Stick. El nombre cubre ahora las cinco que no lo son.
+Se diferencian en casi todo lo que se toca: botones en una Stick, un teclado, una pantalla táctil, una rueda y papel electrónico. Cuatro siguen siendo Stick. El nombre cubre ahora las seis que no lo son.
 
 ## Desde 2022
 

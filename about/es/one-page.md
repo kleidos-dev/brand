@@ -17,9 +17,9 @@ No hay servidor ni cuenta: no se guarda ninguna copia de tus contraseñas fuera 
 
 ## Las placas
 
-Aquí, una placa es un aparato ESP32 de bolsillo que M5Stack o LILYGO venden terminado, con carcasa y pantalla propias. Kleidos funciona en nueve.
+Aquí, una placa es un aparato ESP32 de bolsillo que M5Stack o LILYGO venden terminado, con carcasa y pantalla propias. Kleidos funciona en diez.
 
-- Con el ESP32-S3: M5StickS3, M5Stack Cardputer ADV, LILYGO T-Deck Plus, M5Stack CoreS3 SE.
+- Con el ESP32-S3: M5StickS3, M5Stack Cardputer ADV, M5Stack Cardputer v1.1, LILYGO T-Deck Plus, M5Stack CoreS3 SE.
 - Con el ESP32 clásico: M5StickC Plus2, M5StickC Plus 1.1, M5StickC Plus SE, M5Stack CoreInk, M5Stack Core2 v1.3.
 
 Kleidos es un proyecto independiente, sin vinculación con M5Stack ni con LILYGO. Los nombres de producto son marcas de sus propietarios.
