@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 
 # The Kleidos KiCad style
 
-One look for every Kleidos schematic: the drawing sheet with the Kleidos mark in its title block, the color theme, and the rules below, owned here and drawn alike by [`boards`](https://github.com/kleidos-dev/boards) (the nine boards' schematics) and the bench meter. KiCad 10 (kicad-cli 10.0.9, the `kicad/kicad:10.0.9` container CI uses).
+One look for every Kleidos schematic: the drawing sheet with the Kleidos mark in its title block, the color theme, and the rules below, owned here and drawn alike by [`boards`](https://github.com/kleidos-dev/boards) (the ten boards' schematics) and the bench meter. KiCad 10 (kicad-cli 10.0.9, the `kicad/kicad:10.0.9` container CI uses).
 
 ![The kit's fixture on the dark ground: cyan connections, labeled nets, a legend table, and the title block with the Kleidos mark](preview/kleidos-kicad-fixture-dark.png)
 
