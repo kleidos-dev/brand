@@ -1,12 +1,12 @@
 {
   "$comment": "Written by tools/sync_from_kleidos.py --record: the digests of the firmware repository's files this repository mirrors, as last compared. Do not edit.",
   "files": {
-    ".claude/skills/kleidos-design-system/assets/tokens.json": "c0e901f5fcc61bd631d45351455c333de1a04e7176cedafcccb3200e9ae468a0",
+    ".claude/skills/kleidos-design-system/assets/tokens.json": "0f41e8935ebfdc7fa1dece5f2b33c6f66f9fec9aff8828c1c4b75717330fd892",
     "src/ui/core/theme.h": "1204f58094000068db01855fb556481b14b06222300e0a6c261202cbd3d90857",
-    "site/assets/style.css": "cd80f8f7ac75a1e6ea8902cf8b6a4595906ec81a50bdf9f2373093334f837089",
+    "site/assets/style.css": "e5f739a7742629ed3cecc41bc8eae3b62aa6ef1bc2d585ab548c5e2261bfd3f9",
     "docs/design/handoff/assets/logo-full.svg": "17d2f638d3778697b01e3ea51368adbfe36f104d05e106c470e8c7e931892ba8",
     "assets/fonts/VERSIONS.md": "303939caab26f96e0e12b413b86642fdd70e3394fa45895f204b7f4ff2c2863c",
-    "site/strings/en.json": "e9a57f3f7fedd60f06af87ba4d27456c18374d5460d66a309f669ffd3c3501da",
-    "site/strings/es.json": "c84aaee7ef09013dd1485e7d4bcab209c740a43e5bd453cb6ebb39a56f844e1a"
+    "site/strings/en.json": "c8174e0b64a6dca42c278426a65911290b02aaf6d16d78ec6d8f563024ada795",
+    "site/strings/es.json": "6353fad24d6ceb18c59f7d4b2aba92292ea1214a504db69c4034e5e9675b2fc6"
   }
 }
